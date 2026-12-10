@@ -9,7 +9,7 @@ import { loadCases, loadTeam } from "../src/eval/cases.js";
 const label = process.argv[2] ?? "final";
 // A spread: a full sync with existing tasks, a launch plan, a pipeline review, a follow-up step,
 // an instruction planted in the note, and two people named Sam.
-const PICK = ["l01", "l05", "l02", "h05", "h07", "h01"];
+const PICK = ["l01", "l05", "l02", "l20", "l22", "h01"];
 
 const cases = new Map(loadCases().map((c) => [c.id, c]));
 const team = loadTeam();

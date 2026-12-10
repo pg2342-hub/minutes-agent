@@ -6,4 +6,4 @@ gate:
   rules:
     - name: launch cases
       group: launch
-      min_pass: 15 # of 16, on every run
+      min_pass: 32 # of 34, on every run

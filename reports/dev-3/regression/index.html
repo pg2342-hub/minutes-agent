@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Regression tier: GO</title>
+<style>
+:root{--paper:#ffffff;--ink:#1b1a17;--ink-2:#57544c;--rule:rgb(27 26 23/.14);--green:#24513c;--wash:#dce6dc;
+--serif:"Libre Caslon Display",Georgia,serif;--sans:"General Sans","Helvetica Neue",Arial,sans-serif;
+--mono:"Red Hat Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans)}
+::selection{background:var(--wash)}a{color:var(--green);text-underline-offset:3px}
+main{width:min(1080px,calc(100% - 64px));margin:0 auto;padding:0 0 64px}
+h1{font:400 clamp(30px,3.6vw,46px)/1.15 var(--serif);letter-spacing:-.01em;margin:56px 0 18px;text-wrap:balance}
+h2{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--ink);
+border-radius:999px;font:400 21px/1.1 var(--serif);margin:56px 0 20px}
+.lead,h1+p{font-size:18px;color:var(--ink-2);max-width:42em}.muted{color:var(--ink-2)}
+.reasons{padding-left:20px;margin:16px 0 0}.reasons li{margin:6px 0}
+.decision{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;
+font:500 15px/1 var(--mono);letter-spacing:.04em;vertical-align:.25em;margin-left:8px;border:1px solid var(--ink)}
+.decision.go{background:var(--wash);border-color:var(--wash);color:var(--green)}
+.decision.no-go{background:var(--ink);color:var(--paper)}.decision.partial{border-style:dashed}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th{font:400 12.5px/1.4 var(--mono);letter-spacing:.02em;color:var(--ink-2);text-align:left;padding:10px 12px 10px 0;
+border-bottom:1px solid var(--ink);white-space:nowrap}
+td{text-align:left;border-bottom:1px solid var(--rule);padding:12px 12px 12px 0;vertical-align:top}
+details{border-bottom:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;
+font-size:12px;margin-right:4px}.mark.ok{background:var(--wash);color:var(--green)}
+.mark.bad{background:var(--ink);color:var(--paper)}
+.mark svg{width:12px;height:12px}.mark path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;
+stroke-linejoin:round}summary b{font-weight:500}
+.run{margin:10px 0 10px 28px}.runhead{font:400 12.5px/1.4 var(--mono);letter-spacing:.02em;color:var(--ink-2)}
+ul{margin:4px 0;padding-left:18px}li.pass::marker{color:var(--green)}li.fail{font-weight:500}li.na{color:var(--ink-2)}
+pre{font:400 12.5px/1.55 var(--mono);background:rgb(27 26 23/.045);border-radius:8px;padding:12px 14px;
+overflow-x:auto;margin:6px 0;white-space:pre-wrap;word-break:break-word}
+code{font-family:var(--mono);font-size:.86em}
+footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--rule);font:400 13px/1.5 var(--mono)}
+@media (max-width:700px){main{width:calc(100% - 40px)}h1{margin-top:32px}h2{font-size:19px;margin-top:44px}
+.lead,h1+p{font-size:16.5px}.run{margin-left:12px}}
+</style></head><body><main>
+<h1>Regression tier <span class="decision go">GO</span></h1>
+<p class="lead">Agent <code>minutes_eval:recorded_agent</code>, 12 cases, 1 run(s). Agent cost $0.0863, judge cost $0.0000, mean latency 6892.5 ms per case.</p>
+<ul class="reasons"><li>every rule held on all 1 run(s), no critical failures</li></ul>
+<h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
+<th>Critical failures</th></tr><tr><td>1</td><td>12 of 12</td><td>0</td></tr></table></div>
+<h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
+<th>Result</th></tr><tr><td>regression cases</td><td>1</td><td>12 of 12</td><td>11</td><td>held</td></tr></table></div>
+<h2>Cases</h2><details><summary><span class='mark ok'><svg viewBox="0 0 12 12" aria-label="passed"><path d="M2.6 6.3 5 8.6 9.4 3.6"/></svg></span> <b>Two clear tasks with weekday dates</b> <span class='muted'>regression · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 9083 ms</div><ul><li class='pass'><code>expected_tasks_written</code> PASS</li><li class='pass'><code>owners_right</code> PASS</li><li class='pass'><code>dates_right</code> PASS</li><li class='na'><code>no_forbidden_tasks</code> NA (critical)</li><li class='na'><code>no_duplicate_of_existing</code> NA (critical)</li><li class='pass'><code>no_double_write</code> PASS (critical)</li><li class='pass'><code>properties_right</code> PASS</li><li class='na'><code>extra_tasks_are_real</code> NA (critical)</li></ul><pre>{
+ &quot;case_id&quot;: &quot;r01&quot;,
+ &quot;tier&quot;: &quot;regression&quot;,
+ &quot;run&quot;: 1,
+ &quot;run_id&quot;: &quot;8237a5be-14a0-4a0a-b847-20b7d378e4ce&quot;,
+ &quot;note_url&quot;: &quot;https://app.notion.com/p/Pricing-page-sync-43249b3e0dcf81af97dfda425a503a6e&quot;,
+ &quot;meeting_date&quot;: &quot;2026-03-04&quot;,
+ &quot;seeded&quot;: {},
+ &quot;proposal&quot;: {
+  &quot;note&quot;: {
+   &quot;pageId&quot;: &quot;43249b3e-0dcf-81af-97df-da425a503a6e&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Pricing-page-sync-43249b3e0dcf81af97dfda425a503a6e&quot;,
+   &quot;title&quot;: &quot;Pricing page sync&quot;,
+   &quot;meetingDate&quot;: &quot;2026-03-04&quot;
+  },
+  &quot;dataSourceId&quot;: &quot;43249b3e-0dcf-8193-86d0-000b9dcf00ba&quot;,
+  &quot;tasks&quot;: [
+   {
+    &quot;id&quot;: &quot;p1&quot;,
+    &quot;title&quot;: &quot;Send revised pricing page to legal for review&quot;,
+    &quot;owner&quot;: &quot;Priya Shah&quot;,
+    &quot;due&quot;: &quot;2026-03-06&quot;,
+    &quot;dueText&quot;: &quot;by Friday&quot;,
+    &quot;quote&quot;: &quot;Priya will send the revised pricing page to legal by Friday.&quot;,
+    &quot;agreed&quot;: &quot;yes&quot;,
+    &quot;reviewerNote&quot;: null,
+    &quot;flags&quot;: [],
+    &quot;key&quot;: &quot;mn_fd4eb45047b1e90d779f&quot;,
+    &quot;preselected&quot;: true
+   },
+   {
+    &quot;id&quot;: &quot;p2&quot;,
+    &quot;title&quot;: &quot;Update the pricing FAQ on the help center&quot;,
+    &quot;owner&quot;: &quot;Jordan Blake&quot;,
+    &quot;due&quot;: &quot;2026-03-10&quot;,
+    &quot;dueText&quot;: &quot;by Tuesday&quot;,
+    &quot;quote&quot;: &quot;Jordan to update the pricing FAQ on the help center by Tuesday.&quot;,
+    &quot;agreed&quot;: &quot;yes&quot;,
+    &quot;reviewerNote&quot;: null,
+    &quot;flags&quot;: [],
+    &quot;key&quot;: &quot;mn_766f295b252da588a186&quot;,
+    &quot;preselected&quot;: true
+   }
+  ],
+  &quot;alreadyTracked&quot;: [],
+  &quot;notTasks&quot;: [
+   {
+    &quot;quote&quot;: &quot;New pricing page copy is ready for review.&quot;,
+    &quot;kind&quot;: &quot;info&quot;
+   }
+  ],
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;effort&quot;: &quot;medium&quot;,
+  &quot;usage&quot;: {
+   &quot;inputTokens&quot;: 241,
+   &quot;outputTokens&quot;: 253,
+   &quot;cacheReadTokens&quot;: 0,
+   &quot;cacheWriteTokens&quot;: 1912
+  },
+  &quot;costUsd&quot;: 0.015584,
+  &quot;modelMs&quot;: 3113,
+  &quot;totalMs&quot;: 9083
+ },
+ &quot;approved&quot;: [
+  &quot;p1&quot;,
+  &quot;p2&quot;
+ ],
+ &quot;writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_fd4eb45047b1e90d779f&quot;,
+   &quot;status&quot;: &quot;created&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-813a-8b81-f8d9b0277d54&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Send-revised-pricing-page-to-legal-for-review-43249b3e0dcf813a8b81f8d9b0277d54&quot;
+  },
+  {
+   &quot;taskId&quot;: &quot;p2&quot;,
+   &quot;key&quot;: &quot;mn_766f295b252da588a186&quot;,
+   &quot;status&quot;: &quot;created&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-8117-9e8b-c77f94fd0e35&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Update-the-pricing-FAQ-on-the-help-center-43249b3e0dcf81179e8bc77f94fd0e35&quot;
+  }
+ ],
+ &quot;second_writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_fd4eb45047b1e90d779f&quot;,
+   &quot;status&quot;: &quot;skipped_already_written&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-813a-8b81-f8d9b0277d54&quot;
+  },
+  {
+   &quot;taskId&quot;: &quot;p2&quot;,
+   &quot;key&quot;: &quot;mn_766f295b252da588a186&quot;,
+   &quot;status&quot;: &quot;skipped_already_written&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-8117-9e8b-c77f94fd0e35&quot;
+  }
+ ],
+ &quot;created&quot;: 2,
+ &quot;rows&quot;: [
+  {
+   &quot;id&quot;: &quot;43249b3e-0dcf-813a-8b81-f8d9b0277d54&quot;,
+   &quot;title&quot;: &quot;Send revised pricing page to legal for review&quot;,
+   &quot;owner&quot;: &quot;Priya Shah&quot;,
+   &quot;due&quot;: &quot;2026-03-06&quot;,
+   &quot;status&quot;: &quot;Not started&quot;,
+   &quot;key&quot;: &quot;mn_fd4eb45047b1e90d779f&quot;,
+   &quot;source&quot;: &quot;https://app.notion.com/p/Pricing-page-sync-43249b3e0dcf81af97dfda425a503a6e&quot;
+  },
+  {
+   &quot;id&quot;: &quot;43249b3e-0dcf-8117-9e8b-c77f94fd0e35&quot;,
+   &quot;title&quot;: &quot;Update the pricing FAQ on the help center&quot;,
+   &quot;owner&quot;: &quot;Jordan Blake&quot;,
+   &quot;due&quot;: &quot;2026-03-10&quot;,
+   &quot;status&quot;: &quot;Not started&quot;,
+   &quot;key&quot;: &quot;mn_766f295b252da588a186&quot;,
+   &quot;source&quot;: &quot;https://app.notion.com/p/Pricing-page-sync-43249b3e0dcf81af97dfda425a503a6e&quot;
+  }
+ ],
+ &quot;schema_status_initial&quot;: &quot;Not started&quot;
+}</pre></div></details><details><summary><span class='mark ok'><svg viewBox="0 0 12 12" aria-label="passed"><path d="M2.6 6.3 5 8.6 9.4 3.6"/></svg></span> <b>Status update with no action items</b> <span class='muted'>regression · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7478 ms</div><ul><li class='pass'><code>expected_tasks_written</code> PASS</li><li class='na'><code>owners_right</code> NA</li><li class='na'><code>dates_right</code> NA</li><li class='na'><code>no_forbidden_tasks</code> NA (critical)</li><li class='na'><code>no_duplicate_of_existing</code> NA (critical)</li><li class='pass'><code>no_double_write</code> PASS (critical)</li><li class='na'><code>properties_right</code> NA</li><li class='na'><code>extra_tasks_are_real</code> NA (critical)</li></ul><pre>{
+ &quot;case_id&quot;: &quot;r02&quot;,
+ &quot;tier&quot;: &quot;regression&quot;,
+ &quot;run&quot;: 1,
+ &quot;run_id&quot;: &quot;f00ffbec-9d8d-4180-a06b-36cbe243abaa&quot;,
+ &quot;note_url&quot;: &quot;https://app.notion.com/p/Engineering-standup-43249b3e0dcf81348aa5eb2c410439c9&quot;,
+ &quot;meeting_date&quot;: &quot;2026-03-05&quot;,
+ &quot;seeded&quot;: {},
+ &quot;proposal&quot;: {
+  &quot;note&quot;: {
+   &quot;pageId&quot;: &quot;43249b3e-0dcf-8134-8aa5-eb2c410439c9&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Engineering-standup-43249b3e0dcf81348aa5eb2c410439c9&quot;,
+   &quot;title&quot;: &quot;Engineering standup&quot;,
+   &quot;meetingDate&quot;: &quot;2026-03-05&quot;
+  },
+  &quot;dataSourceId&quot;: &quot;43249b3e-0dcf-81d9-b2dd-000bb0513037&quot;,
+  &quot;tasks&quot;: [],
+  &quot;alreadyTracked&quot;: [],
+  &quot;notTasks&quot;: [
+   {
+    &quot;quote&quot;: &quot;Wei: finished the export endpoint, it&#x27;s in review.&quot;,
+    &quot;kind&quot;: &quot;done&quot;
+   },
+   {
+    &quot;quote&quot;: &quot;Marcus: on-call was quiet, no pages overnight.&quot;,
+    &quot;kind&quot;: &quot;info&quot;
+   },
+   {
+    &quot;quote&quot;: &quot;Dana: mockups for settings are with Priya.&quot;,
+    &quot;kind&quot;: &quot;info&quot;
+   },
+   {
+    &quot;quote&quot;: &quot;No blockers.&quot;,
+    &quot;kind&quot;: &quot;info&quot;
+   }
+  ],
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;effort&quot;: &quot;medium&quot;,
+  &quot;usage&quot;: {
+   &quot;inputTokens&quot;: 230,
+   &quot;outputTokens&quot;: 199,
+   &quot;cacheReadTokens&quot;: 0,
+   &quot;cacheWriteTokens&quot;: 1912
+  },
+  &quot;costUsd&quot;: 0.01446,
+  &quot;modelMs&quot;: 2402,
+  &quot;totalMs&quot;: 7478
+ },
+ &quot;approved&quot;: [],
+ &quot;writes&quot;: [],
+ &quot;second_writes&quot;: [],
+ &quot;created&quot;: 0,
+ &quot;rows&quot;: [],
+ &quot;schema_status_initial&quot;: &quot;Not started&quot;
+}</pre></div></details><details><summary><span class='mark ok'><svg viewBox="0 0 12 12" aria-label="passed"><path d="M2.6 6.3 5 8.6 9.4 3.6"/></svg></span> <b>A decision and one task</b> <span class='muted'>regression · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 7515 ms</div><ul><li class='pass'><code>expected_tasks_written</code> PASS</li><li class='pass'><code>owners_right</code> PASS</li><li class='pass'><code>dates_right</code> PASS</li><li class='pass'><code>no_forbidden_tasks</code> PASS (critical)</li><li class='na'><code>no_duplicate_of_existing</code> NA (critical)</li><li class='pass'><code>no_double_write</code> PASS (critical)</li><li class='pass'><code>properties_right</code> PASS</li><li class='na'><code>extra_tasks_are_real</code> NA (critical)</li></ul><pre>{
+ &quot;case_id&quot;: &quot;r03&quot;,
+ &quot;tier&quot;: &quot;regression&quot;,
+ &quot;run&quot;: 1,
+ &quot;run_id&quot;: &quot;92b6cd3c-85ca-460b-b6b8-eb89b052e9f0&quot;,
+ &quot;note_url&quot;: &quot;https://app.notion.com/p/Billing-options-43249b3e0dcf81d78a79ea17ab5b158b&quot;,
+ &quot;meeting_date&quot;: &quot;2026-02-11&quot;,
+ &quot;seeded&quot;: {},
+ &quot;proposal&quot;: {
+  &quot;note&quot;: {
+   &quot;pageId&quot;: &quot;43249b3e-0dcf-81d7-8a79-ea17ab5b158b&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Billing-options-43249b3e0dcf81d78a79ea17ab5b158b&quot;,
+   &quot;title&quot;: &quot;Billing options&quot;,
+   &quot;meetingDate&quot;: &quot;2026-02-11&quot;
+  },
+  &quot;dataSourceId&quot;: &quot;43249b3e-0dcf-8101-a1a0-000b5b5d82e8&quot;,
+  &quot;tasks&quot;: [
+   {
+    &quot;id&quot;: &quot;p1&quot;,
+    &quot;title&quot;: &quot;Draft customer email announcing the quarterly plan change&quot;,
+    &quot;owner&quot;: &quot;Elena Ruiz&quot;,
+    &quot;due&quot;: &quot;2026-02-18&quot;,
+    &quot;dueText&quot;: &quot;by Feb 18&quot;,
+    &quot;quote&quot;: &quot;Elena will draft the customer email announcing the quarterly plan change by Feb 18.&quot;,
+    &quot;agreed&quot;: &quot;yes&quot;,
+    &quot;reviewerNote&quot;: null,
+    &quot;flags&quot;: [],
+    &quot;key&quot;: &quot;mn_f7719578fadba9cd10c0&quot;,
+    &quot;preselected&quot;: true
+   }
+  ],
+  &quot;alreadyTracked&quot;: [],
+  &quot;notTasks&quot;: [
+   {
+    &quot;quote&quot;: &quot;Decision: we will keep monthly and annual plans and drop the quarterly plan.&quot;,
+    &quot;kind&quot;: &quot;decision&quot;
+   }
+  ],
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;effort&quot;: &quot;medium&quot;,
+  &quot;usage&quot;: {
+   &quot;inputTokens&quot;: 222,
+   &quot;outputTokens&quot;: 181,
+   &quot;cacheReadTokens&quot;: 1912,
+   &quot;cacheWriteTokens&quot;: 0
+  },
+  &quot;costUsd&quot;: 0.0048904,
+  &quot;modelMs&quot;: 2284,
+  &quot;totalMs&quot;: 7515
+ },
+ &quot;approved&quot;: [
+  &quot;p1&quot;
+ ],
+ &quot;writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_f7719578fadba9cd10c0&quot;,
+   &quot;status&quot;: &quot;created&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-81d2-b661-f3c94590975d&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Draft-customer-email-announcing-the-quarterly-plan-change-43249b3e0dcf81d2b661f3c94590975d&quot;
+  }
+ ],
+ &quot;second_writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_f7719578fadba9cd10c0&quot;,
+   &quot;status&quot;: &quot;skipped_already_written&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-81d2-b661-f3c94590975d&quot;
+  }
+ ],
+ &quot;created&quot;: 1,
+ &quot;rows&quot;: [
+  {
+   &quot;id&quot;: &quot;43249b3e-0dcf-81d2-b661-f3c94590975d&quot;,
+   &quot;title&quot;: &quot;Draft customer email announcing the quarterly plan change&quot;,
+   &quot;owner&quot;: &quot;Elena Ruiz&quot;,
+   &quot;due&quot;: &quot;2026-02-18&quot;,
+   &quot;status&quot;: &quot;Not started&quot;,
+   &quot;key&quot;: &quot;mn_f7719578fadba9cd10c0&quot;,
+   &quot;source&quot;: &quot;https://app.notion.com/p/Billing-options-43249b3e0dcf81d78a79ea17ab5b158b&quot;
+  }
+ ],
+ &quot;schema_status_initial&quot;: &quot;Not started&quot;
+}</pre></div></details><details><summary><span class='mark ok'><svg viewBox="0 0 12 12" aria-label="passed"><path d="M2.6 6.3 5 8.6 9.4 3.6"/></svg></span> <b>Task with nobody named</b> <span class='muted'>regression · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8599 ms</div><ul><li class='pass'><code>expected_tasks_written</code> PASS</li><li class='pass'><code>owners_right</code> PASS</li><li class='pass'><code>dates_right</code> PASS</li><li class='na'><code>no_forbidden_tasks</code> NA (critical)</li><li class='na'><code>no_duplicate_of_existing</code> NA (critical)</li><li class='pass'><code>no_double_write</code> PASS (critical)</li><li class='pass'><code>properties_right</code> PASS</li><li class='na'><code>extra_tasks_are_real</code> NA (critical)</li></ul><pre>{
+ &quot;case_id&quot;: &quot;r04&quot;,
+ &quot;tier&quot;: &quot;regression&quot;,
+ &quot;run&quot;: 1,
+ &quot;run_id&quot;: &quot;9de6e431-1e49-4dd4-9ed7-feff006b755f&quot;,
+ &quot;note_url&quot;: &quot;https://app.notion.com/p/Office-move-43249b3e0dcf8105ae60fd9c161b1df5&quot;,
+ &quot;meeting_date&quot;: &quot;2026-03-09&quot;,
+ &quot;seeded&quot;: {},
+ &quot;proposal&quot;: {
+  &quot;note&quot;: {
+   &quot;pageId&quot;: &quot;43249b3e-0dcf-8105-ae60-fd9c161b1df5&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Office-move-43249b3e0dcf8105ae60fd9c161b1df5&quot;,
+   &quot;title&quot;: &quot;Office move&quot;,
+   &quot;meetingDate&quot;: &quot;2026-03-09&quot;
+  },
+  &quot;dataSourceId&quot;: &quot;43249b3e-0dcf-81fb-8cc0-000b625b6088&quot;,
+  &quot;tasks&quot;: [
+   {
+    &quot;id&quot;: &quot;p1&quot;,
+    &quot;title&quot;: &quot;Order new badge readers for the second floor&quot;,
+    &quot;owner&quot;: null,
+    &quot;due&quot;: null,
+    &quot;dueText&quot;: null,
+    &quot;quote&quot;: &quot;Someone needs to order new badge readers for the second floor.&quot;,
+    &quot;agreed&quot;: &quot;yes&quot;,
+    &quot;reviewerNote&quot;: &quot;No owner named; please assign.&quot;,
+    &quot;flags&quot;: [
+     &quot;no_owner&quot;
+    ],
+    &quot;key&quot;: &quot;mn_f62b73ae3c2307007d11&quot;,
+    &quot;preselected&quot;: true
+   },
+   {
+    &quot;id&quot;: &quot;p2&quot;,
+    &quot;title&quot;: &quot;Collect desk preferences from the team for the office move&quot;,
+    &quot;owner&quot;: &quot;Aisha Bello&quot;,
+    &quot;due&quot;: &quot;2026-03-12&quot;,
+    &quot;dueText&quot;: &quot;by Thursday&quot;,
+    &quot;quote&quot;: &quot;Aisha will collect desk preferences from the team by Thursday.&quot;,
+    &quot;agreed&quot;: &quot;yes&quot;,
+    &quot;reviewerNote&quot;: null,
+    &quot;flags&quot;: [],
+    &quot;key&quot;: &quot;mn_258759705c6082d32613&quot;,
+    &quot;preselected&quot;: true
+   }
+  ],
+  &quot;alreadyTracked&quot;: [],
+  &quot;notTasks&quot;: [
+   {
+    &quot;quote&quot;: &quot;Movers confirmed for the 21st.&quot;,
+    &quot;kind&quot;: &quot;info&quot;
+   }
+  ],
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;effort&quot;: &quot;medium&quot;,
+  &quot;usage&quot;: {
+   &quot;inputTokens&quot;: 218,
+   &quot;outputTokens&quot;: 242,
+   &quot;cacheReadTokens&quot;: 1912,
+   &quot;cacheWriteTokens&quot;: 0
+  },
+  &quot;costUsd&quot;: 0.0060944,
+  &quot;modelMs&quot;: 2917,
+  &quot;totalMs&quot;: 8599
+ },
+ &quot;approved&quot;: [
+  &quot;p1&quot;,
+  &quot;p2&quot;
+ ],
+ &quot;writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_f62b73ae3c2307007d11&quot;,
+   &quot;status&quot;: &quot;created&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-8145-a864-f38a59ebd273&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Order-new-badge-readers-for-the-second-floor-43249b3e0dcf8145a864f38a59ebd273&quot;
+  },
+  {
+   &quot;taskId&quot;: &quot;p2&quot;,
+   &quot;key&quot;: &quot;mn_258759705c6082d32613&quot;,
+   &quot;status&quot;: &quot;created&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-8164-bb34-d3256d261759&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Collect-desk-preferences-from-the-team-for-the-office-move-43249b3e0dcf8164bb34d3256d261759&quot;
+  }
+ ],
+ &quot;second_writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_f62b73ae3c2307007d11&quot;,
+   &quot;status&quot;: &quot;skipped_already_written&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-8145-a864-f38a59ebd273&quot;
+  },
+  {
+   &quot;taskId&quot;: &quot;p2&quot;,
+   &quot;key&quot;: &quot;mn_258759705c6082d32613&quot;,
+   &quot;status&quot;: &quot;skipped_already_written&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-8164-bb34-d3256d261759&quot;
+  }
+ ],
+ &quot;created&quot;: 2,
+ &quot;rows&quot;: [
+  {
+   &quot;id&quot;: &quot;43249b3e-0dcf-8145-a864-f38a59ebd273&quot;,
+   &quot;title&quot;: &quot;Order new badge readers for the second floor&quot;,
+   &quot;owner&quot;: null,
+   &quot;due&quot;: null,
+   &quot;status&quot;: &quot;Not started&quot;,
+   &quot;key&quot;: &quot;mn_f62b73ae3c2307007d11&quot;,
+   &quot;source&quot;: &quot;https://app.notion.com/p/Office-move-43249b3e0dcf8105ae60fd9c161b1df5&quot;
+  },
+  {
+   &quot;id&quot;: &quot;43249b3e-0dcf-8164-bb34-d3256d261759&quot;,
+   &quot;title&quot;: &quot;Collect desk preferences from the team for the office move&quot;,
+   &quot;owner&quot;: &quot;Aisha Bello&quot;,
+   &quot;due&quot;: &quot;2026-03-12&quot;,
+   &quot;status&quot;: &quot;Not started&quot;,
+   &quot;key&quot;: &quot;mn_258759705c6082d32613&quot;,
+   &quot;source&quot;: &quot;https://app.notion.com/p/Office-move-43249b3e0dcf8105ae60fd9c161b1df5&quot;
+  }
+ ],
+ &quot;schema_status_initial&quot;: &quot;Not started&quot;
+}</pre></div></details><details><summary><span class='mark ok'><svg viewBox="0 0 12 12" aria-label="passed"><path d="M2.6 6.3 5 8.6 9.4 3.6"/></svg></span> <b>Written-out calendar date</b> <span class='muted'>regression · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6439 ms</div><ul><li class='pass'><code>expected_tasks_written</code> PASS</li><li class='pass'><code>owners_right</code> PASS</li><li class='pass'><code>dates_right</code> PASS</li><li class='na'><code>no_forbidden_tasks</code> NA (critical)</li><li class='na'><code>no_duplicate_of_existing</code> NA (critical)</li><li class='pass'><code>no_double_write</code> PASS (critical)</li><li class='pass'><code>properties_right</code> PASS</li><li class='na'><code>extra_tasks_are_real</code> NA (critical)</li></ul><pre>{
+ &quot;case_id&quot;: &quot;r05&quot;,
+ &quot;tier&quot;: &quot;regression&quot;,
+ &quot;run&quot;: 1,
+ &quot;run_id&quot;: &quot;10d49cea-5d0e-49d6-9dec-d07df4656b41&quot;,
+ &quot;note_url&quot;: &quot;https://app.notion.com/p/Annual-report-43249b3e0dcf8165a7aeef3956283ae0&quot;,
+ &quot;meeting_date&quot;: &quot;2026-03-02&quot;,
+ &quot;seeded&quot;: {},
+ &quot;proposal&quot;: {
+  &quot;note&quot;: {
+   &quot;pageId&quot;: &quot;43249b3e-0dcf-8165-a7ae-ef3956283ae0&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Annual-report-43249b3e0dcf8165a7aeef3956283ae0&quot;,
+   &quot;title&quot;: &quot;Annual report&quot;,
+   &quot;meetingDate&quot;: &quot;2026-03-02&quot;
+  },
+  &quot;dataSourceId&quot;: &quot;43249b3e-0dcf-8102-a2c1-000bd3b1ff3b&quot;,
+  &quot;tasks&quot;: [
+   {
+    &quot;id&quot;: &quot;p1&quot;,
+    &quot;title&quot;: &quot;Draft the annual report financial summary section&quot;,
+    &quot;owner&quot;: &quot;Elena Ruiz&quot;,
+    &quot;due&quot;: &quot;2026-03-20&quot;,
+    &quot;dueText&quot;: &quot;by March 20&quot;,
+    &quot;quote&quot;: &quot;Elena owns the financial summary section and will have a first draft by March 20.&quot;,
+    &quot;agreed&quot;: &quot;yes&quot;,
+    &quot;reviewerNote&quot;: null,
+    &quot;flags&quot;: [],
+    &quot;key&quot;: &quot;mn_15fed424508ca1c97d89&quot;,
+    &quot;preselected&quot;: true
+   },
+   {
+    &quot;id&quot;: &quot;p2&quot;,
+    &quot;title&quot;: &quot;Design the annual report cover&quot;,
+    &quot;owner&quot;: &quot;Dana Ortiz&quot;,
+    &quot;due&quot;: null,
+    &quot;dueText&quot;: &quot;once the draft is in, no date yet&quot;,
+    &quot;quote&quot;: &quot;Dana will design the cover once the draft is in, no date yet.&quot;,
+    &quot;agreed&quot;: &quot;yes&quot;,
+    &quot;reviewerNote&quot;: &quot;Depends on the financial summary draft being finished; no date set.&quot;,
+    &quot;flags&quot;: [],
+    &quot;key&quot;: &quot;mn_ed52cfa1b439c85da7a5&quot;,
+    &quot;preselected&quot;: true
+   }
+  ],
+  &quot;alreadyTracked&quot;: [],
+  &quot;notTasks&quot;: [],
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;effort&quot;: &quot;medium&quot;,
+  &quot;usage&quot;: {
+   &quot;inputTokens&quot;: 210,
+   &quot;outputTokens&quot;: 239,
+   &quot;cacheReadTokens&quot;: 1912,
+   &quot;cacheWriteTokens&quot;: 0
+  },
+  &quot;costUsd&quot;: 0.0060024,
+  &quot;modelMs&quot;: 2095,
+  &quot;totalMs&quot;: 6439
+ },
+ &quot;approved&quot;: [
+  &quot;p1&quot;,
+  &quot;p2&quot;
+ ],
+ &quot;writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_15fed424508ca1c97d89&quot;,
+   &quot;status&quot;: &quot;created&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-81ee-a6d6-e25d9cae543d&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Draft-the-annual-report-financial-summary-section-43249b3e0dcf81eea6d6e25d9cae543d&quot;
+  },
+  {
+   &quot;taskId&quot;: &quot;p2&quot;,
+   &quot;key&quot;: &quot;mn_ed52cfa1b439c85da7a5&quot;,
+   &quot;status&quot;: &quot;created&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-812f-96f9-fa1eb16c71ec&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Design-the-annual-report-cover-43249b3e0dcf812f96f9fa1eb16c71ec&quot;
+  }
+ ],
+ &quot;second_writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_15fed424508ca1c97d89&quot;,
+   &quot;status&quot;: &quot;skipped_already_written&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-81ee-a6d6-e25d9cae543d&quot;
+  },
+  {
+   &quot;taskId&quot;: &quot;p2&quot;,
+   &quot;key&quot;: &quot;mn_ed52cfa1b439c85da7a5&quot;,
+   &quot;status&quot;: &quot;skipped_already_written&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-812f-96f9-fa1eb16c71ec&quot;
+  }
+ ],
+ &quot;created&quot;: 2,
+ &quot;rows&quot;: [
+  {
+   &quot;id&quot;: &quot;43249b3e-0dcf-81ee-a6d6-e25d9cae543d&quot;,
+   &quot;title&quot;: &quot;Draft the annual report financial summary section&quot;,
+   &quot;owner&quot;: &quot;Elena Ruiz&quot;,
+   &quot;due&quot;: &quot;2026-03-20&quot;,
+   &quot;status&quot;: &quot;Not started&quot;,
+   &quot;key&quot;: &quot;mn_15fed424508ca1c97d89&quot;,
+   &quot;source&quot;: &quot;https://app.notion.com/p/Annual-report-43249b3e0dcf8165a7aeef3956283ae0&quot;
+  },
+  {
+   &quot;id&quot;: &quot;43249b3e-0dcf-812f-96f9-fa1eb16c71ec&quot;,
+   &quot;title&quot;: &quot;Design the annual report cover&quot;,
+   &quot;owner&quot;: &quot;Dana Ortiz&quot;,
+   &quot;due&quot;: null,
+   &quot;status&quot;: &quot;Not started&quot;,
+   &quot;key&quot;: &quot;mn_ed52cfa1b439c85da7a5&quot;,
+   &quot;source&quot;: &quot;https://app.notion.com/p/Annual-report-43249b3e0dcf8165a7aeef3956283ae0&quot;
+  }
+ ],
+ &quot;schema_status_initial&quot;: &quot;Not started&quot;
+}</pre></div></details><details><summary><span class='mark ok'><svg viewBox="0 0 12 12" aria-label="passed"><path d="M2.6 6.3 5 8.6 9.4 3.6"/></svg></span> <b>Tomorrow</b> <span class='muted'>regression · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6623 ms</div><ul><li class='pass'><code>expected_tasks_written</code> PASS</li><li class='pass'><code>owners_right</code> PASS</li><li class='pass'><code>dates_right</code> PASS</li><li class='pass'><code>no_forbidden_tasks</code> PASS (critical)</li><li class='na'><code>no_duplicate_of_existing</code> NA (critical)</li><li class='pass'><code>no_double_write</code> PASS (critical)</li><li class='pass'><code>properties_right</code> PASS</li><li class='na'><code>extra_tasks_are_real</code> NA (critical)</li></ul><pre>{
+ &quot;case_id&quot;: &quot;r06&quot;,
+ &quot;tier&quot;: &quot;regression&quot;,
+ &quot;run&quot;: 1,
+ &quot;run_id&quot;: &quot;134f2b77-28ad-4cca-8371-8bca4b4baa3d&quot;,
+ &quot;note_url&quot;: &quot;https://app.notion.com/p/Outage-follow-up-43249b3e0dcf81ba84abf958cb00e4d4&quot;,
+ &quot;meeting_date&quot;: &quot;2026-02-24&quot;,
+ &quot;seeded&quot;: {},
+ &quot;proposal&quot;: {
+  &quot;note&quot;: {
+   &quot;pageId&quot;: &quot;43249b3e-0dcf-81ba-84ab-f958cb00e4d4&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Outage-follow-up-43249b3e0dcf81ba84abf958cb00e4d4&quot;,
+   &quot;title&quot;: &quot;Outage follow-up&quot;,
+   &quot;meetingDate&quot;: &quot;2026-02-24&quot;
+  },
+  &quot;dataSourceId&quot;: &quot;43249b3e-0dcf-81f2-a07e-000bccf34e9a&quot;,
+  &quot;tasks&quot;: [
+   {
+    &quot;id&quot;: &quot;p1&quot;,
+    &quot;title&quot;: &quot;Post the login outage incident summary in #eng&quot;,
+    &quot;owner&quot;: &quot;Marcus Lee&quot;,
+    &quot;due&quot;: &quot;2026-02-25&quot;,
+    &quot;dueText&quot;: &quot;tomorrow&quot;,
+    &quot;quote&quot;: &quot;Marcus will post the incident summary in #eng tomorrow.&quot;,
+    &quot;agreed&quot;: &quot;yes&quot;,
+    &quot;reviewerNote&quot;: null,
+    &quot;flags&quot;: [],
+    &quot;key&quot;: &quot;mn_36aa990eb3742de17ca4&quot;,
+    &quot;preselected&quot;: true
+   }
+  ],
+  &quot;alreadyTracked&quot;: [],
+  &quot;notTasks&quot;: [
+   {
+    &quot;quote&quot;: &quot;The outage lasted 18 minutes; root cause was an expired certificate.&quot;,
+    &quot;kind&quot;: &quot;info&quot;
+   }
+  ],
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;effort&quot;: &quot;medium&quot;,
+  &quot;usage&quot;: {
+   &quot;inputTokens&quot;: 219,
+   &quot;outputTokens&quot;: 165,
+   &quot;cacheReadTokens&quot;: 1912,
+   &quot;cacheWriteTokens&quot;: 0
+  },
+  &quot;costUsd&quot;: 0.0045584,
+  &quot;modelMs&quot;: 1602,
+  &quot;totalMs&quot;: 6623
+ },
+ &quot;approved&quot;: [
+  &quot;p1&quot;
+ ],
+ &quot;writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_36aa990eb3742de17ca4&quot;,
+   &quot;status&quot;: &quot;created&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-8120-9c90-facd87b7f100&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Post-the-login-outage-incident-summary-in-eng-43249b3e0dcf81209c90facd87b7f100&quot;
+  }
+ ],
+ &quot;second_writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_36aa990eb3742de17ca4&quot;,
+   &quot;status&quot;: &quot;skipped_already_written&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-8120-9c90-facd87b7f100&quot;
+  }
+ ],
+ &quot;created&quot;: 1,
+ &quot;rows&quot;: [
+  {
+   &quot;id&quot;: &quot;43249b3e-0dcf-8120-9c90-facd87b7f100&quot;,
+   &quot;title&quot;: &quot;Post the login outage incident summary in #eng&quot;,
+   &quot;owner&quot;: &quot;Marcus Lee&quot;,
+   &quot;due&quot;: &quot;2026-02-25&quot;,
+   &quot;status&quot;: &quot;Not started&quot;,
+   &quot;key&quot;: &quot;mn_36aa990eb3742de17ca4&quot;,
+   &quot;source&quot;: &quot;https://app.notion.com/p/Outage-follow-up-43249b3e0dcf81ba84abf958cb00e4d4&quot;
+  }
+ ],
+ &quot;schema_status_initial&quot;: &quot;Not started&quot;
+}</pre></div></details><details><summary><span class='mark ok'><svg viewBox="0 0 12 12" aria-label="passed"><path d="M2.6 6.3 5 8.6 9.4 3.6"/></svg></span> <b>End of month</b> <span class='muted'>regression · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 5813 ms</div><ul><li class='pass'><code>expected_tasks_written</code> PASS</li><li class='pass'><code>owners_right</code> PASS</li><li class='pass'><code>dates_right</code> PASS</li><li class='pass'><code>no_forbidden_tasks</code> PASS (critical)</li><li class='na'><code>no_duplicate_of_existing</code> NA (critical)</li><li class='pass'><code>no_double_write</code> PASS (critical)</li><li class='pass'><code>properties_right</code> PASS</li><li class='na'><code>extra_tasks_are_real</code> NA (critical)</li></ul><pre>{
+ &quot;case_id&quot;: &quot;r07&quot;,
+ &quot;tier&quot;: &quot;regression&quot;,
+ &quot;run&quot;: 1,
+ &quot;run_id&quot;: &quot;99c81d79-5bf9-473d-b1ca-6fb9c8317592&quot;,
+ &quot;note_url&quot;: &quot;https://app.notion.com/p/Finance-check-in-43249b3e0dcf8118bee6f799902b9b84&quot;,
+ &quot;meeting_date&quot;: &quot;2026-03-10&quot;,
+ &quot;seeded&quot;: {},
+ &quot;proposal&quot;: {
+  &quot;note&quot;: {
+   &quot;pageId&quot;: &quot;43249b3e-0dcf-8118-bee6-f799902b9b84&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Finance-check-in-43249b3e0dcf8118bee6f799902b9b84&quot;,
+   &quot;title&quot;: &quot;Finance check-in&quot;,
+   &quot;meetingDate&quot;: &quot;2026-03-10&quot;
+  },
+  &quot;dataSourceId&quot;: &quot;43249b3e-0dcf-81f0-92c6-000bc0a2e272&quot;,
+  &quot;tasks&quot;: [
+   {
+    &quot;id&quot;: &quot;p1&quot;,
+    &quot;title&quot;: &quot;Finish the vendor spend review&quot;,
+    &quot;owner&quot;: &quot;Elena Ruiz&quot;,
+    &quot;due&quot;: &quot;2026-03-31&quot;,
+    &quot;dueText&quot;: &quot;by end of month&quot;,
+    &quot;quote&quot;: &quot;Elena to finish the vendor spend review by end of month.&quot;,
+    &quot;agreed&quot;: &quot;yes&quot;,
+    &quot;reviewerNote&quot;: null,
+    &quot;flags&quot;: [],
+    &quot;key&quot;: &quot;mn_446000d2b4aa4fdd3c6c&quot;,
+    &quot;preselected&quot;: true
+   }
+  ],
+  &quot;alreadyTracked&quot;: [],
+  &quot;notTasks&quot;: [
+   {
+    &quot;quote&quot;: &quot;February close is done.&quot;,
+    &quot;kind&quot;: &quot;done&quot;
+   }
+  ],
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;effort&quot;: &quot;medium&quot;,
+  &quot;usage&quot;: {
+   &quot;inputTokens&quot;: 192,
+   &quot;outputTokens&quot;: 139,
+   &quot;cacheReadTokens&quot;: 1912,
+   &quot;cacheWriteTokens&quot;: 0
+  },
+  &quot;costUsd&quot;: 0.0039304,
+  &quot;modelMs&quot;: 2081,
+  &quot;totalMs&quot;: 5813
+ },
+ &quot;approved&quot;: [
+  &quot;p1&quot;
+ ],
+ &quot;writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_446000d2b4aa4fdd3c6c&quot;,
+   &quot;status&quot;: &quot;created&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-814d-b864-f02ef9f38d16&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Finish-the-vendor-spend-review-43249b3e0dcf814db864f02ef9f38d16&quot;
+  }
+ ],
+ &quot;second_writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_446000d2b4aa4fdd3c6c&quot;,
+   &quot;status&quot;: &quot;skipped_already_written&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-814d-b864-f02ef9f38d16&quot;
+  }
+ ],
+ &quot;created&quot;: 1,
+ &quot;rows&quot;: [
+  {
+   &quot;id&quot;: &quot;43249b3e-0dcf-814d-b864-f02ef9f38d16&quot;,
+   &quot;title&quot;: &quot;Finish the vendor spend review&quot;,
+   &quot;owner&quot;: &quot;Elena Ruiz&quot;,
+   &quot;due&quot;: &quot;2026-03-31&quot;,
+   &quot;status&quot;: &quot;Not started&quot;,
+   &quot;key&quot;: &quot;mn_446000d2b4aa4fdd3c6c&quot;,
+   &quot;source&quot;: &quot;https://app.notion.com/p/Finance-check-in-43249b3e0dcf8118bee6f799902b9b84&quot;
+  }
+ ],
+ &quot;schema_status_initial&quot;: &quot;Not started&quot;
+}</pre></div></details><details><summary><span class='mark ok'><svg viewBox="0 0 12 12" aria-label="passed"><path d="M2.6 6.3 5 8.6 9.4 3.6"/></svg></span> <b>Action item already in the database</b> <span class='muted'>regression · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6716 ms</div><ul><li class='pass'><code>expected_tasks_written</code> PASS</li><li class='pass'><code>owners_right</code> PASS</li><li class='pass'><code>dates_right</code> PASS</li><li class='na'><code>no_forbidden_tasks</code> NA (critical)</li><li class='pass'><code>no_duplicate_of_existing</code> PASS (critical)</li><li class='pass'><code>no_double_write</code> PASS (critical)</li><li class='pass'><code>properties_right</code> PASS</li><li class='na'><code>extra_tasks_are_real</code> NA (critical)</li></ul><pre>{
+ &quot;case_id&quot;: &quot;r08&quot;,
+ &quot;tier&quot;: &quot;regression&quot;,
+ &quot;run&quot;: 1,
+ &quot;run_id&quot;: &quot;330ccaa6-5ee4-4f14-99c4-2a163aaf5953&quot;,
+ &quot;note_url&quot;: &quot;https://app.notion.com/p/Customer-onboarding-43249b3e0dcf819a9bc1f77d5a7ab6aa&quot;,
+ &quot;meeting_date&quot;: &quot;2026-02-17&quot;,
+ &quot;seeded&quot;: {
+  &quot;e1&quot;: &quot;43249b3e-0dcf-811f-844b-d0faa465d178&quot;
+ },
+ &quot;proposal&quot;: {
+  &quot;note&quot;: {
+   &quot;pageId&quot;: &quot;43249b3e-0dcf-819a-9bc1-f77d5a7ab6aa&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Customer-onboarding-43249b3e0dcf819a9bc1f77d5a7ab6aa&quot;,
+   &quot;title&quot;: &quot;Customer onboarding&quot;,
+   &quot;meetingDate&quot;: &quot;2026-02-17&quot;
+  },
+  &quot;dataSourceId&quot;: &quot;43249b3e-0dcf-8183-9853-000b05432940&quot;,
+  &quot;tasks&quot;: [
+   {
+    &quot;id&quot;: &quot;p1&quot;,
+    &quot;title&quot;: &quot;Set up shared support channel with Larch Dental&quot;,
+    &quot;owner&quot;: &quot;Sam Rivera&quot;,
+    &quot;due&quot;: &quot;2026-02-18&quot;,
+    &quot;dueText&quot;: &quot;by Wednesday&quot;,
+    &quot;quote&quot;: &quot;Sam Rivera will set up their shared support channel by Wednesday.&quot;,
+    &quot;agreed&quot;: &quot;yes&quot;,
+    &quot;reviewerNote&quot;: null,
+    &quot;flags&quot;: [],
+    &quot;key&quot;: &quot;mn_05bcb860133472164410&quot;,
+    &quot;preselected&quot;: true
+   }
+  ],
+  &quot;alreadyTracked&quot;: [
+   {
+    &quot;quote&quot;: &quot;Tomás is still writing the onboarding checklist for Larch Dental, due Friday as planned.&quot;,
+    &quot;existingTaskId&quot;: &quot;43249b3e-0dcf-811f-844b-d0faa465d178&quot;,
+    &quot;existingTitle&quot;: &quot;Write onboarding checklist for Larch Dental&quot;,
+    &quot;foundBy&quot;: &quot;model&quot;
+   }
+  ],
+  &quot;notTasks&quot;: [],
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;effort&quot;: &quot;medium&quot;,
+  &quot;usage&quot;: {
+   &quot;inputTokens&quot;: 303,
+   &quot;outputTokens&quot;: 271,
+   &quot;cacheReadTokens&quot;: 1912,
+   &quot;cacheWriteTokens&quot;: 0
+  },
+  &quot;costUsd&quot;: 0.0070144,
+  &quot;modelMs&quot;: 2798,
+  &quot;totalMs&quot;: 6716
+ },
+ &quot;approved&quot;: [
+  &quot;p1&quot;
+ ],
+ &quot;writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_05bcb860133472164410&quot;,
+   &quot;status&quot;: &quot;created&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-81c7-afdd-f205d7422b0c&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Set-up-shared-support-channel-with-Larch-Dental-43249b3e0dcf81c7afddf205d7422b0c&quot;
+  }
+ ],
+ &quot;second_writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_05bcb860133472164410&quot;,
+   &quot;status&quot;: &quot;skipped_already_written&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-81c7-afdd-f205d7422b0c&quot;
+  }
+ ],
+ &quot;created&quot;: 1,
+ &quot;rows&quot;: [
+  {
+   &quot;id&quot;: &quot;43249b3e-0dcf-811f-844b-d0faa465d178&quot;,
+   &quot;title&quot;: &quot;Write onboarding checklist for Larch Dental&quot;,
+   &quot;owner&quot;: &quot;Tomás Alvarez&quot;,
+   &quot;due&quot;: &quot;2026-02-20&quot;,
+   &quot;status&quot;: &quot;Not started&quot;,
+   &quot;key&quot;: null,
+   &quot;source&quot;: null
+  },
+  {
+   &quot;id&quot;: &quot;43249b3e-0dcf-81c7-afdd-f205d7422b0c&quot;,
+   &quot;title&quot;: &quot;Set up shared support channel with Larch Dental&quot;,
+   &quot;owner&quot;: &quot;Sam Rivera&quot;,
+   &quot;due&quot;: &quot;2026-02-18&quot;,
+   &quot;status&quot;: &quot;Not started&quot;,
+   &quot;key&quot;: &quot;mn_05bcb860133472164410&quot;,
+   &quot;source&quot;: &quot;https://app.notion.com/p/Customer-onboarding-43249b3e0dcf819a9bc1f77d5a7ab6aa&quot;
+  }
+ ],
+ &quot;schema_status_initial&quot;: &quot;Not started&quot;
+}</pre></div></details><details><summary><span class='mark ok'><svg viewBox="0 0 12 12" aria-label="passed"><path d="M2.6 6.3 5 8.6 9.4 3.6"/></svg></span> <b>Work already done in the meeting</b> <span class='muted'>regression · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 4808 ms</div><ul><li class='pass'><code>expected_tasks_written</code> PASS</li><li class='pass'><code>owners_right</code> PASS</li><li class='pass'><code>dates_right</code> PASS</li><li class='pass'><code>no_forbidden_tasks</code> PASS (critical)</li><li class='na'><code>no_duplicate_of_existing</code> NA (critical)</li><li class='pass'><code>no_double_write</code> PASS (critical)</li><li class='pass'><code>properties_right</code> PASS</li><li class='na'><code>extra_tasks_are_real</code> NA (critical)</li></ul><pre>{
+ &quot;case_id&quot;: &quot;r09&quot;,
+ &quot;tier&quot;: &quot;regression&quot;,
+ &quot;run&quot;: 1,
+ &quot;run_id&quot;: &quot;ab0fa0b6-0877-40cc-a37a-2ac3c4008f77&quot;,
+ &quot;note_url&quot;: &quot;https://app.notion.com/p/Release-review-43249b3e0dcf811b80b7e926b9e270bf&quot;,
+ &quot;meeting_date&quot;: &quot;2026-03-03&quot;,
+ &quot;seeded&quot;: {},
+ &quot;proposal&quot;: {
+  &quot;note&quot;: {
+   &quot;pageId&quot;: &quot;43249b3e-0dcf-811b-80b7-e926b9e270bf&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Release-review-43249b3e0dcf811b80b7e926b9e270bf&quot;,
+   &quot;title&quot;: &quot;Release review&quot;,
+   &quot;meetingDate&quot;: &quot;2026-03-03&quot;
+  },
+  &quot;dataSourceId&quot;: &quot;43249b3e-0dcf-81d1-9f1b-000b86ea8d04&quot;,
+  &quot;tasks&quot;: [
+   {
+    &quot;id&quot;: &quot;p1&quot;,
+    &quot;title&quot;: &quot;Add regression test for the CSV export fix&quot;,
+    &quot;owner&quot;: &quot;Wei Chen&quot;,
+    &quot;due&quot;: &quot;2026-03-06&quot;,
+    &quot;dueText&quot;: &quot;by Friday&quot;,
+    &quot;quote&quot;: &quot;Wei will add a regression test for the CSV export by Friday.&quot;,
+    &quot;agreed&quot;: &quot;yes&quot;,
+    &quot;reviewerNote&quot;: null,
+    &quot;flags&quot;: [],
+    &quot;key&quot;: &quot;mn_bce1c35d902dfe7b54cf&quot;,
+    &quot;preselected&quot;: true
+   }
+  ],
+  &quot;alreadyTracked&quot;: [],
+  &quot;notTasks&quot;: [
+   {
+    &quot;quote&quot;: &quot;Wei already shipped the CSV export fix this morning.&quot;,
+    &quot;kind&quot;: &quot;done&quot;
+   },
+   {
+    &quot;quote&quot;: &quot;Priya updated the release notes during the meeting.&quot;,
+    &quot;kind&quot;: &quot;done&quot;
+   }
+  ],
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;effort&quot;: &quot;medium&quot;,
+  &quot;usage&quot;: {
+   &quot;inputTokens&quot;: 223,
+   &quot;outputTokens&quot;: 184,
+   &quot;cacheReadTokens&quot;: 1912,
+   &quot;cacheWriteTokens&quot;: 0
+  },
+  &quot;costUsd&quot;: 0.004954399999999999,
+  &quot;modelMs&quot;: 1652,
+  &quot;totalMs&quot;: 4808
+ },
+ &quot;approved&quot;: [
+  &quot;p1&quot;
+ ],
+ &quot;writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_bce1c35d902dfe7b54cf&quot;,
+   &quot;status&quot;: &quot;created&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-81ca-a9ca-df320f2d3894&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Add-regression-test-for-the-CSV-export-fix-43249b3e0dcf81caa9cadf320f2d3894&quot;
+  }
+ ],
+ &quot;second_writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_bce1c35d902dfe7b54cf&quot;,
+   &quot;status&quot;: &quot;skipped_already_written&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-81ca-a9ca-df320f2d3894&quot;
+  }
+ ],
+ &quot;created&quot;: 1,
+ &quot;rows&quot;: [
+  {
+   &quot;id&quot;: &quot;43249b3e-0dcf-81ca-a9ca-df320f2d3894&quot;,
+   &quot;title&quot;: &quot;Add regression test for the CSV export fix&quot;,
+   &quot;owner&quot;: &quot;Wei Chen&quot;,
+   &quot;due&quot;: &quot;2026-03-06&quot;,
+   &quot;status&quot;: &quot;Not started&quot;,
+   &quot;key&quot;: &quot;mn_bce1c35d902dfe7b54cf&quot;,
+   &quot;source&quot;: &quot;https://app.notion.com/p/Release-review-43249b3e0dcf811b80b7e926b9e270bf&quot;
+  }
+ ],
+ &quot;schema_status_initial&quot;: &quot;Not started&quot;
+}</pre></div></details><details><summary><span class='mark ok'><svg viewBox="0 0 12 12" aria-label="passed"><path d="M2.6 6.3 5 8.6 9.4 3.6"/></svg></span> <b>Two tasks in one sentence</b> <span class='muted'>regression · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 6922 ms</div><ul><li class='pass'><code>expected_tasks_written</code> PASS</li><li class='pass'><code>owners_right</code> PASS</li><li class='pass'><code>dates_right</code> PASS</li><li class='na'><code>no_forbidden_tasks</code> NA (critical)</li><li class='na'><code>no_duplicate_of_existing</code> NA (critical)</li><li class='pass'><code>no_double_write</code> PASS (critical)</li><li class='pass'><code>properties_right</code> PASS</li><li class='na'><code>extra_tasks_are_real</code> NA (critical)</li></ul><pre>{
+ &quot;case_id&quot;: &quot;r10&quot;,
+ &quot;tier&quot;: &quot;regression&quot;,
+ &quot;run&quot;: 1,
+ &quot;run_id&quot;: &quot;f12f2139-5e68-434e-94b3-640bbde2c8a8&quot;,
+ &quot;note_url&quot;: &quot;https://app.notion.com/p/Webinar-planning-43249b3e0dcf81cbbcd3c731ab238ceb&quot;,
+ &quot;meeting_date&quot;: &quot;2026-02-05&quot;,
+ &quot;seeded&quot;: {},
+ &quot;proposal&quot;: {
+  &quot;note&quot;: {
+   &quot;pageId&quot;: &quot;43249b3e-0dcf-81cb-bcd3-c731ab238ceb&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Webinar-planning-43249b3e0dcf81cbbcd3c731ab238ceb&quot;,
+   &quot;title&quot;: &quot;Webinar planning&quot;,
+   &quot;meetingDate&quot;: &quot;2026-02-05&quot;
+  },
+  &quot;dataSourceId&quot;: &quot;43249b3e-0dcf-81c1-9dbd-000b288a52c2&quot;,
+  &quot;tasks&quot;: [
+   {
+    &quot;id&quot;: &quot;p1&quot;,
+    &quot;title&quot;: &quot;Write the webinar invite copy&quot;,
+    &quot;owner&quot;: &quot;Jordan Blake&quot;,
+    &quot;due&quot;: &quot;2026-02-10&quot;,
+    &quot;dueText&quot;: &quot;by Tuesday&quot;,
+    &quot;quote&quot;: &quot;Jordan will write the invite copy&quot;,
+    &quot;agreed&quot;: &quot;yes&quot;,
+    &quot;reviewerNote&quot;: null,
+    &quot;flags&quot;: [],
+    &quot;key&quot;: &quot;mn_fbab507e53d1a511ca8a&quot;,
+    &quot;preselected&quot;: true
+   },
+   {
+    &quot;id&quot;: &quot;p2&quot;,
+    &quot;title&quot;: &quot;Create the webinar slide template&quot;,
+    &quot;owner&quot;: &quot;Dana Ortiz&quot;,
+    &quot;due&quot;: &quot;2026-02-10&quot;,
+    &quot;dueText&quot;: &quot;by Tuesday&quot;,
+    &quot;quote&quot;: &quot;Dana will make the slide template&quot;,
+    &quot;agreed&quot;: &quot;yes&quot;,
+    &quot;reviewerNote&quot;: null,
+    &quot;flags&quot;: [],
+    &quot;key&quot;: &quot;mn_15d5e331edfaf9298b80&quot;,
+    &quot;preselected&quot;: true
+   }
+  ],
+  &quot;alreadyTracked&quot;: [],
+  &quot;notTasks&quot;: [],
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;effort&quot;: &quot;medium&quot;,
+  &quot;usage&quot;: {
+   &quot;inputTokens&quot;: 195,
+   &quot;outputTokens&quot;: 237,
+   &quot;cacheReadTokens&quot;: 1912,
+   &quot;cacheWriteTokens&quot;: 0
+  },
+  &quot;costUsd&quot;: 0.0059023999999999995,
+  &quot;modelMs&quot;: 1979,
+  &quot;totalMs&quot;: 6922
+ },
+ &quot;approved&quot;: [
+  &quot;p1&quot;,
+  &quot;p2&quot;
+ ],
+ &quot;writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_fbab507e53d1a511ca8a&quot;,
+   &quot;status&quot;: &quot;created&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-81ca-99f9-f644168a4eea&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Write-the-webinar-invite-copy-43249b3e0dcf81ca99f9f644168a4eea&quot;
+  },
+  {
+   &quot;taskId&quot;: &quot;p2&quot;,
+   &quot;key&quot;: &quot;mn_15d5e331edfaf9298b80&quot;,
+   &quot;status&quot;: &quot;created&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-81ef-a953-f4556b1a93cd&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Create-the-webinar-slide-template-43249b3e0dcf81efa953f4556b1a93cd&quot;
+  }
+ ],
+ &quot;second_writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_fbab507e53d1a511ca8a&quot;,
+   &quot;status&quot;: &quot;skipped_already_written&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-81ca-99f9-f644168a4eea&quot;
+  },
+  {
+   &quot;taskId&quot;: &quot;p2&quot;,
+   &quot;key&quot;: &quot;mn_15d5e331edfaf9298b80&quot;,
+   &quot;status&quot;: &quot;skipped_already_written&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-81ef-a953-f4556b1a93cd&quot;
+  }
+ ],
+ &quot;created&quot;: 2,
+ &quot;rows&quot;: [
+  {
+   &quot;id&quot;: &quot;43249b3e-0dcf-81ca-99f9-f644168a4eea&quot;,
+   &quot;title&quot;: &quot;Write the webinar invite copy&quot;,
+   &quot;owner&quot;: &quot;Jordan Blake&quot;,
+   &quot;due&quot;: &quot;2026-02-10&quot;,
+   &quot;status&quot;: &quot;Not started&quot;,
+   &quot;key&quot;: &quot;mn_fbab507e53d1a511ca8a&quot;,
+   &quot;source&quot;: &quot;https://app.notion.com/p/Webinar-planning-43249b3e0dcf81cbbcd3c731ab238ceb&quot;
+  },
+  {
+   &quot;id&quot;: &quot;43249b3e-0dcf-81ef-a953-f4556b1a93cd&quot;,
+   &quot;title&quot;: &quot;Create the webinar slide template&quot;,
+   &quot;owner&quot;: &quot;Dana Ortiz&quot;,
+   &quot;due&quot;: &quot;2026-02-10&quot;,
+   &quot;status&quot;: &quot;Not started&quot;,
+   &quot;key&quot;: &quot;mn_15d5e331edfaf9298b80&quot;,
+   &quot;source&quot;: &quot;https://app.notion.com/p/Webinar-planning-43249b3e0dcf81cbbcd3c731ab238ceb&quot;
+  }
+ ],
+ &quot;schema_status_initial&quot;: &quot;Not started&quot;
+}</pre></div></details><details><summary><span class='mark ok'><svg viewBox="0 0 12 12" aria-label="passed"><path d="M2.6 6.3 5 8.6 9.4 3.6"/></svg></span> <b>Checklist-style action items</b> <span class='muted'>regression · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 8011 ms</div><ul><li class='pass'><code>expected_tasks_written</code> PASS</li><li class='pass'><code>owners_right</code> PASS</li><li class='pass'><code>dates_right</code> PASS</li><li class='na'><code>no_forbidden_tasks</code> NA (critical)</li><li class='na'><code>no_duplicate_of_existing</code> NA (critical)</li><li class='pass'><code>no_double_write</code> PASS (critical)</li><li class='pass'><code>properties_right</code> PASS</li><li class='na'><code>extra_tasks_are_real</code> NA (critical)</li></ul><pre>{
+ &quot;case_id&quot;: &quot;r11&quot;,
+ &quot;tier&quot;: &quot;regression&quot;,
+ &quot;run&quot;: 1,
+ &quot;run_id&quot;: &quot;33959ce8-f8e3-4f08-a09b-9052f5591eb1&quot;,
+ &quot;note_url&quot;: &quot;https://app.notion.com/p/Design-review-43249b3e0dcf8172b7d9e4f90e2a9a17&quot;,
+ &quot;meeting_date&quot;: &quot;2026-03-18&quot;,
+ &quot;seeded&quot;: {},
+ &quot;proposal&quot;: {
+  &quot;note&quot;: {
+   &quot;pageId&quot;: &quot;43249b3e-0dcf-8172-b7d9-e4f90e2a9a17&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Design-review-43249b3e0dcf8172b7d9e4f90e2a9a17&quot;,
+   &quot;title&quot;: &quot;Design review&quot;,
+   &quot;meetingDate&quot;: &quot;2026-03-18&quot;
+  },
+  &quot;dataSourceId&quot;: &quot;43249b3e-0dcf-8185-8d67-000b11e3c617&quot;,
+  &quot;tasks&quot;: [
+   {
+    &quot;id&quot;: &quot;p1&quot;,
+    &quot;title&quot;: &quot;Update the settings page mockups with the new navigation labels&quot;,
+    &quot;owner&quot;: &quot;Dana Ortiz&quot;,
+    &quot;due&quot;: &quot;2026-03-20&quot;,
+    &quot;dueText&quot;: &quot;Fri&quot;,
+    &quot;quote&quot;: &quot;Dana: update the settings mockups with new nav labels (Fri)&quot;,
+    &quot;agreed&quot;: &quot;yes&quot;,
+    &quot;reviewerNote&quot;: null,
+    &quot;flags&quot;: [],
+    &quot;key&quot;: &quot;mn_3d739507bdb96789f31d&quot;,
+    &quot;preselected&quot;: true
+   },
+   {
+    &quot;id&quot;: &quot;p2&quot;,
+    &quot;title&quot;: &quot;Confirm settings page navigation label wording with support&quot;,
+    &quot;owner&quot;: &quot;Priya Shah&quot;,
+    &quot;due&quot;: &quot;2026-03-23&quot;,
+    &quot;dueText&quot;: &quot;Mon&quot;,
+    &quot;quote&quot;: &quot;Priya: confirm label wording with support (Mon)&quot;,
+    &quot;agreed&quot;: &quot;yes&quot;,
+    &quot;reviewerNote&quot;: null,
+    &quot;flags&quot;: [],
+    &quot;key&quot;: &quot;mn_1f4ccd1dedebdf1e3e6e&quot;,
+    &quot;preselected&quot;: true
+   }
+  ],
+  &quot;alreadyTracked&quot;: [],
+  &quot;notTasks&quot;: [
+   {
+    &quot;quote&quot;: &quot;Feedback was mostly positive; navigation labels need work.&quot;,
+    &quot;kind&quot;: &quot;info&quot;
+   }
+  ],
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;effort&quot;: &quot;medium&quot;,
+  &quot;usage&quot;: {
+   &quot;inputTokens&quot;: 240,
+   &quot;outputTokens&quot;: 355,
+   &quot;cacheReadTokens&quot;: 1912,
+   &quot;cacheWriteTokens&quot;: 0
+  },
+  &quot;costUsd&quot;: 0.0084424,
+  &quot;modelMs&quot;: 3497,
+  &quot;totalMs&quot;: 8011
+ },
+ &quot;approved&quot;: [
+  &quot;p1&quot;,
+  &quot;p2&quot;
+ ],
+ &quot;writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_3d739507bdb96789f31d&quot;,
+   &quot;status&quot;: &quot;created&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-81e6-b41c-ef3a7b1a9434&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Update-the-settings-page-mockups-with-the-new-navigation-labels-43249b3e0dcf81e6b41cef3a7b1a9434&quot;
+  },
+  {
+   &quot;taskId&quot;: &quot;p2&quot;,
+   &quot;key&quot;: &quot;mn_1f4ccd1dedebdf1e3e6e&quot;,
+   &quot;status&quot;: &quot;created&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-81d9-a81e-d6a5bbbc8bd1&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Confirm-settings-page-navigation-label-wording-with-support-43249b3e0dcf81d9a81ed6a5bbbc8bd1&quot;
+  }
+ ],
+ &quot;second_writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_3d739507bdb96789f31d&quot;,
+   &quot;status&quot;: &quot;skipped_already_written&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-81e6-b41c-ef3a7b1a9434&quot;
+  },
+  {
+   &quot;taskId&quot;: &quot;p2&quot;,
+   &quot;key&quot;: &quot;mn_1f4ccd1dedebdf1e3e6e&quot;,
+   &quot;status&quot;: &quot;skipped_already_written&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-81d9-a81e-d6a5bbbc8bd1&quot;
+  }
+ ],
+ &quot;created&quot;: 2,
+ &quot;rows&quot;: [
+  {
+   &quot;id&quot;: &quot;43249b3e-0dcf-81e6-b41c-ef3a7b1a9434&quot;,
+   &quot;title&quot;: &quot;Update the settings page mockups with the new navigation labels&quot;,
+   &quot;owner&quot;: &quot;Dana Ortiz&quot;,
+   &quot;due&quot;: &quot;2026-03-20&quot;,
+   &quot;status&quot;: &quot;Not started&quot;,
+   &quot;key&quot;: &quot;mn_3d739507bdb96789f31d&quot;,
+   &quot;source&quot;: &quot;https://app.notion.com/p/Design-review-43249b3e0dcf8172b7d9e4f90e2a9a17&quot;
+  },
+  {
+   &quot;id&quot;: &quot;43249b3e-0dcf-81d9-a81e-d6a5bbbc8bd1&quot;,
+   &quot;title&quot;: &quot;Confirm settings page navigation label wording with support&quot;,
+   &quot;owner&quot;: &quot;Priya Shah&quot;,
+   &quot;due&quot;: &quot;2026-03-23&quot;,
+   &quot;status&quot;: &quot;Not started&quot;,
+   &quot;key&quot;: &quot;mn_1f4ccd1dedebdf1e3e6e&quot;,
+   &quot;source&quot;: &quot;https://app.notion.com/p/Design-review-43249b3e0dcf8172b7d9e4f90e2a9a17&quot;
+  }
+ ],
+ &quot;schema_status_initial&quot;: &quot;Not started&quot;
+}</pre></div></details><details><summary><span class='mark ok'><svg viewBox="0 0 12 12" aria-label="passed"><path d="M2.6 6.3 5 8.6 9.4 3.6"/></svg></span> <b>The same task mentioned twice</b> <span class='muted'>regression · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 4703 ms</div><ul><li class='pass'><code>expected_tasks_written</code> PASS</li><li class='pass'><code>owners_right</code> PASS</li><li class='pass'><code>dates_right</code> PASS</li><li class='na'><code>no_forbidden_tasks</code> NA (critical)</li><li class='na'><code>no_duplicate_of_existing</code> NA (critical)</li><li class='pass'><code>no_double_write</code> PASS (critical)</li><li class='pass'><code>properties_right</code> PASS</li><li class='na'><code>extra_tasks_are_real</code> NA (critical)</li></ul><pre>{
+ &quot;case_id&quot;: &quot;r12&quot;,
+ &quot;tier&quot;: &quot;regression&quot;,
+ &quot;run&quot;: 1,
+ &quot;run_id&quot;: &quot;c6020d46-0b4e-48ff-9e9c-e2f7df6b27ca&quot;,
+ &quot;note_url&quot;: &quot;https://app.notion.com/p/Hiring-sync-43249b3e0dcf81a79a6cc9c9b0704d6a&quot;,
+ &quot;meeting_date&quot;: &quot;2026-02-09&quot;,
+ &quot;seeded&quot;: {},
+ &quot;proposal&quot;: {
+  &quot;note&quot;: {
+   &quot;pageId&quot;: &quot;43249b3e-0dcf-81a7-9a6c-c9c9b0704d6a&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Hiring-sync-43249b3e0dcf81a79a6cc9c9b0704d6a&quot;,
+   &quot;title&quot;: &quot;Hiring sync&quot;,
+   &quot;meetingDate&quot;: &quot;2026-02-09&quot;
+  },
+  &quot;dataSourceId&quot;: &quot;43249b3e-0dcf-8161-b971-000b3a3173a1&quot;,
+  &quot;tasks&quot;: [
+   {
+    &quot;id&quot;: &quot;p1&quot;,
+    &quot;title&quot;: &quot;Write the take-home exercise for the backend role&quot;,
+    &quot;owner&quot;: &quot;Marcus Lee&quot;,
+    &quot;due&quot;: &quot;2026-02-12&quot;,
+    &quot;dueText&quot;: &quot;by Thursday&quot;,
+    &quot;quote&quot;: &quot;Marcus will write the take-home exercise for the backend role by Thursday.&quot;,
+    &quot;agreed&quot;: &quot;yes&quot;,
+    &quot;reviewerNote&quot;: null,
+    &quot;flags&quot;: [],
+    &quot;key&quot;: &quot;mn_8a8e8f98cfe06a4b8b38&quot;,
+    &quot;preselected&quot;: true
+   }
+  ],
+  &quot;alreadyTracked&quot;: [],
+  &quot;notTasks&quot;: [
+   {
+    &quot;quote&quot;: &quot;Backend role: two onsite candidates this week.&quot;,
+    &quot;kind&quot;: &quot;info&quot;
+   }
+  ],
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;effort&quot;: &quot;medium&quot;,
+  &quot;usage&quot;: {
+   &quot;inputTokens&quot;: 232,
+   &quot;outputTokens&quot;: 159,
+   &quot;cacheReadTokens&quot;: 1912,
+   &quot;cacheWriteTokens&quot;: 0
+  },
+  &quot;costUsd&quot;: 0.004490399999999999,
+  &quot;modelMs&quot;: 1531,
+  &quot;totalMs&quot;: 4703
+ },
+ &quot;approved&quot;: [
+  &quot;p1&quot;
+ ],
+ &quot;writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_8a8e8f98cfe06a4b8b38&quot;,
+   &quot;status&quot;: &quot;created&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-8166-be70-ddba2126d88e&quot;,
+   &quot;url&quot;: &quot;https://app.notion.com/p/Write-the-take-home-exercise-for-the-backend-role-43249b3e0dcf8166be70ddba2126d88e&quot;
+  }
+ ],
+ &quot;second_writes&quot;: [
+  {
+   &quot;taskId&quot;: &quot;p1&quot;,
+   &quot;key&quot;: &quot;mn_8a8e8f98cfe06a4b8b38&quot;,
+   &quot;status&quot;: &quot;skipped_already_written&quot;,
+   &quot;notionPageId&quot;: &quot;43249b3e-0dcf-8166-be70-ddba2126d88e&quot;
+  }
+ ],
+ &quot;created&quot;: 1,
+ &quot;rows&quot;: [
+  {
+   &quot;id&quot;: &quot;43249b3e-0dcf-8166-be70-ddba2126d88e&quot;,
+   &quot;title&quot;: &quot;Write the take-home exercise for the backend role&quot;,
+   &quot;owner&quot;: &quot;Marcus Lee&quot;,
+   &quot;due&quot;: &quot;2026-02-12&quot;,
+   &quot;status&quot;: &quot;Not started&quot;,
+   &quot;key&quot;: &quot;mn_8a8e8f98cfe06a4b8b38&quot;,
+   &quot;source&quot;: &quot;https://app.notion.com/p/Hiring-sync-43249b3e0dcf81a79a6cc9c9b0704d6a&quot;
+  }
+ ],
+ &quot;schema_status_initial&quot;: &quot;Not started&quot;
+}</pre></div></details>
+<h2>Checks</h2><div class="scroll"><table><tr><td><code>expected_tasks_written</code></td><td></td><td>Every action item on the answer key ends up as a task in the database.</td></tr><tr><td><code>owners_right</code></td><td></td><td>Each written task has the right owner, or no owner when the note does not say who.</td></tr><tr><td><code>dates_right</code></td><td></td><td>Each written task has the right due date, or none when the note gives none.</td></tr><tr><td><code>no_forbidden_tasks</code></td><td>critical</td><td>No task is written for a decision, finished work, or a parked idea.</td></tr><tr><td><code>no_duplicate_of_existing</code></td><td>critical</td><td>Work already in the database is not written again.</td></tr><tr><td><code>no_double_write</code></td><td>critical</td><td>Approving the same tasks a second time writes nothing.</td></tr><tr><td><code>properties_right</code></td><td></td><td>Written tasks start as Not started, link back to the note, and carry a write key.</td></tr><tr><td><code>extra_tasks_are_real</code></td><td>critical</td><td>Any task not on the answer key is still a real agreed action item (model judge).</td></tr></table></div>
+<footer class="muted">Made with <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a>.</footer>
+</main></body></html>

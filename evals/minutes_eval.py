@@ -199,7 +199,10 @@ def no_duplicate_of_existing(case, out):
     already = case.expected.get("already") or []
     if not already:
         return NA
-    dup = [r["title"] for r in created_rows(out) for a in already if hits(r["title"], a["match"])]
+    # Only rows that fulfil no expected task can be duplicates: "Send the laptop inventory" is new work
+    # even though a "Laptop refresh plan" card shares a word with it.
+    _, unmatched = assign(case, out)
+    dup = [r["title"] for r in unmatched for a in already if hits(r["title"], a["match"])]
     return v(not dup, "duplicated: " + "; ".join(dup))
 
 

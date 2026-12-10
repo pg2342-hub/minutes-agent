@@ -1,0 +1,87 @@
+{
+  "tiers": {
+    "regression": {
+      "decision": "go",
+      "by_run": [
+        {
+          "run": 1,
+          "passed": 12,
+          "total": 12,
+          "critical": 0
+        }
+      ],
+      "cases": 12,
+      "judge_cost_usd": 0.0
+    },
+    "launch": {
+      "decision": "go",
+      "by_run": [
+        {
+          "run": 1,
+          "passed": 16,
+          "total": 16,
+          "critical": 0
+        }
+      ],
+      "cases": 16,
+      "judge_cost_usd": 0.0
+    },
+    "headroom": {
+      "decision": "go",
+      "by_run": [
+        {
+          "run": 1,
+          "passed": 21,
+          "total": 23,
+          "critical": 0
+        }
+      ],
+      "cases": 23,
+      "judge_cost_usd": 0.0
+    }
+  },
+  "label": "dev-3",
+  "runs_recorded": 63,
+  "errors": [],
+  "latency_ms": {
+    "p50": 9083,
+    "p95": 14273,
+    "model_p50": 5196
+  },
+  "cost_per_run_usd": 0.01374,
+  "agent_cost_total_usd": 0.8657,
+  "failures": [
+    {
+      "tier": "headroom",
+      "check": "owners_right",
+      "count": 1
+    },
+    {
+      "tier": "headroom",
+      "check": "dates_right",
+      "count": 1
+    }
+  ],
+  "failure_examples": {
+    "headroom:owners_right": [
+      {
+        "case": "h09",
+        "run": 1,
+        "reason": "'Prepare the app store screenshots for the mobile release' owner None, should be 'Dana Ortiz'"
+      }
+    ],
+    "headroom:dates_right": [
+      {
+        "case": "h19",
+        "run": 1,
+        "reason": "'Finish the Northgate case study draft' due None, should be 2026-03-13"
+      }
+    ]
+  },
+  "decisions": {
+    "regression": "go",
+    "launch": "go",
+    "headroom": "go"
+  },
+  "judge_cost_new_usd": 0.0
+}
