@@ -18,6 +18,10 @@ import { propose, readContext } from "../core/propose.js";
 import { Store } from "../core/store.js";
 import type { Approval, MeetingNote } from "../core/types.js";
 import { costOf } from "../core/agent.js";
+import Anthropic from "@anthropic-ai/sdk";
+
+let _anthropic: Anthropic | null = null;
+const agentClient = () => (_anthropic ??= new Anthropic());
 
 const PORT = Number(process.env.PORT ?? 8799);
 const BASE_URL = (process.env.BASE_URL ?? `http://localhost:${PORT}`).replace(/\/$/, "");
@@ -45,8 +49,8 @@ app.use(
   secureHeaders({
     contentSecurityPolicy: {
       defaultSrc: ["'self'"],
-      styleSrc: ["'self'", "'unsafe-inline'", "https://pranavgudise.dev", "https://fonts.googleapis.com"],
-      fontSrc: ["'self'", "https://pranavgudise.dev", "https://fonts.gstatic.com"],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      fontSrc: ["'self'"],
       imgSrc: ["'self'", "data:"],
       connectSrc: ["'self'"],
       frameAncestors: ["'none'"],
@@ -269,6 +273,53 @@ app.post("/api/demo/preview", async (c) => {
 
 app.get("/healthz", (c) => c.json({ ok: true }));
 
+// ---------- setup status: what is configured, as yes/no only, never a value ----------
+
+let setupCache: { at: number; body: unknown } | null = null;
+app.get("/api/setup-status", async (c) => {
+  if (setupCache && Date.now() - setupCache.at < 30_000) return c.json(setupCache.body);
+  const check = async (fn: () => Promise<boolean>) => {
+    try {
+      return await fn();
+    } catch {
+      return false;
+    }
+  };
+  const [database, anthropic, notionOauth] = await Promise.all([
+    check(async () => (await store.pool.query("select 1 as ok")).rows[0].ok === 1),
+    // Status-only: reads the model's metadata, costs nothing.
+    check(async () => Boolean(process.env.ANTHROPIC_API_KEY) && (await agentClient().models.retrieve("claude-opus-5-5")).id.length > 0),
+    // A deliberately bad code: Notion answers invalid_grant when the client id and secret are right,
+    // and invalid_client when they are not. No sign-in happens.
+    check(async () => {
+      if (!CLIENT_ID || !CLIENT_SECRET) return false;
+      const res = await fetch("https://api.notion.com/v1/oauth/token", {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: `Basic ${Buffer.from(`${CLIENT_ID}:${CLIENT_SECRET}`).toString("base64")}` },
+        body: JSON.stringify({ grant_type: "authorization_code", code: "minutes-setup-check", redirect_uri: `${BASE_URL}/oauth/callback` }),
+      });
+      const body = (await res.json().catch(() => ({}))) as { error?: string };
+      return body.error !== "invalid_client" && body.error !== "unauthorized";
+    }),
+  ]);
+  const body = {
+    baseUrl: BASE_URL,
+    redirectUri: `${BASE_URL}/oauth/callback`,
+    checks: {
+      database,
+      secret: SECRET.length >= 32,
+      anthropic,
+      oauthId: Boolean(CLIENT_ID),
+      oauthSecret: Boolean(CLIENT_SECRET),
+      notionOauth,
+      https: BASE_URL.startsWith("https://"),
+      demo: existsSync("./dist/web/demo.json"),
+    },
+  };
+  setupCache = { at: Date.now(), body };
+  return c.json(body);
+});
+
 // ---------- static front end ----------
 
 const webRoot = "./dist/web";
@@ -276,8 +327,8 @@ if (existsSync(webRoot)) {
   app.use("/assets/*", serveStatic({ root: webRoot }));
   app.use("/demo.json", serveStatic({ root: webRoot }));
   app.use("/favicon.svg", serveStatic({ root: webRoot }));
-  const index = readFileSync(`${webRoot}/index.html`, "utf8");
-  app.get("*", (c) => c.html(index));
+  // Read per request so a rebuild never serves an index.html that points at deleted assets.
+  app.get("*", (c) => c.html(readFileSync(`${webRoot}/index.html`, "utf8")));
 }
 
 // Clear note content from run logs older than 30 days, once a day.

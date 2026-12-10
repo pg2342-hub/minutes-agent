@@ -1,8 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { Approval, Proposal, WriteResult } from "../../src/core/types";
-import { Review } from "./Review";
+import { Icons, Mark } from "./icons";
+import { Markdown } from "./Markdown";
+import { Review, fmtDate, tintFor } from "./Review";
+import { Setup } from "./Setup";
 
-interface Example {
+export interface Example {
   id: string;
   title: string;
   meetingDate: string;
@@ -11,106 +14,231 @@ interface Example {
   existing: { title: string; owner: string | null }[];
   proposal: Proposal;
 }
+export interface DemoData {
+  label: string;
+  headline?: { launch: string; regression: string; headroom: string; p50: string; cost: string };
+  examples: Example[];
+}
+interface Me {
+  connected: boolean;
+  workspace: string | null;
+  oauth: boolean;
+}
 
+const RESULTS_URL = "https://pranavgudise.dev/minutes-agent/";
+const REPO_URL = "https://github.com/pg2342-hub/minutes-agent";
 const SAMPLE_TEAM = "Priya Shah, Marcus Lee, Dana Ortiz, Jordan Blake, Elena Ruiz";
 
-async function api<T>(path: string, body?: unknown): Promise<T> {
+export async function api<T>(path: string, body?: unknown): Promise<T> {
   const res = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error ?? `Request failed (${res.status})`);
   return data as T;
 }
 
-function Header({ connected }: { connected: boolean }) {
+type Route = "home" | "app" | "setup";
+
+export function App() {
+  const route: Route = location.pathname.startsWith("/app") ? "app" : location.pathname.startsWith("/setup") ? "setup" : "home";
+  const [me, setMe] = useState<Me | null>(null);
+  const [navOpen, setNavOpen] = useState(false);
+  useEffect(() => {
+    api<Me>("/api/me").then(setMe).catch(() => setMe({ connected: false, workspace: null, oauth: false }));
+  }, []);
+
+  const crumb = route === "app" ? me?.workspace || "Your workspace" : route === "setup" ? "Setup" : "Try it";
   return (
-    <header className="app-top">
-      <a className="brand" href="/">
-        <img src="/favicon.svg" alt="" width={22} height={22} /> Minutes
-      </a>
-      <nav>
-        <a href="https://pranavgudise.dev/minutes-agent/">Eval results</a>
-        {connected ? <a href="/app">Your workspace</a> : <a className="btn btn-sm" href="/oauth/start">Connect Notion</a>}
-      </nav>
-    </header>
+    <div className="frame">
+      <Sidebar route={route} me={me} open={navOpen} onClose={() => setNavOpen(false)} />
+      {navOpen && <div className="scrim" onClick={() => setNavOpen(false)} />}
+      <div className="main">
+        <header className="topbar">
+          <div className="crumbs">
+            <button className="btn btn-ghost btn-sm menu-btn" aria-label="Open the sidebar" onClick={() => setNavOpen(true)}>
+              <Icons.menu />
+            </button>
+            <span>Minutes</span>
+            <span className="sep">/</span>
+            <span>{crumb}</span>
+          </div>
+          <div className="top-actions">
+            <a className="btn btn-ghost btn-sm" href={RESULTS_URL}>
+              <Icons.chart /> Eval results
+            </a>
+            {me && !me.connected && me.oauth && (
+              <a className="btn btn-outline btn-sm" href="/oauth/start">
+                <Icons.plug /> Connect Notion
+              </a>
+            )}
+          </div>
+        </header>
+        {route === "home" && <Home me={me} />}
+        {route === "app" && <Workspace me={me} />}
+        {route === "setup" && <Setup />}
+      </div>
+    </div>
   );
 }
 
-export function Home() {
-  const [me, setMe] = useState<{ connected: boolean; oauth: boolean }>({ connected: false, oauth: true });
-  const [examples, setExamples] = useState<Example[]>([]);
-  const [pick, setPick] = useState(0);
-  const [mode, setMode] = useState<"example" | "paste">("example");
-
-  useEffect(() => {
-    api<{ connected: boolean; oauth: boolean }>("/api/me").then(setMe).catch(() => undefined);
-    fetch("/demo.json").then((r) => r.json()).then((d) => setExamples(d.examples)).catch(() => undefined);
-  }, []);
-
-  const ex = examples[pick];
+function Sidebar({ route, me, open, onClose }: { route: Route; me: Me | null; open: boolean; onClose: () => void }) {
+  const item = (href: string, r: Route | null, icon: ReactNode, label: string) => (
+    <a className="nav-item" href={href} aria-current={r === route ? "page" : undefined} onClick={onClose}>
+      {icon}
+      {label}
+    </a>
+  );
   return (
-    <>
-      <Header connected={me.connected} />
-      <main>
-        <section className="lead">
-          <h1>Minutes</h1>
+    <nav className={`side ${open ? "open" : ""}`} aria-label="Minutes">
+      <div className="side-head">
+        <Mark /> Minutes
+      </div>
+      <div className="side-nav">
+        {item("/", "home", <Icons.sparkle />, "Try it")}
+        {me?.connected ? item("/app", "app", <Icons.database />, me.workspace || "Your workspace") : me?.oauth ? item("/oauth/start", null, <Icons.plug />, "Connect Notion") : null}
+        {item("/setup", "setup", <Icons.gear />, "Setup")}
+      </div>
+      <div className="side-label">About</div>
+      <div className="side-nav">
+        {item(RESULTS_URL, null, <Icons.chart />, "Eval results")}
+        {item(REPO_URL, null, <Icons.github />, "Code on GitHub")}
+        {item("https://pranavgudise.dev/minutes-agent/privacy/", null, <Icons.shield />, "Privacy")}
+      </div>
+      <p className="side-foot">
+        Works with Notion through its public API. An independent, open-source project (MIT) by <a href="https://pranavgudise.dev">Pranav Gudise</a>; not made by Notion or Anthropic.
+      </p>
+    </nav>
+  );
+}
+
+function Home({ me }: { me: Me | null }) {
+  const [data, setData] = useState<DemoData | null>(null);
+  const [view, setView] = useState<"example" | "paste">("example");
+  useEffect(() => {
+    fetch("/demo.json").then((r) => r.json()).then(setData).catch(() => undefined);
+  }, []);
+  const h = data?.headline;
+
+  return (
+    <main className="page">
+      <div className="page-icon" aria-hidden="true">📝</div>
+      <h1 className="page-title">Minutes</h1>
+      <p className="page-lede">
+        Turn a meeting note into tasks in your Notion task database, each with an owner, a due date and a link back to the note. You check the list first; nothing is written until you approve it, and nothing is written twice.
+      </p>
+
+      <div className="props">
+        <Prop icon={<Icons.chart />} name="Eval">
+          {h ? (
+            <>
+              <a className="chip t-green" href={RESULTS_URL}>
+                {h.launch} whole meetings right on 3 runs
+              </a>
+              <span className="muted num">{h.p50} median, {h.cost} per note</span>
+            </>
+          ) : (
+            <a className="link" href={RESULTS_URL}>Results page</a>
+          )}
+        </Prop>
+        <Prop icon={<Icons.sparkle />} name="Model">
+          <span className="chip t-purple">Claude Opus 5.5</span>
+          <span className="muted">then code checks every owner, date, quote and duplicate</span>
+        </Prop>
+      </div>
+
+      {me?.connected && (
+        <div className="callout blue">
+          <Icons.database />
           <p>
-            Minutes reads a meeting note in Notion and drafts the follow-up tasks for your task database, with an owner, a due date and a link
-            back to the note. You check the list before anything is written. Work that is already on the board is not added twice.
+            You're connected to {me.workspace || "your workspace"}. <a className="link" href="/app">Draft tasks from your own notes</a>.
           </p>
-        </section>
-
-        <div className="seg" role="radiogroup" aria-label="Demo mode">
-          <button role="radio" aria-checked={mode === "example"} onClick={() => setMode("example")}>
-            Recorded examples
-          </button>
-          <button role="radio" aria-checked={mode === "paste"} onClick={() => setMode("paste")}>
-            Paste your own note
-          </button>
         </div>
+      )}
 
-        {mode === "example" ? (
-          <section className="workspace">
-            <div className="pane pane-note">
-              <label className="field">
-                <span className="mono">Example note</span>
-                <select value={pick} onChange={(e) => setPick(Number(e.target.value))}>
-                  {examples.map((e, i) => (
-                    <option key={e.id} value={i}>
-                      {e.title}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {ex && (
-                <>
-                  <p className="mono muted small">Meeting date {ex.meetingDate} · invented team, written for this demo</p>
-                  <pre className="note">{ex.note}</pre>
-                  {ex.existing.length > 0 && (
-                    <div className="aside-list">
-                      <h3>Already in the task database</h3>
-                      <ul>
-                        {ex.existing.map((t) => (
-                          <li key={t.title}>
-                            {t.title} <span className="muted">{t.owner ?? ""}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-            <div className="pane pane-review">
-              {ex ? <Review key={ex.id} proposal={ex.proposal} owners={ex.owners} /> : <p className="muted">Loading examples…</p>}
-              <p className="muted small">A real run, recorded during the eval, on the seeded test workspace.</p>
-            </div>
-          </section>
-        ) : (
-          <Paste />
-        )}
-      </main>
-      <Footer />
-    </>
+      <div className="views" role="tablist" aria-label="Try it">
+        <button className="view" role="tab" aria-selected={view === "example"} onClick={() => setView("example")}>
+          <Icons.page /> Recorded examples
+        </button>
+        <button className="view" role="tab" aria-selected={view === "paste"} onClick={() => setView("paste")}>
+          <Icons.pencil /> Paste a note
+        </button>
+      </div>
+      {view === "example" ? <Examples data={data} /> : <Paste />}
+
+      <h2 className="h2">How it works</h2>
+      <ol className="steps">
+        <li>Share a meeting note and your task database with Minutes, from each page's Connections menu in Notion.</li>
+        <li>Claude reads the note and the open tasks on the board, then proposes tasks, each with the exact quote it came from. Code checks every owner against the database, every date, every quote and every possible duplicate.</li>
+        <li>You check, edit or skip each task, then write. Each task carries a write key, so approving again never adds a second copy.</li>
+      </ol>
+    </main>
+  );
+}
+
+function Prop({ icon, name, children, editable }: { icon: ReactNode; name: string; children: ReactNode; editable?: boolean }) {
+  return (
+    <div className="prop">
+      <div className="prop-key">
+        {icon}
+        {name}
+      </div>
+      <div className={`prop-val ${editable ? "editable" : ""}`}>{children}</div>
+    </div>
+  );
+}
+
+function Examples({ data }: { data: DemoData | null }) {
+  const [pick, setPick] = useState(0);
+  if (!data) return <Skeleton label="Loading the recorded examples" />;
+  const ex = data.examples[pick];
+  return (
+    <div>
+      <div className="props" style={{ marginTop: 6 }}>
+        <Prop icon={<Icons.page />} name="Note" editable>
+          <select value={pick} onChange={(e) => setPick(Number(e.target.value))} aria-label="Example note">
+            {data.examples.map((e, i) => (
+              <option key={e.id} value={i}>
+                {e.title}
+              </option>
+            ))}
+          </select>
+        </Prop>
+        <Prop icon={<Icons.calendar />} name="Meeting date">
+          <span className="num">{fmtDate(ex.meetingDate)}</span>
+        </Prop>
+        <Prop icon={<Icons.database />} name="Task database">
+          {ex.existing.length ? <span>{ex.existing.length} open task{ex.existing.length === 1 ? "" : "s"} already on the board</span> : <span className="faint">Empty board</span>}
+        </Prop>
+      </div>
+      <details className="toggle">
+        <summary>
+          <span className="chev"><Icons.chevron /></span> Meeting note <span className="faint num">{ex.note.split(/\s+/).length.toLocaleString()} words</span>
+        </summary>
+        <div className="toggle-body">
+          <div className="note-body">
+            <Markdown text={ex.note} />
+          </div>
+        </div>
+      </details>
+      {ex.existing.length > 0 && (
+        <details className="toggle">
+          <summary>
+            <span className="chev"><Icons.chevron /></span> Already on the board <span className="faint num">{ex.existing.length}</span>
+          </summary>
+          <div className="toggle-body">
+            {ex.existing.map((t) => (
+              <div className="todo" key={t.title}>
+                <Icons.page />
+                <span className="todo-text">
+                  {t.title} {t.owner && <span className={`chip ${tintFor(t.owner)}`}>{t.owner}</span>}
+                </span>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
+      <Review key={ex.id} proposal={ex.proposal} owners={ex.owners} />
+      <p className="faint small">A real recorded run from the eval, on the seeded test workspace. The team, notes and tasks are invented.</p>
+    </div>
   );
 }
 
@@ -138,51 +266,64 @@ function Paste() {
   };
 
   return (
-    <section className="workspace">
-      <div className="pane pane-note">
-        <label className="field">
-          <span className="mono">Meeting note</span>
-          <textarea rows={14} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Paste notes from a meeting. Don't paste anything confidential: this preview runs on a public demo." />
-        </label>
-        <div className="row">
-          <label className="field grow">
-            <span className="mono">Team (comma separated)</span>
-            <input value={team} onChange={(e) => setTeam(e.target.value)} />
-          </label>
-          <label className="field">
-            <span className="mono">Meeting date</span>
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-          </label>
-        </div>
-        <button className="btn" disabled={busy || note.trim().length < 20} onClick={run}>
-          {busy ? "Reading the note…" : "Draft tasks"}
+    <div>
+      <div className="props" style={{ marginTop: 6 }}>
+        <Prop icon={<Icons.calendar />} name="Meeting date" editable>
+          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} aria-label="Meeting date" />
+        </Prop>
+        <Prop icon={<Icons.person />} name="Team" editable>
+          <input className="text-input" value={team} onChange={(e) => setTeam(e.target.value)} aria-label="Team, comma separated" />
+        </Prop>
+      </div>
+      <textarea
+        className="note-input"
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+        aria-label="Meeting note"
+        placeholder={"Paste notes from a meeting.\n\nFor example:\nPriya will send the revised pricing page to legal by Friday.\nWe decided to keep the annual plan.\nSomeone needs to order badge readers for the second floor."}
+      />
+      <div className="write-row">
+        <button className="btn btn-primary" disabled={busy || note.trim().length < 20} onClick={run}>
+          <Icons.sparkle /> {busy ? "Reading the note…" : "Draft tasks"}
         </button>
-        <p className="muted small">Five previews an hour. The note is sent to Claude to draft the list and is not stored. Nothing is written anywhere.</p>
+        <span className="muted">The note goes to Claude to draft the list and is not stored. Nothing is written anywhere. Five an hour.</span>
       </div>
-      <div className="pane pane-review">
-        {error && <p className="error">{error}</p>}
-        {busy && <p className="muted pulse">Claude is reading the note. This takes about 10 to 20 seconds.</p>}
-        {proposal ? <Review proposal={proposal} owners={owners} /> : !busy && <p className="muted">The proposed tasks show up here.</p>}
-      </div>
-    </section>
+      {error && (
+        <div className="callout red">
+          <Icons.warn />
+          <p>{error}</p>
+        </div>
+      )}
+      {busy && <Skeleton label="Claude is reading the note. This takes about 5 to 15 seconds." />}
+      {proposal && <Review proposal={proposal} owners={owners} />}
+    </div>
   );
 }
 
-export function Workspace() {
-  const [me, setMe] = useState<{ connected: boolean; workspace: string | null } | null>(null);
-  const [notes, setNotes] = useState<{ id: string; title: string; edited: string }[]>([]);
+export function Skeleton({ label }: { label: string }) {
+  return (
+    <div role="status" aria-live="polite">
+      <div className="skeleton" aria-hidden="true">
+        {[92, 76, 84, 60].map((w, i) => (
+          <div key={i} className="sk" style={{ width: `${w}%` }} />
+        ))}
+      </div>
+      <p className="faint small">{label}</p>
+    </div>
+  );
+}
+
+function Workspace({ me }: { me: Me | null }) {
+  const [notes, setNotes] = useState<{ id: string; title: string; edited: string }[] | null>(null);
   const [dbs, setDbs] = useState<{ id: string; title: string }[]>([]);
   const [q, setQ] = useState("");
   const [noteId, setNoteId] = useState("");
-  const [dbId, setDbId] = useState(() => localStorageGet("mn_db") ?? "");
+  const [dbId, setDbId] = useState(() => storeGet("mn_db") ?? "");
   const [run, setRun] = useState<{ runId: string; proposal: Proposal; owners: string[] } | null>(null);
   const [results, setResults] = useState<WriteResult[] | null>(null);
   const [busy, setBusy] = useState<"" | "propose" | "write">("");
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    api<{ connected: boolean; workspace: string | null }>("/api/me").then(setMe);
-  }, []);
   useEffect(() => {
     if (!me?.connected) return;
     api<{ databases: { id: string; title: string }[] }>("/api/databases").then((r) => setDbs(r.databases)).catch((e) => setError(e.message));
@@ -190,36 +331,49 @@ export function Workspace() {
   useEffect(() => {
     if (!me?.connected) return;
     const t = setTimeout(() => {
-      api<{ pages: { id: string; title: string; edited: string }[] }>(`/api/notes?q=${encodeURIComponent(q)}`).then((r) => setNotes(r.pages)).catch((e) => setError(e.message));
+      api<{ pages: { id: string; title: string; edited: string }[] }>(`/api/notes?q=${encodeURIComponent(q)}`)
+        .then((r) => setNotes(r.pages))
+        .catch((e) => setError(e.message));
     }, 250);
     return () => clearTimeout(t);
   }, [q, me?.connected]);
 
-  if (!me) return null;
+  if (!me) return <main className="page"><Skeleton label="Loading" /></main>;
   if (!me.connected) {
-    location.href = "/";
-    return null;
+    return (
+      <main className="page">
+        <div className="page-icon" aria-hidden="true">🔌</div>
+        <h1 className="page-title">Connect Notion</h1>
+        <p className="page-lede">Minutes needs access to a meeting note and the task database to fill. You choose exactly which pages to share on Notion's screen.</p>
+        {me.oauth ? (
+          <a className="btn btn-primary" href="/oauth/start"><Icons.plug /> Connect Notion</a>
+        ) : (
+          <div className="callout yellow"><Icons.warn /><p>Sign-in is not configured on this server yet. <a className="link" href="/setup">Open setup</a>.</p></div>
+        )}
+      </main>
+    );
   }
 
+  const db = dbs.find((d) => d.id === dbId);
   const propose = async () => {
     setBusy("propose");
     setError(null);
     setRun(null);
     setResults(null);
-    localStorageSet("mn_db", dbId);
+    storeSet("mn_db", dbId);
     try {
       const r = await api<{ runId: string; proposal: Proposal; owners: string[] }>("/api/propose", { notePageId: noteId, dataSourceId: dbId });
-      setRun({ runId: r.runId, proposal: r.proposal, owners: r.owners });
+      setRun(r);
     } catch (e) {
       setError((e as Error).message);
     } finally {
       setBusy("");
     }
   };
-
   const write = async (approvals: Approval[]) => {
     if (!run) return;
     setBusy("write");
+    setError(null);
     try {
       const r = await api<{ results: WriteResult[] }>("/api/apply", { runId: run.runId, approvals });
       setResults(r.results);
@@ -231,113 +385,99 @@ export function Workspace() {
   };
 
   return (
-    <>
-      <Header connected />
-      <main>
-        <section className="lead">
-          <h1>{me.workspace || "Your workspace"}</h1>
-          <p>Pick a meeting note and the task database to fill. Only pages you shared with Minutes show up here.</p>
-        </section>
-        <section className="workspace">
-          <div className="pane pane-note">
-            <label className="field">
-              <span className="mono">Meeting note</span>
-              <input placeholder="Search pages" value={q} onChange={(e) => setQ(e.target.value)} />
-            </label>
-            <ul className="picker" role="listbox" aria-label="Meeting notes">
-              {notes.map((n) => (
-                <li key={n.id}>
-                  <button role="option" aria-selected={noteId === n.id} onClick={() => setNoteId(n.id)}>
-                    {n.title}
-                    <span className="mono muted small">{n.edited.slice(0, 10)}</span>
-                  </button>
-                </li>
-              ))}
-              {notes.length === 0 && <li className="muted small">No pages yet. In Notion, open a page, then ••• → Connections → Minutes.</li>}
-            </ul>
-            <label className="field">
-              <span className="mono">Task database</span>
-              <select value={dbId} onChange={(e) => setDbId(e.target.value)}>
-                <option value="">Choose a database</option>
-                {dbs.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.title}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button className="btn" disabled={!noteId || !dbId || busy !== ""} onClick={propose}>
-              {busy === "propose" ? "Reading the note…" : "Draft tasks"}
-            </button>
-          </div>
-          <div className="pane pane-review">
-            {error && <p className="error">{error}</p>}
-            {busy === "propose" && <p className="muted pulse">Reading the note and the database, then drafting tasks.</p>}
-            {run ? (
-              <Review proposal={run.proposal} owners={run.owners} onWrite={write} writing={busy === "write"} results={results} />
-            ) : (
-              busy === "" && <p className="muted">The proposed tasks show up here for you to check.</p>
-            )}
-          </div>
-        </section>
-        <section className="danger">
-          <h2>Your data</h2>
-          <p className="small">
-            Minutes keeps your Notion access token (encrypted), and for each run the numbers plus the proposed task titles and quotes for 30
-            days. It never stores the full note. Deleting removes all of it and revokes Minutes's access in Notion.
-          </p>
-          <DeleteButton />
-        </section>
-      </main>
-      <Footer />
-    </>
+    <main className="page">
+      <div className="page-icon" aria-hidden="true">🗂️</div>
+      <h1 className="page-title">{me.workspace || "Your workspace"}</h1>
+      <p className="page-lede">Pick a meeting note and the task database to fill. Only pages you shared with Minutes show up here.</p>
+
+      <div className="props">
+        <Prop icon={<Icons.database />} name="Task database" editable>
+          <select value={dbId} onChange={(e) => setDbId(e.target.value)} aria-label="Task database">
+            <option value="">Choose a database</option>
+            {dbs.map((d) => (
+              <option key={d.id} value={d.id}>{d.title}</option>
+            ))}
+          </select>
+        </Prop>
+        <Prop icon={<Icons.page />} name="Meeting note">
+          {noteId ? <span>{notes?.find((n) => n.id === noteId)?.title}</span> : <span className="faint">Pick one below</span>}
+        </Prop>
+      </div>
+
+      <div className="picker">
+        <div className="picker-search">
+          <Icons.page />
+          <input placeholder="Search shared pages" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search shared pages" />
+        </div>
+        <ul className="picker-list" role="listbox" aria-label="Meeting notes">
+          {notes === null && <li className="picker-empty">Loading pages…</li>}
+          {notes?.length === 0 && (
+            <li className="picker-empty">No pages yet. In Notion, open a meeting note, then ••• → Connections → Minutes.</li>
+          )}
+          {notes?.map((n) => (
+            <li key={n.id}>
+              <button role="option" aria-selected={noteId === n.id} onClick={() => setNoteId(n.id)}>
+                <Icons.page />
+                <span className="grow">{n.title}</span>
+                <span className="faint small num">{fmtDate(n.edited.slice(0, 10))}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="write-row">
+        <button className="btn btn-primary" disabled={!noteId || !dbId || busy !== ""} onClick={propose}>
+          <Icons.sparkle /> {busy === "propose" ? "Reading the note…" : "Draft tasks"}
+        </button>
+        <span className="muted">Nothing is written yet. You review every task first.</span>
+      </div>
+
+      {error && (
+        <div className="callout red"><Icons.warn /><p>{error}</p></div>
+      )}
+      {busy === "propose" && <Skeleton label="Reading the note and the board, then drafting tasks." />}
+      {run && <Review proposal={run.proposal} owners={run.owners} databaseName={db?.title} onWrite={write} writing={busy === "write"} results={results} />}
+
+      <h2 className="h2">Your data</h2>
+      <p className="muted">
+        Minutes keeps your Notion access token (encrypted), and for each run the timings, the cost, and the proposed task titles with their quotes for 30 days. It never stores the full note.
+      </p>
+      <DeleteData />
+    </main>
   );
 }
 
-function DeleteButton() {
+function DeleteData() {
   const [state, setState] = useState<"idle" | "confirm" | "done">("idle");
-  if (state === "done") return <p className="small">Deleted. Minutes no longer has access to your workspace.</p>;
+  if (state === "done")
+    return (
+      <div className="callout green"><Icons.check /><p>Deleted. Minutes no longer has access to your workspace.</p></div>
+    );
   return state === "idle" ? (
-    <button className="btn btn-quiet" onClick={() => setState("confirm")}>
-      Delete my data
-    </button>
+    <button className="btn btn-danger" onClick={() => setState("confirm")}>Delete my data</button>
   ) : (
-    <div className="row">
-      <button
-        className="btn btn-danger"
-        onClick={async () => {
-          await api("/api/delete-my-data", {});
-          setState("done");
-        }}
-      >
-        Yes, delete everything
-      </button>
-      <button className="btn btn-quiet" onClick={() => setState("idle")}>
-        Cancel
-      </button>
+    <div className="callout red">
+      <Icons.warn />
+      <div>
+        <p>This removes your token, every run log and write record, and revokes Minutes's access in Notion. Tasks already written stay in your database.</p>
+        <div className="write-row" style={{ margin: "10px 0 0" }}>
+          <button className="btn btn-danger" onClick={async () => { await api("/api/delete-my-data", {}); setState("done"); }}>Yes, delete everything</button>
+          <button className="btn btn-ghost" onClick={() => setState("idle")}>Cancel</button>
+        </div>
+      </div>
     </div>
   );
 }
 
-function Footer() {
-  return (
-    <footer className="app-foot small muted">
-      <a href="https://pranavgudise.dev/minutes-agent/privacy/">Privacy</a>
-      <a href="https://pranavgudise.dev/minutes-agent/terms/">Terms</a>
-      <a href="https://github.com/pg2342-hub/minutes-agent">Code on GitHub</a>
-      <span>Built by Pranav Gudise · uses the public Notion API</span>
-    </footer>
-  );
-}
-
-function localStorageGet(k: string): string | null {
+function storeGet(k: string): string | null {
   try {
     return localStorage.getItem(k);
   } catch {
     return null;
   }
 }
-function localStorageSet(k: string, v: string) {
+function storeSet(k: string, v: string) {
   try {
     localStorage.setItem(k, v);
   } catch {

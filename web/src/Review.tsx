@@ -1,16 +1,32 @@
 import { useMemo, useState } from "react";
 import type { Approval, Flag, Proposal, ProposedTask, WriteResult } from "../../src/core/types";
+import { Icons } from "./icons";
 
 const FLAG_TEXT: Record<Flag, string> = {
   owner_unknown: "Owner not in this database",
-  owner_ambiguous: "Name fits more than one person",
-  no_owner: "No owner named",
+  owner_ambiguous: "Name fits two people",
+  no_owner: "No owner",
   due_before_meeting: "Date is before the meeting",
-  quote_not_in_note: "Quote not found in the note",
-  not_clearly_agreed: "May not have been agreed",
-  nobody_took_it: "Nobody took this on in the note",
-  split_from_each: "Copied for the second person",
+  quote_not_in_note: "Quote not in the note",
+  not_clearly_agreed: "May not be agreed",
+  nobody_took_it: "Nobody took this on",
+  split_from_each: "Copied for each person",
 };
+// Flags that are doubts (orange) versus plain information (gray).
+const DOUBT = new Set<Flag>(["owner_unknown", "quote_not_in_note", "due_before_meeting", "not_clearly_agreed", "nobody_took_it"]);
+
+const TINTS = ["t-blue", "t-green", "t-purple", "t-pink", "t-orange", "t-yellow", "t-brown", "t-red"];
+export function tintFor(name: string): string {
+  let h = 0;
+  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return TINTS[h % TINTS.length];
+}
+
+export function fmtDate(iso: string | null): string {
+  if (!iso) return "";
+  const d = new Date(`${iso}T12:00:00Z`);
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
 
 interface Draft {
   checked: boolean;
@@ -22,22 +38,22 @@ interface Draft {
 export function Review(props: {
   proposal: Proposal;
   owners: string[];
-  /** Missing in the demo: the write button explains that writing needs a connected workspace. */
+  databaseName?: string;
+  /** Missing in the demo: the action then explains that writing needs a connected workspace. */
   onWrite?: (approvals: Approval[]) => Promise<void>;
   writing?: boolean;
   results?: WriteResult[] | null;
-  writeLabel?: string;
+  connectHref?: string;
 }) {
   const { proposal, owners } = props;
   const [drafts, setDrafts] = useState<Record<string, Draft>>(() =>
     Object.fromEntries(proposal.tasks.map((t) => [t.id, { checked: t.preselected, title: t.title, owner: t.owner, due: t.due }])),
   );
+  const locked = Boolean(props.results);
   const checked = proposal.tasks.filter((t) => drafts[t.id]?.checked);
   const resultFor = useMemo(() => new Map((props.results ?? []).map((r) => [r.taskId, r])), [props.results]);
-
   const set = (id: string, patch: Partial<Draft>) => setDrafts((d) => ({ ...d, [id]: { ...d[id], ...patch } }));
-  const setAll = (value: boolean) =>
-    setDrafts((d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, { ...v, checked: value }])));
+  const allOn = proposal.tasks.length > 0 && checked.length === proposal.tasks.length;
 
   const approvals = (): Approval[] =>
     checked.map((t) => {
@@ -49,154 +65,191 @@ export function Review(props: {
       return a;
     });
 
+  const created = (props.results ?? []).filter((r) => r.status === "created").length;
+
   return (
-    <div className="review">
-      <div className="review-head">
-        <div>
-          <h2 className="review-title">
-            {proposal.tasks.length === 0 ? "No new tasks in this note" : `${proposal.tasks.length} proposed task${proposal.tasks.length === 1 ? "" : "s"}`}
-          </h2>
-          <p className="review-meta">
-            {(proposal.totalMs / 1000).toFixed(1)} s · ${proposal.costUsd.toFixed(3)} · Claude Opus 5.5
-          </p>
-        </div>
-        {proposal.tasks.length > 1 && !props.results && (
-          <div className="seg" role="group" aria-label="Select tasks">
-            <button type="button" onClick={() => setAll(true)}>Check all</button>
-            <button type="button" onClick={() => setAll(false)}>Clear</button>
-          </div>
-        )}
+    <section aria-label="Proposed tasks">
+      <div className="views" role="tablist" aria-label="Views">
+        <span className="view" role="tab" aria-selected="true">
+          <Icons.table /> Proposed tasks
+          <span className="faint num">{proposal.tasks.length}</span>
+        </span>
       </div>
 
-      <ul className="tasks">
-        {proposal.tasks.map((t) => (
-          <TaskRow
-            key={t.id}
-            task={t}
-            draft={drafts[t.id]}
-            owners={owners}
-            locked={Boolean(props.results)}
-            result={resultFor.get(t.id)}
-            onChange={(patch) => set(t.id, patch)}
-          />
-        ))}
-      </ul>
-
-      {proposal.alreadyTracked.length > 0 && (
-        <section className="aside-list">
-          <h3>Already in the database, not added again</h3>
-          <ul>
-            {proposal.alreadyTracked.map((a) => (
-              <li key={a.existingTaskId}>
-                {a.existingTitle} <span className="mono muted">{a.foundBy === "code" ? "caught by the duplicate check" : "matched by the agent"}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+      {proposal.tasks.length === 0 ? (
+        <div className="callout" style={{ marginTop: 12 }}>
+          <Icons.info />
+          <p>No new tasks in this note. {proposal.alreadyTracked.length ? "Everything it asks for is already on the board." : "It reads as updates and decisions only."}</p>
+        </div>
+      ) : (
+        <div className="table-wrap">
+          <table className="tv">
+            <colgroup>
+              <col className="c-check" />
+              <col />
+              <col className="c-owner" />
+              <col className="c-due" />
+              <col className="c-flags" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th className="c-check">
+                  <div className="cell center" style={{ padding: 0 }}>
+                    <input
+                      type="checkbox"
+                      className="box"
+                      aria-label={allOn ? "Uncheck all tasks" : "Check all tasks"}
+                      checked={allOn}
+                      disabled={locked}
+                      onChange={(e) => setDrafts((d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, { ...v, checked: e.target.checked }])))}
+                    />
+                  </div>
+                </th>
+                <th><span className="th"><Icons.title /> Task</span></th>
+                <th><span className="th"><Icons.person /> Owner</span></th>
+                <th><span className="th"><Icons.calendar /> Due</span></th>
+                <th><span className="th"><Icons.flag /> Check</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {proposal.tasks.map((t) => (
+                <Row key={t.id} task={t} draft={drafts[t.id]} owners={owners} locked={locked} result={resultFor.get(t.id)} onChange={(p) => set(t.id, p)} />
+              ))}
+            </tbody>
+          </table>
+          <div className="table-foot">
+            <span className="num">{checked.length} of {proposal.tasks.length} checked</span>
+            <span>Click any cell to edit it</span>
+          </div>
+        </div>
       )}
 
-      {proposal.notTasks.length > 0 && (
-        <details className="aside-list">
-          <summary>Skipped {proposal.notTasks.length} item{proposal.notTasks.length === 1 ? "" : "s"} that are not tasks</summary>
-          <ul>
-            {proposal.notTasks.map((n, i) => (
-              <li key={i}>
-                <span className="chip">{n.kind}</span> {n.quote}
-              </li>
+      {!locked && proposal.tasks.length > 0 && (
+        <div className="write-row">
+          {props.onWrite ? (
+            <button className="btn btn-primary" disabled={checked.length === 0 || props.writing} onClick={() => props.onWrite!(approvals())}>
+              {props.writing ? "Writing…" : `Write ${checked.length} task${checked.length === 1 ? "" : "s"}${props.databaseName ? ` to ${props.databaseName}` : ""}`}
+            </button>
+          ) : (
+            <a className="btn btn-primary" href={props.connectHref ?? "/oauth/start"}>
+              <Icons.plug /> Connect Notion to write tasks
+            </a>
+          )}
+          <span className="muted">Nothing is written until you press this. Tasks with a doubt start unchecked.</span>
+        </div>
+      )}
+      {locked && (
+        <div className="callout green" style={{ marginTop: 14 }}>
+          <Icons.check />
+          <p>
+            {created} task{created === 1 ? "" : "s"} written{props.databaseName ? ` to ${props.databaseName}` : ""}. Approving the same tasks again writes nothing: each one carries a write key.
+          </p>
+        </div>
+      )}
+
+      <p className="meta-line num">
+        <span>{(proposal.totalMs / 1000).toFixed(1)} s</span>
+        <span>${proposal.costUsd.toFixed(3)}</span>
+        <span>Claude Opus 5.5, then code checks</span>
+      </p>
+
+      {proposal.alreadyTracked.length > 0 && (
+        <details className="toggle" open>
+          <summary>
+            <span className="chev"><Icons.chevron /></span> Already on the board, not added again <span className="faint num">{proposal.alreadyTracked.length}</span>
+          </summary>
+          <div className="toggle-body">
+            {proposal.alreadyTracked.map((a) => (
+              <div key={a.existingTaskId} className="todo">
+                <Icons.page />
+                <span className="todo-text">
+                  {a.existingTitle} <span className="faint small">{a.foundBy === "code" ? "caught by the duplicate check" : "matched by the agent"}</span>
+                </span>
+              </div>
             ))}
-          </ul>
+          </div>
         </details>
       )}
 
-      {!props.results && proposal.tasks.length > 0 && (
-        <div className="write-bar">
-          {props.onWrite ? (
-            <button className="btn" disabled={checked.length === 0 || props.writing} onClick={() => props.onWrite!(approvals())}>
-              {props.writing ? "Writing…" : `Write ${checked.length} task${checked.length === 1 ? "" : "s"} to Notion`}
-            </button>
-          ) : (
-            <a className="btn" href="/oauth/start">
-              {props.writeLabel ?? "Connect Notion to write these"}
-            </a>
-          )}
-          <span className="muted small">Nothing is written until you press this. Flagged tasks start unchecked.</span>
-        </div>
+      {proposal.notTasks.length > 0 && (
+        <details className="toggle">
+          <summary>
+            <span className="chev"><Icons.chevron /></span> Read as not tasks <span className="faint num">{proposal.notTasks.length}</span>
+          </summary>
+          <div className="toggle-body">
+            {proposal.notTasks.map((n, i) => (
+              <div key={i} className="todo">
+                <span className="chip t-gray">{n.kind}</span>
+                <span className="todo-text muted">{n.quote}</span>
+              </div>
+            ))}
+          </div>
+        </details>
       )}
-    </div>
+    </section>
   );
 }
 
-function TaskRow(props: {
-  task: ProposedTask;
-  draft: Draft;
-  owners: string[];
-  locked: boolean;
-  result?: WriteResult;
-  onChange: (p: Partial<Draft>) => void;
-}) {
+function Row(props: { task: ProposedTask; draft: Draft; owners: string[]; locked: boolean; result?: WriteResult; onChange: (p: Partial<Draft>) => void }) {
   const { task, draft, owners, locked, result } = props;
   const ownerOptions = draft.owner && !owners.includes(draft.owner) ? [draft.owner, ...owners] : owners;
   return (
-    <li className={`task ${draft.checked ? "is-on" : ""} ${task.flags.length ? "is-flagged" : ""}`}>
-      <label className="task-check">
-        <input type="checkbox" checked={draft.checked} disabled={locked} onChange={(e) => props.onChange({ checked: e.target.checked })} />
-        <span className="sr-only">Write this task</span>
-      </label>
-      <div className="task-body">
-        <input
-          className="task-title"
-          value={draft.title}
-          disabled={locked}
-          aria-label="Task title"
-          onChange={(e) => props.onChange({ title: e.target.value })}
-        />
-        <div className="task-fields">
-          <label>
-            <span className="mono">Owner</span>
-            {owners.length ? (
-              <select value={draft.owner ?? ""} disabled={locked} onChange={(e) => props.onChange({ owner: e.target.value || null })}>
-                <option value="">No owner</option>
-                {ownerOptions.map((o) => (
-                  <option key={o} value={o}>
-                    {o}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <input value={draft.owner ?? ""} disabled={locked} placeholder="No owner" onChange={(e) => props.onChange({ owner: e.target.value || null })} />
-            )}
-          </label>
-          <label>
-            <span className="mono">Due</span>
-            <input type="date" value={draft.due ?? ""} disabled={locked} onChange={(e) => props.onChange({ due: e.target.value || null })} />
-          </label>
-          {task.dueText && <span className="muted small">“{task.dueText}”</span>}
+    <tr className={`row ${draft.checked ? "" : "off"}`}>
+      <td className="c-check">
+        <div className="cell center">
+          <input type="checkbox" className="box" checked={draft.checked} disabled={locked} aria-label={`Write "${draft.title}"`} onChange={(e) => props.onChange({ checked: e.target.checked })} />
         </div>
-        <blockquote className="task-quote">{task.quote}</blockquote>
-        {(task.flags.length > 0 || task.reviewerNote) && (
-          <div className="task-flags">
+      </td>
+      <td>
+        <div className="cell cell-edit">
+          <textarea className="title-input" rows={1} value={draft.title} disabled={locked} aria-label="Task title" onChange={(e) => props.onChange({ title: e.target.value.replace(/\n/g, " ") })} />
+          <p className="quote">{task.quote}</p>
+          {result &&
+            (result.status === "created" && result.url ? (
+              <a className="result created" href={result.url} target="_blank" rel="noreferrer">
+                <Icons.check /> Written, open in Notion
+              </a>
+            ) : (
+              <span className={`result ${result.status === "skipped_already_written" ? "skipped" : "failed"}`}>
+                {result.status === "skipped_already_written" ? "Already written earlier, skipped" : `Not written: ${result.error}`}
+              </span>
+            ))}
+        </div>
+      </td>
+      <td className="c-owner">
+        <div className="cell cell-edit">
+          {draft.owner ? <span className={`chip ${tintFor(draft.owner)}`}>{draft.owner}</span> : <span className="chip empty">Empty</span>}
+          {owners.length > 0 ? (
+            <select className="overlay-select" value={draft.owner ?? ""} disabled={locked} aria-label="Owner" onChange={(e) => props.onChange({ owner: e.target.value || null })}>
+              <option value="">No owner</option>
+              {ownerOptions.map((o) => (
+                <option key={o} value={o}>
+                  {o}
+                </option>
+              ))}
+            </select>
+          ) : null}
+        </div>
+      </td>
+      <td className="c-due">
+        <div className="cell cell-edit">
+          {draft.due ? <span className="num">{fmtDate(draft.due)}</span> : <span className="faint">Empty</span>}
+          <input type="date" className="overlay-select" value={draft.due ?? ""} disabled={locked} aria-label="Due date" onChange={(e) => props.onChange({ due: e.target.value || null })} />
+          {task.dueText && <div className="why">“{task.dueText}”</div>}
+        </div>
+      </td>
+      <td className="c-flags">
+        <div className="cell">
+          <div className="flags">
             {task.flags.map((f) => (
-              <span key={f} className="chip chip-flag">
+              <span key={f} className={`chip ${DOUBT.has(f) ? "t-orange" : "t-gray"}`}>
                 {FLAG_TEXT[f]}
               </span>
             ))}
-            {task.reviewerNote && <span className="muted small">{task.reviewerNote}</span>}
           </div>
-        )}
-        {result && (
-          <div className={`task-result mono ${result.status}`}>
-            {result.status === "created" && result.url ? (
-              <a href={result.url} target="_blank" rel="noreferrer">
-                Written · open in Notion
-              </a>
-            ) : result.status === "skipped_already_written" ? (
-              "Already written earlier, skipped"
-            ) : (
-              `Not written: ${result.error}`
-            )}
-          </div>
-        )}
-      </div>
-    </li>
+          {task.reviewerNote && <div className="why">{task.reviewerNote}</div>}
+        </div>
+      </td>
+    </tr>
   );
 }

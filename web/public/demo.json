@@ -1,5 +1,12 @@
 {
  "label": "final",
+ "headline": {
+  "launch": "33 of 34",
+  "regression": "12 of 12",
+  "headroom": "21 of 25",
+  "p50": "8.3 s",
+  "cost": "$0.021"
+ },
  "examples": [
   {
    "id": "l01",

@@ -34,5 +34,21 @@ const examples = PICK.map((id) => {
   };
 });
 
-writeFileSync(new URL("../web/public/demo.json", import.meta.url), JSON.stringify({ label, examples }, null, 1) + "\n");
+// Headline numbers from the graded report of the same recording, never typed by hand.
+const report = (tier: string) => JSON.parse(readFileSync(new URL(`../reports/${label}/${tier}/results.json`, import.meta.url), "utf8"));
+const allRuns = (tier: string) => {
+  const r = report(tier);
+  const n = r.cases.filter((c: { runs: { passed: boolean }[] }) => c.runs.every((x) => x.passed)).length;
+  return `${n} of ${r.cases.length}`;
+};
+const summary = JSON.parse(readFileSync(new URL(`../reports/${label}/summary.json`, import.meta.url), "utf8"));
+const headline = {
+  launch: allRuns("launch"),
+  regression: allRuns("regression"),
+  headroom: allRuns("headroom"),
+  p50: `${(summary.latency_ms.p50 / 1000).toFixed(1)} s`,
+  cost: `$${summary.cost_per_run_usd.toFixed(3)}`,
+};
+
+writeFileSync(new URL("../web/public/demo.json", import.meta.url), JSON.stringify({ label, headline, examples }, null, 1) + "\n");
 console.log(`web/public/demo.json: ${examples.length} examples from ${label}`);
