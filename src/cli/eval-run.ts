@@ -34,7 +34,8 @@ const { values: args } = parseArgs({
 const label = args.label ?? `dev-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "")}`;
 const runs = Number(args.runs);
 const token = need("NOTION_EVAL_TOKEN");
-const rootPage = need("MINUTES_SANDBOX_PAGE");
+// Accepts the page link or its bare id.
+const rootPage = need("MINUTES_SANDBOX_PAGE").match(/[0-9a-f]{32}/)?.[0] ?? need("MINUTES_SANDBOX_PAGE");
 need("ANTHROPIC_API_KEY");
 
 const only = args.cases ? new Set(args.cases.split(",")) : null;
