@@ -81,10 +81,7 @@ def outcomes(me, cases, recs, tier: str, runs: int):
                 if r is None:
                     n["missed"] += 1
                     continue
-                ok_owner = exp.get("owner", "any") == "any" or (r["owner"] or None) == exp.get("owner")
-                due = exp.get("due", "any")
-                ok_due = due == "any" or (r["due"] or None) == (None if due is None else str(due)[:10])
-                n["right" if ok_owner and ok_due else "wrong_field"] += 1
+                n["right" if me.owner_ok(exp, r) and me.due_ok(exp, r) else "wrong_field"] += 1
             already = [a["match"] for a in c["expected"].get("already") or []]
             for r in unmatched:
                 if any(me.hits(r["title"], g) for g in already):
@@ -96,7 +93,7 @@ def outcomes(me, cases, recs, tier: str, runs: int):
 
 def strip_cells(res, tier):
     cells = []
-    for i, c in enumerate(res["cases"]):
+    for c in res["cases"]:
         runs = c["runs"]
         passed_all = all(r["passed"] for r in runs)
         crit_ids = {ch["id"] for ch in res["checks"] if ch["critical"]}
@@ -148,21 +145,33 @@ def outcome_chart(me, cases, recs, runs):
         n, extra, dup = outcomes(me, cases, recs, tier, runs)
         total = sum(n.values())
         x = left
-        segs = [("right", "var(--green)", "Written right"), ("wrong_field", "url(#hatch)", "Written, owner or date wrong"), ("missed", "var(--paper)", "Missed")]
+        segs = [
+            ("right", "var(--green)", "Written right"),
+            ("wrong_field", "url(#hatch)", "Written, owner or date wrong"),
+            ("missed", "var(--paper)", "Missed"),
+        ]
         rows.append(f'<text x="0" y="{y + 2}" class="lbl">{name}: {total} action items over {runs} runs</text>')
         for key, fill, _ in segs:
             w = W * n[key] / total if total else 0
             if w > 0:
                 stroke = ' stroke="var(--ink)" stroke-width="1.2"' if key == "missed" else ""
-                rows.append(f'<rect x="{x:.1f}" y="{y + 8}" width="{max(w - 1, 0.8):.1f}" height="{bar_h}" rx="3" fill="{fill}"{stroke}><title>{n[key]} {key.replace("_", " ")}</title></rect>')
+                rows.append(
+                    f'<rect x="{x:.1f}" y="{y + 8}" width="{max(w - 1, 0.8):.1f}" height="{bar_h}" rx="3" fill="{fill}"{stroke}><title>{n[key]} {key.replace("_", " ")}</title></rect>'
+                )
                 if w > 34:
                     color = "var(--paper)" if key == "right" else "var(--ink)"
                     rows.append(f'<text x="{x + 8:.1f}" y="{y + 8 + bar_h / 2 + 4}" class="num" fill="{color}">{n[key]}</text>')
             x += w
         rows.append(f'<text x="{W}" y="{y + 2}" class="lbl" text-anchor="end">{extra} extra · {dup} duplicates</text>')
         y += bar_h + gap
-    for key, fill, text in [("right", "var(--green)", "Written right"), ("wrong_field", "url(#hatch)", "Written, owner or date wrong"), ("missed", "var(--paper)", "Missed (not written)")]:
-        legends.append(f'<span><svg width="14" height="14" aria-hidden="true"><rect x=".6" y=".6" width="12.8" height="12.8" rx="3" fill="{fill}" stroke="var(--ink)" stroke-width="{1.2 if key == "missed" else 0}"/></svg>{text}</span>')
+    for key, fill, text in [
+        ("right", "var(--green)", "Written right"),
+        ("wrong_field", "url(#hatch)", "Written, owner or date wrong"),
+        ("missed", "var(--paper)", "Missed (not written)"),
+    ]:
+        legends.append(
+            f'<span><svg width="14" height="14" aria-hidden="true"><rect x=".6" y=".6" width="12.8" height="12.8" rx="3" fill="{fill}" stroke="var(--ink)" stroke-width="{1.2 if key == "missed" else 0}"/></svg>{text}</span>'
+        )
     h = y - gap + bar_h + 12
     svg = (
         f'<svg viewBox="0 0 {W} {h}" class="outcomes" role="img" aria-label="Where every expected action item ended up, per tier">'
@@ -174,12 +183,15 @@ def outcome_chart(me, cases, recs, runs):
     return svg + f'<div class="olegend">{"".join(legends)}</div>'
 
 
-def case_table(results, cases, recs, runs):
+def case_table(me, results, cases, recs, runs):
     out = []
     for tier, name, _ in TIERS:
         for c in results[tier]["cases"]:
             spec = cases[c["id"]]
-            marks = "".join('<i class="m ok" title="passed">✓</i>' if r["passed"] else '<i class="m bad" title="failed">✗</i>' for r in c["runs"])
+            marks = "".join(
+                '<i class="m ok" title="passed">✓</i>' if r["passed"] else '<i class="m bad" title="failed">✗</i>'
+                for r in c["runs"]
+            )
             first_fail = next((r for r in c["runs"] if not r["passed"]), None)
             if first_fail:
                 why = "; ".join(
@@ -189,16 +201,17 @@ def case_table(results, cases, recs, runs):
             else:
                 result = f'<td class="v ok">{marks}</td>'
             n_exp = len(spec["expected"].get("tasks") or [])
-            n_exist = len(spec["input"].get("existing") or [])
+            n_exist = len(spec["input"].get("existing") or []) + (120 if spec["input"].get("board") == "big120" else 0)
+            words = len(me.note_text(spec["input"]).split())
             out.append(
                 f'<tr id="case-{c["id"]}" data-tier="{tier}"><td class="n">{c["id"]}</td>'
                 f'<td class="tx">{escape(c["title"])}<div class="ch">{n_exp} action item{"s" if n_exp != 1 else ""}'
-                f'{f", {n_exist} tasks already on the board" if n_exist else ""}</div></td><td>{name}</td>{result}</tr>'
+                f"{f', {n_exist} tasks already on the board' if n_exist else ''}{f', {words:,}-word transcript' if words > 1500 else ''}</div></td><td>{name}</td>{result}</tr>"
             )
     return "\n".join(out)
 
 
-def example(cid, cases, recs):
+def example(me, cid, cases, recs):
     """The note, and the rows Minutes wrote, as read back from the Notion database after the run."""
     c, r = cases[cid], recs[(cid, 1)]
     seeded = set(r["seeded"].values())
@@ -208,10 +221,12 @@ def example(cid, cases, recs):
         for x in rows
     )
     tracked = "".join(f"<li>{escape(a['existingTitle'])}</li>" for a in r["proposal"]["alreadyTracked"])
-    skipped = "".join(f"<li><span class='tag'>{escape(n['kind'])}</span> {escape(n['quote'])}</li>" for n in r["proposal"]["notTasks"])
+    skipped = "".join(
+        f"<li><span class='tag'>{escape(n['kind'])}</span> {escape(n['quote'])}</li>" for n in r["proposal"]["notTasks"]
+    )
     p = r["proposal"]
     return f"""<details class="ex"><summary><b>{escape(c["input"]["meeting"]["title"])}</b> <span class="muted">({cid}, run 1: {len(rows)} written, {p["totalMs"] / 1000:.1f} s, ${p["costUsd"]:.3f})</span></summary>
-<div class="ex-grid"><div><h4>The note</h4><pre class="notebox">{escape(c["input"]["note"].strip())}</pre></div>
+<div class="ex-grid"><div><h4>The note</h4><pre class="notebox">{escape(me.note_text(c["input"]).strip())}</pre></div>
 <div><h4>Rows in the Notion database afterwards</h4><div class="scroll"><table class="t"><thead><tr><th>Task</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody>{tr or '<tr><td colspan="4">Nothing written</td></tr>'}</tbody></table></div>
 {f"<h4>Already on the board, not added again</h4><ul>{tracked}</ul>" if tracked else ""}
 {f"<h4>Skipped as not tasks</h4><ul class='skips'>{skipped}</ul>" if skipped else ""}</div></div></details>"""
@@ -230,7 +245,6 @@ def build(label: str) -> str:
     n_cases = sum(len(results[t]["cases"]) for t, _, _ in TIERS)
     lat = summary["latency_ms"]
     cost = summary["cost_per_run_usd"]
-    total_ms = [r["proposal"]["totalMs"] for r in recs.values()]
     model_ms = [r["proposal"]["modelMs"] for r in recs.values()]
     by_tier_cost = {
         t: math.fsum(r["proposal"]["costUsd"] for (cid, _), r in recs.items() if cases[cid]["group"] == t)
@@ -250,7 +264,9 @@ def build(label: str) -> str:
         f'<button type="button" role="radio" aria-checked="false" data-t="{t}">{name}&nbsp; <span>{len(results[t]["cases"])}</span></button>'
         for t, name, _ in TIERS
     )
-    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT, check=False).stdout.strip()
+    commit = subprocess.run(
+        ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT, check=False
+    ).stdout.strip()
 
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Minutes eval results</title>
@@ -289,12 +305,12 @@ def build(label: str) -> str:
 
   <h2 id="examples">What it wrote</h2>
   <p class="note">Notes from the eval, and the rows Minutes left in the Notion database, read back through the API after the run.</p>
-  {"".join(example(cid, cases, recs) for cid in findings["examples"])}
+  {"".join(example(me, cid, cases, recs) for cid in findings["examples"])}
 
   <h2 id="cases">Every case</h2>
   <div class="seg" role="radiogroup" aria-label="Filter by tier"><button type="button" role="radio" aria-checked="true" data-t="all">All&nbsp; <span>{n_cases}</span></button>{seg}</div>
   <div class="scroll"><table class="t" id="cases"><thead><tr><th>#</th><th>Meeting</th><th>Tier</th><th>Runs</th></tr></thead><tbody>
-{case_table(results, cases, recs, runs)}
+{case_table(me, results, cases, recs, runs)}
   </tbody></table></div>
 </div>
 
@@ -331,5 +347,8 @@ if __name__ == "__main__":
     args = ap.parse_args()
     page = build(args.label)
     (ROOT / "docs" / "index.html").write_text(page, encoding="utf-8")
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "demo_chrome.py"), str(ROOT / "docs" / "index.html"), "--repo", "minutes-agent"], check=True)
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "demo_chrome.py"), str(ROOT / "docs" / "index.html"), "--repo", "minutes-agent"],
+        check=True,
+    )
     print("wrote docs/index.html")

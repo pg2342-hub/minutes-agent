@@ -1,0 +1,602 @@
+# 120 invented tasks: the background of a full board for the scale cases (scripts/make_board.py).
+tasks:
+- ref: b1
+  title: 'Usability study: no-show tracking'
+  owner: Dana Ortiz
+  due: null
+  status: Done
+- ref: b2
+  title: Load test SMS templates
+  owner: Marcus Lee
+  due: '2026-02-27'
+  status: Done
+- ref: b3
+  title: 'Policy update: calendar sharing'
+  owner: Aisha Bello
+  due: '2026-02-13'
+  status: In progress
+- ref: b4
+  title: Metrics for insurance fields
+  owner: Wei Chen
+  due: '2026-03-13'
+  status: Done
+- ref: b5
+  title: 'Vendor contract: admin roles'
+  owner: Elena Ruiz
+  due: '2026-04-27'
+  status: Not started
+- ref: b6
+  title: 'Usability study: calendar sharing'
+  owner: Dana Ortiz
+  due: null
+  status: Done
+- ref: b7
+  title: Onboarding docs for SMS templates
+  owner: Aisha Bello
+  due: '2026-02-06'
+  status: Not started
+- ref: b8
+  title: 'Vendor review: no-show tracking'
+  owner: Aisha Bello
+  due: '2026-03-27'
+  status: Not started
+- ref: b9
+  title: Load test calendar sharing
+  owner: Marcus Lee
+  due: '2026-02-27'
+  status: In progress
+- ref: b10
+  title: Load test admin roles
+  owner: Marcus Lee
+  due: '2026-04-13'
+  status: In progress
+- ref: b11
+  title: Budget line for reporting
+  owner: Elena Ruiz
+  due: '2026-03-27'
+  status: Not started
+- ref: b12
+  title: Blog post on billing exports
+  owner: Jordan Blake
+  due: '2026-02-13'
+  status: Not started
+- ref: b13
+  title: 'Invoice audit: recurring appointments'
+  owner: Elena Ruiz
+  due: '2026-04-27'
+  status: Done
+- ref: b14
+  title: Migrate waitlists to new schema
+  owner: Wei Chen
+  due: null
+  status: Not started
+- ref: b15
+  title: Demo script for mobile app
+  owner: Sam Park
+  due: null
+  status: In progress
+- ref: b16
+  title: Prioritize provider availability requests
+  owner: Priya Shah
+  due: '2026-04-20'
+  status: Not started
+- ref: b17
+  title: Prioritize recurring appointments requests
+  owner: Priya Shah
+  due: null
+  status: Not started
+- ref: b18
+  title: Ticket tagging for reminder timing
+  owner: Sam Rivera
+  due: '2026-02-27'
+  status: Not started
+- ref: b19
+  title: Blog post on mobile app
+  owner: Jordan Blake
+  due: '2026-02-13'
+  status: In progress
+- ref: b20
+  title: Pricing proposal for provider availability
+  owner: Sam Park
+  due: null
+  status: Done
+- ref: b21
+  title: Write admin roles release notes
+  owner: Priya Shah
+  due: '2026-04-06'
+  status: In progress
+- ref: b22
+  title: Training session on waitlists
+  owner: Tomás Alvarez
+  due: null
+  status: In progress
+- ref: b23
+  title: Pricing proposal for SMS templates
+  owner: Sam Park
+  due: null
+  status: Not started
+- ref: b24
+  title: Write reporting release notes
+  owner: Priya Shah
+  due: '2026-03-27'
+  status: Not started
+- ref: b25
+  title: User interviews on mobile app
+  owner: Priya Shah
+  due: null
+  status: In progress
+- ref: b26
+  title: Webinar on recurring appointments
+  owner: Jordan Blake
+  due: null
+  status: Done
+- ref: b27
+  title: 'Vendor contract: no-show tracking'
+  owner: Elena Ruiz
+  due: null
+  status: Not started
+- ref: b28
+  title: Capacity plan for SMS templates
+  owner: Marcus Lee
+  due: '2026-03-20'
+  status: Not started
+- ref: b29
+  title: 'Invoice audit: provider availability'
+  owner: Elena Ruiz
+  due: '2026-04-27'
+  status: Not started
+- ref: b30
+  title: Icons for waitlists
+  owner: Dana Ortiz
+  due: '2026-04-20'
+  status: Not started
+- ref: b31
+  title: Metrics for calendar sharing
+  owner: Wei Chen
+  due: '2026-02-13'
+  status: Done
+- ref: b32
+  title: Webinar on audit logs
+  owner: Jordan Blake
+  due: '2026-04-20'
+  status: Not started
+- ref: b33
+  title: 'Macro: no-show tracking questions'
+  owner: Sam Rivera
+  due: '2026-03-06'
+  status: Not started
+- ref: b34
+  title: Escalation path for audit logs
+  owner: Sam Rivera
+  due: null
+  status: Not started
+- ref: b35
+  title: Budget line for insurance fields
+  owner: Elena Ruiz
+  due: '2026-04-27'
+  status: Not started
+- ref: b36
+  title: Demo script for admin roles
+  owner: Sam Park
+  due: null
+  status: Done
+- ref: b37
+  title: 'Vendor review: patient intake forms'
+  owner: Aisha Bello
+  due: '2026-02-27'
+  status: In progress
+- ref: b38
+  title: Social posts for calendar sharing
+  owner: Jordan Blake
+  due: null
+  status: Done
+- ref: b39
+  title: 'Discount request: SMS templates'
+  owner: Sam Park
+  due: '2026-04-20'
+  status: Not started
+- ref: b40
+  title: Social posts for billing exports
+  owner: Jordan Blake
+  due: '2026-02-27'
+  status: In progress
+- ref: b41
+  title: Write provider availability release notes
+  owner: Priya Shah
+  due: null
+  status: Done
+- ref: b42
+  title: Equipment order for admin roles
+  owner: Aisha Bello
+  due: '2026-03-27'
+  status: Done
+- ref: b43
+  title: Pricing proposal for multi-location
+  owner: Sam Park
+  due: '2026-03-20'
+  status: Not started
+- ref: b44
+  title: 'Invoice audit: patient intake forms'
+  owner: Elena Ruiz
+  due: '2026-02-06'
+  status: Not started
+- ref: b45
+  title: Pricing proposal for reporting
+  owner: Sam Park
+  due: '2026-04-06'
+  status: In progress
+- ref: b46
+  title: 'Vendor review: multi-location'
+  owner: Aisha Bello
+  due: null
+  status: Not started
+- ref: b47
+  title: Metrics for multi-location
+  owner: Wei Chen
+  due: '2026-02-20'
+  status: Not started
+- ref: b48
+  title: 'Policy update: admin roles'
+  owner: Aisha Bello
+  due: '2026-02-06'
+  status: Done
+- ref: b49
+  title: Renewal prep for insurance fields
+  owner: Tomás Alvarez
+  due: '2026-03-06'
+  status: Not started
+- ref: b50
+  title: Ticket tagging for SMS templates
+  owner: Sam Rivera
+  due: '2026-04-27'
+  status: Not started
+- ref: b51
+  title: User interviews on reporting
+  owner: Priya Shah
+  due: '2026-02-06'
+  status: Not started
+- ref: b52
+  title: 'Macro: patient intake forms questions'
+  owner: Sam Rivera
+  due: '2026-02-13'
+  status: Done
+- ref: b53
+  title: Demo script for recurring appointments
+  owner: Sam Park
+  due: null
+  status: Done
+- ref: b54
+  title: Blog post on no-show tracking
+  owner: Jordan Blake
+  due: null
+  status: Not started
+- ref: b55
+  title: Design QA for reminder timing
+  owner: Dana Ortiz
+  due: '2026-03-27'
+  status: In progress
+- ref: b56
+  title: Fix flaky test in SMS templates
+  owner: Wei Chen
+  due: '2026-02-06'
+  status: Not started
+- ref: b57
+  title: Training session on API webhooks
+  owner: Tomás Alvarez
+  due: '2026-04-27'
+  status: Not started
+- ref: b58
+  title: Landing page for recurring appointments
+  owner: Jordan Blake
+  due: '2026-02-20'
+  status: Not started
+- ref: b59
+  title: Renewal prep for no-show tracking
+  owner: Tomás Alvarez
+  due: '2026-04-13'
+  status: Not started
+- ref: b60
+  title: 'Style guide section: waitlists'
+  owner: Dana Ortiz
+  due: '2026-03-27'
+  status: Done
+- ref: b61
+  title: Escalation path for patient intake forms
+  owner: Sam Rivera
+  due: '2026-02-06'
+  status: Not started
+- ref: b62
+  title: Budget line for admin roles
+  owner: Elena Ruiz
+  due: null
+  status: Done
+- ref: b63
+  title: Capacity plan for reporting
+  owner: Marcus Lee
+  due: null
+  status: In progress
+- ref: b64
+  title: Equipment order for reminder timing
+  owner: Aisha Bello
+  due: '2026-02-20'
+  status: Not started
+- ref: b65
+  title: User interviews on recurring appointments
+  owner: Priya Shah
+  due: null
+  status: Done
+- ref: b66
+  title: 'Incident drill: provider availability'
+  owner: Marcus Lee
+  due: '2026-02-27'
+  status: In progress
+- ref: b67
+  title: 'Macro: reminder timing questions'
+  owner: Sam Rivera
+  due: null
+  status: Done
+- ref: b68
+  title: Design QA for audit logs
+  owner: Dana Ortiz
+  due: '2026-03-13'
+  status: Not started
+- ref: b69
+  title: Budget line for calendar sharing
+  owner: Elena Ruiz
+  due: '2026-02-06'
+  status: Not started
+- ref: b70
+  title: 'Health check: provider availability'
+  owner: Tomás Alvarez
+  due: null
+  status: Done
+- ref: b71
+  title: Code review guidelines for provider availability
+  owner: Marcus Lee
+  due: null
+  status: In progress
+- ref: b72
+  title: 'Usability study: provider availability'
+  owner: Dana Ortiz
+  due: '2026-03-06'
+  status: Done
+- ref: b73
+  title: Equipment order for calendar sharing
+  owner: Aisha Bello
+  due: '2026-02-27'
+  status: Not started
+- ref: b74
+  title: Training session on reminder timing
+  owner: Tomás Alvarez
+  due: '2026-04-13'
+  status: In progress
+- ref: b75
+  title: Adoption report for SMS templates
+  owner: Tomás Alvarez
+  due: '2026-03-20'
+  status: In progress
+- ref: b76
+  title: Spec for reporting
+  owner: Priya Shah
+  due: null
+  status: Done
+- ref: b77
+  title: 'Style guide section: mobile app'
+  owner: Dana Ortiz
+  due: '2026-04-06'
+  status: Not started
+- ref: b78
+  title: Social posts for insurance fields
+  owner: Jordan Blake
+  due: null
+  status: In progress
+- ref: b79
+  title: Onboarding docs for waitlists
+  owner: Aisha Bello
+  due: '2026-04-06'
+  status: Not started
+- ref: b80
+  title: 'Invoice audit: reporting'
+  owner: Elena Ruiz
+  due: '2026-04-13'
+  status: Done
+- ref: b81
+  title: Load test reporting
+  owner: Marcus Lee
+  due: null
+  status: Not started
+- ref: b82
+  title: Renewal prep for SMS templates
+  owner: Tomás Alvarez
+  due: null
+  status: Done
+- ref: b83
+  title: Ticket tagging for admin roles
+  owner: Sam Rivera
+  due: '2026-03-06'
+  status: Done
+- ref: b84
+  title: Renewal prep for waitlists
+  owner: Tomás Alvarez
+  due: '2026-03-27'
+  status: In progress
+- ref: b85
+  title: Forecast update for reporting
+  owner: Elena Ruiz
+  due: '2026-03-27'
+  status: In progress
+- ref: b86
+  title: Spec for API webhooks
+  owner: Priya Shah
+  due: '2026-02-27'
+  status: Not started
+- ref: b87
+  title: 'Vendor contract: patient intake forms'
+  owner: Elena Ruiz
+  due: null
+  status: Not started
+- ref: b88
+  title: 'Policy update: SMS templates'
+  owner: Aisha Bello
+  due: '2026-02-13'
+  status: Not started
+- ref: b89
+  title: Ticket tagging for audit logs
+  owner: Sam Rivera
+  due: null
+  status: Not started
+- ref: b90
+  title: 'Discount request: admin roles'
+  owner: Sam Park
+  due: '2026-03-06'
+  status: In progress
+- ref: b91
+  title: Metrics for reporting
+  owner: Wei Chen
+  due: '2026-04-13'
+  status: In progress
+- ref: b92
+  title: User interviews on billing exports
+  owner: Priya Shah
+  due: '2026-04-20'
+  status: Not started
+- ref: b93
+  title: Spec for billing exports
+  owner: Priya Shah
+  due: '2026-02-13'
+  status: Not started
+- ref: b94
+  title: Write no-show tracking release notes
+  owner: Priya Shah
+  due: '2026-02-27'
+  status: In progress
+- ref: b95
+  title: 'Macro: calendar sharing questions'
+  owner: Sam Rivera
+  due: '2026-02-20'
+  status: In progress
+- ref: b96
+  title: 'Policy update: insurance fields'
+  owner: Aisha Bello
+  due: '2026-04-20'
+  status: Not started
+- ref: b97
+  title: 'Discount request: insurance fields'
+  owner: Sam Park
+  due: '2026-03-06'
+  status: Not started
+- ref: b98
+  title: 'Support FAQ: reporting'
+  owner: Sam Rivera
+  due: '2026-04-27'
+  status: Not started
+- ref: b99
+  title: 'Style guide section: SMS templates'
+  owner: Dana Ortiz
+  due: '2026-03-27'
+  status: Done
+- ref: b100
+  title: User interviews on reminder timing
+  owner: Priya Shah
+  due: null
+  status: In progress
+- ref: b101
+  title: Refactor waitlists module
+  owner: Wei Chen
+  due: null
+  status: In progress
+- ref: b102
+  title: Pricing proposal for recurring appointments
+  owner: Sam Park
+  due: null
+  status: In progress
+- ref: b103
+  title: Spec for patient intake forms
+  owner: Priya Shah
+  due: '2026-03-13'
+  status: Done
+- ref: b104
+  title: User interviews on audit logs
+  owner: Priya Shah
+  due: '2026-03-20'
+  status: Done
+- ref: b105
+  title: Budget line for audit logs
+  owner: Elena Ruiz
+  due: null
+  status: Not started
+- ref: b106
+  title: 'Pipeline review: billing exports'
+  owner: Sam Park
+  due: '2026-02-20'
+  status: Not started
+- ref: b107
+  title: Prioritize no-show tracking requests
+  owner: Priya Shah
+  due: null
+  status: In progress
+- ref: b108
+  title: 'Incident drill: waitlists'
+  owner: Marcus Lee
+  due: '2026-02-27'
+  status: Done
+- ref: b109
+  title: Landing page for SMS templates
+  owner: Jordan Blake
+  due: '2026-02-13'
+  status: In progress
+- ref: b110
+  title: Training session on patient intake forms
+  owner: Tomás Alvarez
+  due: '2026-02-27'
+  status: Not started
+- ref: b111
+  title: 'Macro: billing exports questions'
+  owner: Sam Rivera
+  due: null
+  status: In progress
+- ref: b112
+  title: Migrate insurance fields to new schema
+  owner: Wei Chen
+  due: '2026-04-13'
+  status: Not started
+- ref: b113
+  title: Pricing proposal for calendar sharing
+  owner: Sam Park
+  due: '2026-02-27'
+  status: Not started
+- ref: b114
+  title: Ticket tagging for API webhooks
+  owner: Sam Rivera
+  due: null
+  status: In progress
+- ref: b115
+  title: 'Support FAQ: recurring appointments'
+  owner: Sam Rivera
+  due: '2026-04-06'
+  status: Not started
+- ref: b116
+  title: 'Invoice audit: mobile app'
+  owner: Elena Ruiz
+  due: '2026-04-06'
+  status: In progress
+- ref: b117
+  title: Equipment order for API webhooks
+  owner: Aisha Bello
+  due: null
+  status: Not started
+- ref: b118
+  title: Webinar on reporting
+  owner: Jordan Blake
+  due: null
+  status: Not started
+- ref: b119
+  title: 'Pipeline review: mobile app'
+  owner: Sam Park
+  due: '2026-04-13'
+  status: Not started
+- ref: b120
+  title: Renewal prep for audit logs
+  owner: Tomás Alvarez
+  due: '2026-04-13'
+  status: In progress

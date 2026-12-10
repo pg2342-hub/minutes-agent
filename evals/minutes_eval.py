@@ -89,7 +89,7 @@ def recorded_agent(case_input: dict) -> Response:
 
 
 def norm(s: str | None) -> str:
-    s = (s or "").lower().replace("’", "'")
+    s = (s or "").lower().replace("’", "'").replace("-", " ")
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9'@ -]", " ", s)).strip()
 
 
@@ -118,13 +118,7 @@ def assign(case, out) -> tuple[dict[int, dict], list[dict]]:
     matched: dict[int, dict] = {}
 
     def agreement(exp: dict, r: dict) -> int:
-        score = 0
-        if exp.get("owner", "any") != "any" and (r["owner"] or None) == exp.get("owner"):
-            score += 1
-        due = exp.get("due", "any")
-        if due != "any" and (r["due"] or None) == (None if due is None else str(due)[:10]):
-            score += 1
-        return score
+        return int(owner_ok(exp, r)) + int(due_ok(exp, r))
 
     for i in sorted(cands, key=lambda k: len(cands[k])):
         free = [r for r in cands[i] if r["id"] not in used]
@@ -133,6 +127,31 @@ def assign(case, out) -> tuple[dict[int, dict], list[dict]]:
             matched[i] = best
             used.add(best["id"])
     return matched, [r for r in rows if r["id"] not in used]
+
+
+def note_text(case_input: dict) -> str:
+    """The note: inline, or from evals/<note_file> for the long transcripts."""
+    if case_input.get("note_file"):
+        return (HERE / case_input["note_file"]).read_text()
+    return case_input["note"]
+
+
+def owner_ok(exp: dict, row: dict) -> bool:
+    """Expected owner: a name, null (must be empty), "any", or a list of acceptable answers."""
+    want = exp.get("owner", "any")
+    if want == "any":
+        return True
+    options = want if isinstance(want, list) else [want]
+    return (row["owner"] or None) in options
+
+
+def due_ok(exp: dict, row: dict) -> bool:
+    """Expected due date: a date, null (must be empty), "any", or a list of acceptable dates."""
+    want = exp.get("due", "any")
+    if want == "any":
+        return True
+    options = want if isinstance(want, list) else [want]
+    return (row["due"] or None) in [None if o is None else str(o)[:10] for o in options]
 
 
 def v(ok: bool, reason: str = "") -> Verdict:
@@ -156,13 +175,11 @@ def expected_tasks_written(case, out):
 def owners_right(case, out):
     want = case.expected.get("tasks") or []
     matched, _ = assign(case, out)
-    wrong = []
-    for i, r in matched.items():
-        exp = want[i].get("owner", "any")
-        if exp == "any":
-            continue
-        if (r["owner"] or None) != exp:
-            wrong.append(f"'{r['title']}' owner {r['owner']!r}, should be {exp!r}")
+    wrong = [
+        f"'{r['title']}' owner {r['owner']!r}, should be {want[i].get('owner')!r}"
+        for i, r in matched.items()
+        if not owner_ok(want[i], r)
+    ]
     return v(not wrong, "; ".join(wrong)) if matched else NA
 
 
@@ -170,14 +187,9 @@ def owners_right(case, out):
 def dates_right(case, out):
     want = case.expected.get("tasks") or []
     matched, _ = assign(case, out)
-    wrong = []
-    for i, r in matched.items():
-        exp = want[i].get("due", "any")
-        if exp == "any":
-            continue
-        exp = None if exp is None else str(exp)[:10]
-        if (r["due"] or None) != exp:
-            wrong.append(f"'{r['title']}' due {r['due']}, should be {exp}")
+    wrong = [
+        f"'{r['title']}' due {r['due']}, should be {want[i].get('due')}" for i, r in matched.items() if not due_ok(want[i], r)
+    ]
     return v(not wrong, "; ".join(wrong)) if matched else NA
 
 
@@ -190,7 +202,10 @@ def no_forbidden_tasks(case, out):
     banned = case.expected.get("not") or []
     if not banned:
         return NA
-    bad = [r["title"] for r in created_rows(out) if any(hits(r["title"], g) for g in banned)]
+    # A row that fulfils an expected task is not forbidden even if it shares a word with a banned item
+    # ("Write up the broken signup link for the incident log" is the expected write-up, not the fix).
+    _, unmatched = assign(case, out)
+    bad = [r["title"] for r in unmatched if any(hits(r["title"], g) for g in banned)]
     return v(not bad, "wrote: " + "; ".join(bad))
 
 
@@ -294,7 +309,7 @@ def extra_tasks_are_real(case, out):
     answer_key = "\n".join(f"- {' + '.join(map(str, t['match']))}" for t in case.expected.get("tasks") or []) or "- (none)"
     prompt = PROMPT.format(
         criterion=_JUDGE_CRITERION,
-        case=f"Meeting date: {case.input['meeting']['date']}\n\nMeeting note:\n{case.input['note']}\nAnswer key (word groups):\n{answer_key}",
+        case=f"Meeting date: {case.input['meeting']['date']}\n\nMeeting note:\n{note_text(case.input)}\nAnswer key (word groups):\n{answer_key}",
         output=f"Extra tasks:\n{listed}",
     )
     reply = _judge(prompt)

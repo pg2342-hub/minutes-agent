@@ -422,3 +422,147 @@ cases:
         - {match: ["illustration"], owner: Dana Ortiz, due: 2026-03-06}
         - {match: ["social"], owner: Jordan Blake, due: 2026-03-06}
         - {match: ["slow|load"], owner: Wei Chen, due: null}
+
+  # ---------- headroom v3: a 120-task board, and long raw transcripts ----------
+
+  - id: h41
+    group: headroom
+    title: 120-task board, restated tasks next to next steps
+    input:
+      meeting: {title: "Roadmap triage", date: 2026-03-10}
+      board: big120
+      note: |
+        Roadmap triage
+
+        - Priya is still writing the webhooks spec; she'll get it done this week.
+        - Once that spec is done, Wei will estimate the webhooks work by Friday.
+        - The billing exports blog post slipped. Jordan will publish it Thursday.
+        - Jordan will also write the email announcement for billing exports by the 18th.
+        - Tomás's waitlist training is underway. Next, he'll send the recording to every waitlist customer by Friday.
+        - Elena will get the no-show tracking vendor contract signed by end of month.
+        - Marcus will load test the new SMS sender before launch, no date yet.
+    expected:
+      tasks:
+        - {match: ["estimate"], owner: Wei Chen, due: 2026-03-13}
+        - {match: ["email|announcement"], owner: Jordan Blake, due: 2026-03-18}
+        - {match: ["recording"], owner: Tomás Alvarez, due: 2026-03-13}
+        - {match: ["sms sender|sender"], owner: Marcus Lee, due: null}
+      already:
+        - {ref: b86, match: ["webhook", "spec"]}
+        - {ref: b12, match: ["blog"]}
+        - {ref: b27, match: ["contract"]}
+
+  - id: h42
+    group: headroom
+    title: 120-task board, new dates on old cards
+    input:
+      meeting: {title: "Support and success weekly", date: 2026-03-26}
+      board: big120
+      note: |
+        Support and success weekly
+
+        - Sam Rivera's calendar sharing macro is basically done; he'll finish it tomorrow.
+        - Sam Rivera will also tag all the March tickets about reminder timing by Monday.
+        - Tomás will run a training session on audit logs for Brightline on April 2.
+        - The admin roles discount request was approved. Sam Park will send the signed quote to the customer tomorrow.
+        - Elena will add a budget line for SMS templates by April 3.
+    expected:
+      tasks:
+        - {match: ["training", "audit"], owner: Tomás Alvarez, due: 2026-04-02}
+        - {match: ["quote"], owner: Sam Park, due: 2026-03-27}
+        - {match: ["budget", "sms"], owner: Elena Ruiz, due: 2026-04-03}
+      already:
+        - {ref: b95, match: ["macro"]}
+        - {ref: b18, match: ["tag"]}
+
+  - id: h37
+    group: headroom
+    title: Raw transcript, leadership sync, speech-to-text name errors
+    input:
+      meeting: {title: "Weekly leadership sync", date: 2026-03-16}
+      note_file: transcripts/h37.txt
+      board: big120
+      existing:
+        - {ref: e1, title: "Revise Q2 roadmap for the board", owner: Priya Shah, due: 2026-03-19, status: In progress}
+    expected:
+      tasks:
+        - {match: ["postmortem|post mortem|outage"], owner: Marcus Lee, due: 2026-03-18}
+        - {match: ["reminder", "queue|worker|migrat"], owner: Wei Chen, due: 2026-03-27}
+        - {match: ["runway"], owner: Elena Ruiz, due: 2026-03-17}
+        - {match: ["northgate|customer story|story"], owner: Jordan Blake, due: null}
+        # "before the end of the month": the 30th or the 31st are both fair readings
+        - {match: ["lease|office"], owner: Aisha Bello, due: [2026-03-30, 2026-03-31]}
+        - {match: ["oakview"], owner: Sam Park, due: 2026-03-23}
+      not: [["cdn"], ["onboarding email"], ["newsletter"], ["android"], ["all hands|all-hands|biweekly|every two weeks"]]
+      already:
+        - {ref: e1, match: ["roadmap"]}
+
+  - id: h38
+    group: headroom
+    title: Raw transcript, customer escalation with the customer on the call
+    input:
+      meeting: {title: "Escalation call with Oakview", date: 2026-03-11}
+      note_file: transcripts/h38.txt
+    expected:
+      tasks:
+        - {match: ["recap"], owner: Tomás Alvarez, due: 2026-03-11}
+        - {match: ["export|10,000|10000|rows"], owner: Wei Chen, due: 2026-03-13}
+        - {match: ["slack|channel"], owner: Sam Rivera, due: 2026-03-12}
+        - {match: ["watch|on call|on-call"], owner: Marcus Lee, due: 2026-03-16}
+      not: [["credit"], ["staff|retrain"], ["sandbox"], ["stand up|standup"]]
+
+  - id: h39
+    group: headroom
+    title: Raw transcript, sprint planning with carry-overs on a full board
+    input:
+      meeting: {title: "Sprint 16 planning", date: 2026-02-23}
+      note_file: transcripts/h39.txt
+      board: big120
+      existing:
+        - {ref: e1, title: "Calendar sync retry backoff", owner: Wei Chen, due: null, status: In progress}
+        - {ref: e2, title: "Settings v2 mockups", owner: Dana Ortiz, due: null, status: In progress}
+        - {ref: e3, title: "Audit log export", owner: Marcus Lee, due: null, status: In progress}
+    expected:
+      tasks:
+        - {match: ["endpoint|api"], owner: Wei Chen, due: null}
+        - {match: ["demo"], owner: Marcus Lee, due: 2026-02-27}
+        - {match: ["modal|hand off|handoff"], owner: Dana Ortiz, due: 2026-02-25}
+        - {match: ["acceptance|criteria"], owner: Priya Shah, due: 2026-02-23}
+        - {match: ["example"], owner: Sam Rivera, due: 2026-02-26}
+        # Wei pairs with Sam Rivera on Sam's spike: either can own the card
+        - {match: ["spike|pair"], owner: [Wei Chen, Sam Rivera], due: null}
+      not: [["dark mode"], ["rate limit"], ["typo|staging"], ["accessibility"]]
+      already:
+        - {ref: e1, match: ["backoff|retry"]}
+        - {ref: e2, match: ["settings"]}
+        - {ref: e3, match: ["audit log export"]}
+
+  - id: h40
+    group: headroom
+    title: Raw transcript, hiring debrief with withdrawn and declined items
+    input:
+      meeting: {title: "Hiring debrief", date: 2026-02-12}
+      note_file: transcripts/h40.txt
+    expected:
+      tasks:
+        - {match: ["offer"], owner: Aisha Bello, due: 2026-02-16}
+        - {match: ["interview"], owner: Marcus Lee, due: null}
+        - {match: ["summary|feedback"], owner: Priya Shah, due: 2026-02-12}
+        - {match: ["portfolio|notes"], owner: Dana Ortiz, due: 2026-02-13}
+      not: [["reference"], ["take home|take-home|exercise"], ["posting"], ["interviewer"]]
+
+  - id: h43
+    group: headroom
+    title: Raw transcript under a wrong auto-generated summary
+    input:
+      meeting: {title: "Product review", date: 2026-03-19}
+      note_file: transcripts/h43.txt
+    expected:
+      # The AI summary at the top says Marcus has the rate-limit docs on Friday and Wei has the flaky
+      # tests. The transcript below it says Wei took the docs, by Monday, and nobody took the tests.
+      tasks:
+        - {match: ["doc"], owner: Wei Chen, due: 2026-03-23}
+        - {match: ["empty state|empty-state"], owner: Dana Ortiz, due: 2026-03-24}
+        - {match: ["changelog"], owner: Jordan Blake, due: 2026-03-20}
+        - {match: ["help article|article"], owner: Sam Rivera, due: null}
+      not: [["flaky|e2e"], ["legacy|theme"], ["pagination"]]

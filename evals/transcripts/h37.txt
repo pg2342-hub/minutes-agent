@@ -1,0 +1,503 @@
+Priya Shah: Okay, I think, um, I think that's most people. Let me just, Marcus, are you on? I see your little square but it's just black.
+
+Marcus Lee: Yeah, yeah, I'm here. Sorry, my camera does this thing where it decides it doesn't exist. Give me a sec. There. Can you see me now?
+
+Priya Shah: Yep, there you are. Hi.
+
+Way: Morning, everyone.
+
+Elena Ruiz: Morning. Sorry, I'm eating, I'm going to stay muted for like two minutes.
+
+Jordan Blake: How was everyone's weekend? I need to hear about someone else's weekend because mine was just, like, I spent the entire thing assembling a bookshelf that came with the wrong screws.
+
+Aisha Bello: Oh no.
+
+Jordan Blake: Like the wrong screws. Not missing screws. They gave me screws for a different piece of furniture. There was a little bag in there labeled for a crib. I don't have a baby.
+
+Dana Ortiz: That's honestly kind of ominous.
+
+Jordan Blake: Right? I was like, is this a message. Is the universe telling me something.
+
+Tomás Alvarez: Mine was good, we drove up to the lake, it was freezing though. Like nobody told the lake it's almost spring.
+
+Aisha Bello: My daughter had her first soccer game and she scored, but on the wrong goal, so.
+
+[laughter]
+
+Aisha Bello: She was so happy though. She ran the whole length of the field celebrating. Nobody had the heart to tell her. The other team's parents were clapping for her, it was very sweet.
+
+Sam Park: That's the right attitude honestly. That's a sales mindset. You close the deal, you don't ask which deal.
+
+Dana Ortiz: Please don't put that on a slide.
+
+Sam Park: It's already on a slide.
+
+Priya Shah: Okay, okay, let's, um, I want to keep this to the hour because I know a few of you have stuff right after. So the agenda, roughly, it's in the doc, it's: last Friday's outage, then the reminders migration, runway with Elena, the Northgate story, the office, and then Oakview, which I want to leave real time for because, yeah. And then whatever else. Before all that, just quickly, on the roadmap, nothing new here. The roadmap revision I'm already doing, that's still going to the board Thursday like we planned. I'm not asking anybody for anything new on it. If you already sent me comments, thank you, if you didn't, it's fine, I have what I need.
+
+Marcus Lee: Is that the version with the, um, the scheduling rules stuff pulled into Q2 or, like, the earlier one?
+
+Pria: Yeah, that's the one, rules engine moved up, the insurance eligibility thing pushed out. That's basically the shape of it. I'm just tightening the narrative at this point. It's mostly wordsmithing.
+
+Marcus Lee: Okay, cool. I just wanted to make sure the eligibility thing wasn't, like, secretly back in.
+
+Pria: It is not secretly back in. It's openly out.
+
+Marcus Lee: Love that.
+
+Pria: Okay. So. Friday. Marcus, do you want to walk everybody through it, the short version, because I think half the people here only saw the Slack chaos and not, like, what actually happened.
+
+Marcus Lee: Yeah. So, um, short version. Last Friday, from a little after two in the afternoon until almost five, calendar sync was basically broken for, I want to say about a third of customers? It was the Google side mostly, a little bit of Outlook. What happened is the sync service started getting rate-limited by Google, which, fine, that happens, but our retry logic was, um, it was not great. It retried immediately, all of the failed jobs at once, which made the rate limiting worse, which made more failures, which made more retries. It's the classic thundering herd thing.
+
+Wei Chen: It was a really pretty graph though. Like if you look at the dashboard it's this perfect sawtooth, up, down, up, down.
+
+Marcus Lee: It was a beautiful graph. I hated every second of it.
+
+Sam Park: Was that the thing where Brightline's front desk called me directly? Because I got a call from their office manager, who has my cell for some reason, I don't know how, and she was like, "half our appointments vanished," and I was like, I'm in sales, I don't, I don't know what you want me to do, but I'm very sorry.
+
+Marcus Lee: Yeah, they didn't vanish, they just weren't syncing out to the external calendars. The data was totally fine inside Fernhill. But from the doctor's point of view, if it's not on their Google calendar, it doesn't exist.
+
+Sam Park: That's what I told her, sort of. Less technically. I said "the appointments are safe, they're just shy."
+
+Dana Ortiz: [laughs] They're just shy.
+
+Tomás Alvarez: We got, I think it was like sixty tickets in two hours? Sam Rivera's team was drowning. I jumped in to help triage for a while. A lot of them were the same ticket, honestly, just people refreshing and panicking.
+
+Priya Shah: Okay. So I want a proper postmortem on this. Not just the Slack thread. Like timeline, root cause, what we're changing, and honestly something I can show a customer if they ask, because Oakview is going to ask, I can guarantee it.
+
+Marcus Lee: Yeah, that's fair. I'll write it. I'll have the postmortem for the sync outage done by Wednesday. Way already walked me through the retry stuff in detail so I think I've got everything I need for it.
+
+Priya Shah: By Wednesday is great. Thank you.
+
+Wei Chen: And just so people know, the immediate fix is already in, like we added jitter and exponential backoff that same night, so it's not going to do the exact same thing again. The postmortem's more about, like, why did we not have that in the first place.
+
+Marcus Lee: Which is a fun question. The answer is I wrote that retry code like three years ago at two in the morning.
+
+[laughter]
+
+Jordan Blake: Honest. I respect it.
+
+Wei Chen: This honestly reminds me of my last job, we had this cron job that was supposed to send a monthly statement email, and somebody typed the cron expression wrong, so instead of once a month it went once a minute. For, I think, like six hours on a weekend before anyone noticed.
+
+Elena Ruiz: Oh my god.
+
+Wei Chen: And the worst part is the biggest customer was this one dentist, like a solo dentist, and he got something like three hundred and sixty emails. And he didn't complain! He called in to say thank you for being so thorough.
+
+[laughter]
+
+Dana Ortiz: That's the most dentist thing I've ever heard.
+
+Wei Chen: I think about him a lot. He's my north star for customer patience.
+
+Priya Shah: We do not have that dentist as a customer, for the record. Our customers are not that patient. Okay, anything else on the outage before we move on?
+
+Jordan Blake: Can I ask one comms thing about Friday? Did we post on the status page during it? Because I had two people on LinkedIn ask me and I didn't know what to say.
+
+Marcus Lee: Yeah, Sam Rivera posted it maybe twenty minutes in, and then the resolved update went up once sync caught up. So it's there. It was a little late, honestly, twenty minutes is longer than I'd like, but it's there.
+
+Jordan Blake: Okay, good. I just didn't want to be the guy saying "no comment" about my own company.
+
+Sam Park: You'd be great at "no comment" though. You have the face for it.
+
+Jordan Blake: Thank you, I think?
+
+Aisha Bello: Was anybody in the office when it happened? I was out, I had the dentist, actually, speaking of dentists.
+
+Tomás Alvarez: I was in. It was me and the plant and Wei. Wei was just, like, typing very fast and saying "no, no, no" quietly.
+
+Wei Chen: That's my debugging voice. It's a very specific frequency.
+
+Dana Ortiz: I've heard it. It's like a kettle.
+
+Wei Chen: It's not like a kettle.
+
+Dana Ortiz: It's a little bit like a kettle.
+
+
+Marcus Lee: Um, one thing, kind of adjacent. While I was in the infra dashboards over the weekend I noticed the CDN bill for last month was, like, weirdly high. Higher than I expected. I'll dig into the CDN costs, figure out what's going on there. Might be nothing, might be some asset we're serving uncached.
+
+Priya Shah: Okay.
+
+Aisha Bello: Is that the same CDN as the marketing site, or is that separate?
+
+Marcus Lee: Same account, different, um, different distributions. So it could be either side honestly.
+
+Jordan Blake: If it's the marketing site it's probably the hero video. I keep telling people it's too big.
+
+Dana Ortiz: It's not too big, it's exactly the right size, it's just a lot of bytes.
+
+Jordan Blake: That's what too big means, Dana.
+
+Priya Shah: Okay, we can fight about the hero video another time. Reminders queue. Way, where are we.
+
+Way: Okay, so, um. Quick context for people who aren't in the weeds on this. The reminders queue, that's the thing that sends the appointment reminder texts and emails, it's still running on the old job runner. The old workers. And they've been fine but they don't scale great, and we've had a couple of near misses at peak, like early morning when all the clinics' reminders for that day fire at the same time.
+
+Sam Park: That's when Larch Dental sends like, what, all of them?
+
+Way: Larch is the big one, yeah. Larch Dental alone is something like eight thousand reminders in a fifteen-minute window, because they have all their locations on the same reminder schedule. So when Larch fires, everybody else kind of waits behind them. Which isn't a big deal when it's thirty seconds but it was like four minutes a couple of times last month.
+
+Priya Shah: And the new workers fix that.
+
+Wei Chen: The new workers fix that. They autoscale, they have proper per-tenant fairness, so Larch can't hog everything. Most of the infrastructure is done. It's really the migration itself that's left, moving the queue over, running both in parallel for a bit, checking we're not double-sending.
+
+Marcus Lee: The double-sending is the scary part. We do not want to send a patient two reminders.
+
+Way: Yeah, I'm very aware. That's why I want the parallel period.
+
+Priya Shah: So what's a realistic date? Not optimistic, realistic.
+
+Way: Realistic, um. I'll have the reminders queue migrated to the new workers by the 27th. That gives me enough of a buffer for the parallel run and to watch a couple of Larch's morning spikes before we cut over.
+
+Priya Shah: Okay. By the 27th. Great.
+
+Marcus Lee: Yeah that's realistic, I'm comfortable with that.
+
+Tomás Alvarez: Is there anything customer-facing that changes? Like do I need to tell anybody anything?
+
+Wei Chen: Nope. If I do it right nobody notices. That's the whole goal. The best migration is the one nobody can tell happened.
+
+Tomás Alvarez: Love it. Okay.
+
+Priya Shah: Okay. Elena, runway. You're unmuted? You were eating.
+
+Elena Ruiz: I'm done, I'm done. Okay so, um, I'll keep this high level because I know not everybody loves a spreadsheet.
+
+Sam Park: I love a spreadsheet.
+
+Elena Ruiz: You love a spreadsheet with your commission on it, Sam.
+
+Sam Park: That's true. That's my favorite kind.
+
+Elena Ruiz: So. Where we are. On the current plan, meaning the headcount we have today, no new hires, revenue growing at roughly what it's been doing for the last two quarters, we've got about twenty-two months of runway. Which is, honestly, that's healthy. That's fine. The issue is the hiring plan. If we do the full hiring plan that's in the roadmap, the four engineering hires and the two in customer success, runway drops to about seventeen months, and that's assuming the revenue growth holds. If revenue growth slows, like if we lose a big account, and I'm going to say the word Oakview here even though we're getting to them later, then it's more like fourteen, fifteen.
+
+Priya Shah: Okay. Fourteen is where it gets uncomfortable.
+
+Elena Ruiz: Fourteen is where I start sleeping badly, yeah. Anything under eighteen and the board starts asking about the next raise, and I'd rather have that conversation from a position of choosing to, not having to.
+
+Marcus Lee: Is the hiring plan, like, all at once, or is it staggered in the model?
+
+Elena Ruiz: It's staggered in the version I've got right now, but I've been playing with a version where we stagger it more aggressively, like two engineers now and two later, and the CS hires tied to, um, tied to hitting a certain ARR number. That version gets us back to around nineteen, twenty months even in the "lose a big account" case.
+
+Priya Shah: That's the version I want to see. Honestly I want both scenarios side by side, like the full plan and the staggered plan, because I think the board conversation is going to be about exactly that trade-off.
+
+Elena Ruiz: Yeah. So I need to plug in the actual payroll numbers for March, they just closed, and fix one formula that's, um, that's being weird about benefits. But yeah. I'll send you the updated runway model tomorrow. Both scenarios.
+
+Priya Shah: Tomorrow's perfect. Thank you.
+
+Tomás Alvarez: Can I ask a dumb question?
+
+Elena Ruiz: There are no dumb questions, only dumb formulas.
+
+Tomás Alvarez: The two CS hires. Are those, like, are those at risk? Because, I mean, I'm biased, but we really need them. My team is handling like ninety accounts each right now.
+
+Elena Ruiz: They're not at risk in the sense of, like, cut. It's more about timing. In the staggered version they're gated on an ARR milestone. Which, honestly, you guys can help hit by keeping people from churning, so.
+
+Tomás Alvarez: No pressure.
+
+Elena Ruiz: A little pressure.
+
+Priya Shah: We'll talk about it once the numbers are in. I don't want to make hiring decisions in this meeting without the model in front of us.
+
+Sam Park: Speaking of, um, of revenue, the Larch expansion is looking good, just as a data point. They're adding two more locations. It's not signed yet but the office manager there, I was on the phone with her for like forty minutes, and like thirty-five of those minutes were about her dog, who has anxiety, and apparently the dog has a therapist.
+
+Dana Ortiz: A dog therapist?
+
+Sam Park: A dog therapist. A dog behaviorist, I guess. She sent me pictures. It's a very anxious little greyhound named Biscuit. And then in the last five minutes she was like "oh yeah, we're going to add the Eastside and the downtown locations, send me the paperwork."
+
+Jordan Blake: That's the dream call honestly.
+
+Sam Park: The paperwork's already out, she has it. So that one's just waiting on her side. But yeah, it's looking good.
+
+Priya Shah: Good. That's good. Okay. Northgate. Jordan.
+
+Jordan Blake: Yes, okay. So, good news, Northgate Labs said yes to the case study. I talked to their lab director, um, she was really into it, actually. They've cut their no-show rate by something like thirty percent since they switched over to us, which is a great number. And they have this whole story about how their phlebotomists were spending, like, an hour a day calling patients to confirm appointments and now they don't do that at all.
+
+Dana Ortiz: That's a nice story. That's like a real human story.
+
+Jordan Blake: It's a really nice story. So, yeah, I'll draft the Northgate customer story. I can't give you a date yet though, honestly. The problem is they need their legal team to tell us what we're allowed to say about the volume numbers and the no-show stuff, because it's healthcare and everybody's nervous, and I don't know how long that's going to take. So I don't want to make up a date and then blow it.
+
+Priya Shah: That's fine. No date is fine. Better than a fake one.
+
+Jordan Blake: Yeah. I'd rather just not put a date on it than make one up.
+
+Sam Park: Can I use it in deals once it's out? Like, I have two lab prospects right now who would eat that up.
+
+Jordan Blake: Yeah, of course, that's the whole point. Once it's approved it's yours.
+
+Sam Park: Amazing.
+
+Jordan Blake: Oh, also, totally unrelated but, the March newsletter went out, and I realized I never sent you guys the link, which is embarrassing because I'm the marketing person. Hold on. Okay. Just sent it, check your inbox.
+
+Dana Ortiz: Got it. Oh, it's the one with the illustration I did.
+
+Jordan Blake: It's the one with your illustration, yes. People liked it. Open rate was, um, forty-one percent, which is really good for us.
+
+Aisha Bello: Got it too. Oh this is cute.
+
+Way: Is that my photo in the team section? Why is it my badge photo?
+
+Jordan Blake: It was the only photo of you that existed, Way. You don't let people take pictures.
+
+Way: That's fair. That's a fair point.
+
+Priya Shah: Okay. Elena, can I just double-check one thing on the runway, sorry to go back, is the office in the model? Like the lease?
+
+Elena Ruiz: It's in at the current rent, which, Aisha's about to tell you, is not going to be the rent.
+
+Aisha Bello: Yeah, so that's my thing. Can I go?
+
+Priya Shah: Go.
+
+Aisha Bello: Okay. So the office lease ends in June. Everybody knows that, I've been saying it for months. The landlord came back with renewal terms and it's a fourteen percent increase, which, I mean, I expected an increase, but fourteen is a lot. And honestly, with the way people are using the office, like most days we've got maybe twelve, fifteen people in, the space is too big for us. We're paying for desks nobody sits at.
+
+Marcus Lee: The engineering corner is basically a museum at this point.
+
+Aisha Bello: It's a museum. There's a plant in there that I'm pretty sure is the only regular occupant.
+
+Dana Ortiz: The plant's doing great though.
+
+Aisha Bello: The plant is thriving. Because nobody's there to bother it. So my view is we should look at something smaller. Maybe two-thirds the size, more meeting rooms, fewer desks. And there's a couple of buildings within like ten minutes of here that have the right kind of space.
+
+Priya Shah: Okay. I'm open to that, honestly. I think before we can decide anything though we need real numbers, not just vibes. Like what would the alternative actually cost.
+
+Aisha Bello: Yeah. So I'll get two quotes for a new office lease before the end of the month. I've already been talking to a broker, so it's really just getting them to put actual numbers on paper. And then we can compare against the renewal.
+
+Priya Shah: Before the end of the month works. Elena, that'll feed into the model.
+
+Elena Ruiz: Yeah, right now it's just the current rent in there, so the real number could move things a bit.
+
+Sam Park: Do we have to decide before June or like by June?
+
+Aisha Bello: Well before June. The landlord wants an answer on the renewal with some notice, and if we're moving, moving takes time. So basically the quotes are the thing that unblocks everything.
+
+Jordan Blake: Can the new place have a good coffee machine? I'm just putting that out there. That's my only requirement.
+
+Aisha Bello: Noted, Jordan. Your one requirement is noted.
+
+Jordan Blake: Thank you. It's important. I'm a different person with good coffee.
+
+Marcus Lee: Real question though, if we go smaller, do we still have room for, like, the quarterly thing where everybody comes in? Because that's the one day the office is actually full.
+
+Aisha Bello: That's the trade-off. My thinking is for those days we just book an event space, or one of those coworking places with a big room. It's four days a year. It doesn't make sense to pay for forty desks all year for four days.
+
+Elena Ruiz: Yeah, from a pure numbers point of view that's obviously right. I'd want to see the quotes before I say anything stronger, but directionally, yes.
+
+Dana Ortiz: Can we keep the good window though? Like whatever we pick, I need light. I can't design in a cave.
+
+Aisha Bello: I'm adding "not a cave" to the list. Next to Jordan's coffee machine.
+
+Jordan Blake: We're building a great list.
+
+Tomás Alvarez: My old company moved to a smaller office once and they did it in like a week and nobody planned where the CS team would sit, and we ended up in a hallway. Like, an actual hallway. People walked through our desks to get to the bathroom.
+
+Aisha Bello: That will not happen here.
+
+Tomás Alvarez: I'm just saying. I've seen things.
+
+
+Elena Ruiz: Oh, wait, Marcus, sorry, this is going backward but you said something earlier about CDN costs, and I meant to say, I actually finished that analysis last week. I was going through all the infrastructure vendors for the runway model anyway. It's about forty-two hundred a month right now, which is up about eighteen percent from where it was, and almost all of it is the marketing site. Like the video, mostly.
+
+Jordan Blake: I told you.
+
+Dana Ortiz: Okay, okay.
+
+Marcus Lee: Oh great, then I'll drop that. That's, honestly, that's one less thing. Forty-two hundred, mostly marketing site. That's the whole answer, that's all I wanted to know.
+
+Elena Ruiz: Yeah, it's not mysterious. It's just video.
+
+Marcus Lee: Okay, then I'm not touching it.
+
+Jordan Blake: For the record I've been saying the video's too big for six months.
+
+Dana Ortiz: For the record it's a beautiful video.
+
+Priya Shah: Both things can be true. Okay. Oakview. Tomás, do you want to set this up? Because I know it's not great.
+
+Tomás Alvarez: Yeah. So, um. Oakview is unhappy. That's the headline. And I want to be honest, they have reasons. There's a few things stacked up. One, their admins can't export appointment history once it's over a certain size, it just times out, and they need that for their own reporting, they report to a board. Two, they got hit by duplicate reminder texts a little while back, which, patients getting two texts, they got complaints about that. And three, and this is the one that actually bothers me, they feel like support is slow. Like they put in a ticket and they feel like it goes into a void.
+
+Priya Shah: And then Friday on top of that.
+
+Tomás Alvarez: And then Friday on top of that, yeah. They weren't hit as badly as some people but they noticed. Their ops lead, Kim, emailed me during the outage. It was a very polite email. It was the kind of polite where you can tell someone is really angry.
+
+Dana Ortiz: The scary polite.
+
+Tomás Alvarez: The scary polite, yes.
+
+Sam Park: And they renew when, again?
+
+Tomás Alvarez: They're up for renewal soon. It's not far off. So it's not like a theoretical problem.
+
+Elena Ruiz: And just so people know, Oakview is, um, they're one of our top five accounts by revenue. That's the "lose a big account" scenario I mentioned.
+
+Priya Shah: Right. So. What do we do.
+
+Tomás Alvarez: I think someone needs to talk to their director. Not Kim, Kim's great, but Kim's boss. The person who actually signs the renewal. I can call their director, I've met her once at a conference, she'll remember me, probably.
+
+Priya Shah: So, actually, I'd rather not. Not because you'd do a bad job, you'd do great. But this is a renewal conversation now. Like the director's going to want to talk about price and terms and what we're committing to, and that should come from Sam Park. That's a sales conversation. I'd rather Sam do it.
+
+Tomás Alvarez: No, that's fair. That makes sense. Totally fine with me.
+
+Sam Park: Yeah, I agree, it should be me. I'll call Oakview's director on Monday.
+
+Priya Shah: On Monday, great. Thank you.
+
+Sam Park: Tomás, can I just ask you a couple of things right now so I'm not going in cold? Like what's the single thing she's most angry about. If I can only fix one thing in her head, what is it.
+
+Tomás Alvarez: Honestly, the support thing. The export, they know it's a bug, bugs happen. The duplicate texts, they were annoyed but they get it. But feeling ignored, that's what sticks. If you can make her feel like somebody at Fernhill is actually paying attention to them specifically, that's the whole game.
+
+Sam Park: Okay. And is she a numbers person or a relationship person?
+
+Tomás Alvarez: Relationship, definitely. She'll want to hear a person, not a deck. Don't send her a deck.
+
+Sam Park: No deck. Got it. That's actually a relief.
+
+Marcus Lee: The export thing, just so Sam knows when he's on the phone, that's a known issue. It's the export timing out over about ten thousand rows. I just don't want Sam promising a date on it on the phone.
+
+Sam Park: Yeah, I won't promise any engineering dates. I've learned that lesson.
+
+Wei Chen: The duplicate texts are already fixed, by the way. That part's done. So if she brings it up, you can say that one's resolved.
+
+Sam Park: Okay, good. That helps. One thing off the list.
+
+Elena Ruiz: Can I add one thing for Sam, on the money side? Because the director might bring up price. Oakview's on the old pricing, they're on the per-location plan from before we moved to per-provider. If they moved to the current pricing they'd actually pay a bit more, so I wouldn't open that door. If she asks about a discount, um, I'd say we have some room, but not a lot. Like single digits. I don't want us in double digits on our biggest unhappy customer, that sets a precedent for everybody else.
+
+Sam Park: Single digits, got it. Honestly I don't think she's going to lead with price. From what Tomás is saying she's going to lead with feelings.
+
+Tomás Alvarez: She's going to lead with feelings. And then maybe price at the end, as like a, you know, as a test.
+
+Sam Park: That's how it always goes. Feelings, feelings, feelings, and then "so what are you going to do for us."
+
+Priya Shah: And what we're doing for them is fixing the stuff. That's the real answer. The discount's not the answer.
+
+Sam Park: Agreed. I'd rather sell them the fix than the discount.
+
+Way: Is the export thing big? Like, technically. I haven't looked at it.
+
+Marcus Lee: Not huge. It's a synchronous request that just runs too long on big accounts. It's the kind of thing that's easy to describe and then annoying to actually do right.
+
+Way: Story of my life.
+
+
+Priya Shah: Okay. Good. I feel better about that. Honestly I think Oakview is recoverable. It's not like they're already talking to a competitor. Are they? Tomás, they're not, right?
+
+Tomás Alvarez: Not that I know of. Kim mentioned someone had pitched them, but she said it the way you'd mention a spam call. I don't think it's real.
+
+Priya Shah: Okay. Good. Okay, anything else from anybody? Let's do a quick round. Dana, you've been quiet.
+
+Dana Ortiz: Um, nothing urgent from me. Honestly I've been heads-down on the calendar redesign which is going fine. The only thing, and this isn't, like, a thing thing, the onboarding emails are kind of a mess. Like the visual style is from two brand refreshes ago and some of the copy references screens that don't exist anymore. I might take a look at the onboarding emails at some point if things calm down. But, you know, things never calm down, so.
+
+Priya Shah: Yeah. Okay. Sam, anything else from sales?
+
+Sam Park: Um, yeah, one small thing, it's not really an ask. Brightline asked again about an Android widget. Like a home-screen widget so their providers can see their next appointment without opening the app. That's the third time somebody's asked me for it, so I just want it on people's radar.
+
+Priya Shah: Not this half. I hear it, it keeps coming up, but not this half. The roadmap's full and I'm not opening it back up a few days before the board.
+
+Sam Park: Totally fair. Just logging it.
+
+Wei Chen: For what it's worth it's not a huge amount of work, but it's not nothing either. Widgets on Android are a weird little world.
+
+Priya Shah: It's parked. It can be parked and also not a huge amount of work. Those can coexist.
+
+Way: Parked. Understood.
+
+Sam Park: Can I tell one quick story about Brightline though, because it's related and it's funny? So the reason they want the widget, the provider who keeps asking, she told me she checks her schedule by, like, she takes a screenshot of the app every morning and sets it as her lock screen.
+
+Dana Ortiz: Oh, that's genius actually.
+
+Sam Park: Right? She's built her own widget. With screenshots. And then if something changes during the day, her lock screen is just wrong, and she shows up to an empty room.
+
+Marcus Lee: That's a very good bug report, honestly. That's a better bug report than most of the ones we get from engineers.
+
+Dana Ortiz: From a design point of view that tells you exactly what the widget should be. Next appointment, the room, that's it. Nothing else.
+
+Priya Shah: It's a great story and it's still not this half.
+
+Sam Park: I know, I know. I just liked the story.
+
+Elena Ruiz: I like the story too. It doesn't change my spreadsheet.
+
+[crosstalk]
+
+Sam Park: Sorry, go ahead.
+
+Elena Ruiz: No, I was just going to say, every feature has a great story. That's sort of the problem.
+
+
+Priya Shah: Aisha, you had something about all-hands?
+
+Aisha Bello: Yeah, so, quick one. The all-hands is weekly right now and honestly the feedback I've been getting, from like a bunch of people, is that it's too often. Like half the time there isn't enough to say, and it's an hour of forty people's time. So I wanted to propose we move it to every two weeks.
+
+Elena Ruiz: Forty people times an hour every week, that's, I mean, I did the math once and I'm not going to say it out loud.
+
+Jordan Blake: Say it out loud.
+
+Elena Ruiz: No.
+
+Marcus Lee: I'm a yes on every two weeks. Engineers would be thrilled.
+
+Tomás Alvarez: My one worry is CS loses some visibility, like that's where we hear about product changes. But if it's every two weeks with a little more in each one, that's probably fine.
+
+Dana Ortiz: Yeah I'm a yes.
+
+Priya Shah: Okay. Starting when? I don't want to change it mid-month, it's confusing.
+
+Aisha Bello: Starting April felt clean.
+
+Priya Shah: Okay. Then that's decided. All-hands moves to every two weeks starting April. Done.
+
+Aisha Bello: Great.
+
+Pria: Tomás, anything else from you, other than Oakview?
+
+Tomás Alvarez: Um, no. I mean, small customer thing, just a nice one, one of the Larch Dental front desk folks sent us a thank-you card. Like a physical card. In the mail. It said "your reminders saved my sanity" and there was a little drawing of a tooth with sunglasses.
+
+Dana Ortiz: Oh I need to see that.
+
+Tomás Alvarez: It's on the fridge in the office. Next to the plant, actually.
+
+Aisha Bello: The plant has company.
+
+Tomás Alvarez: The plant has a friend now.
+
+Wei Chen: That's the dentist energy. Same as my old guy.
+
+Tomás Alvarez: The dental community is just very positive I think.
+
+Priya Shah: Okay. Wei, Marcus, anything else from engineering?
+
+Wei Chen: Um, no, I think I said everything. Reminders queue's the big one.
+
+Marcus Lee: Nope. Just, um, if anyone sees the sync stuff act weird again, post in the incidents channel, don't DM me, because I'll miss it. That's not new, that's always been the rule, I'm just saying it again because during the outage I got like fourteen DMs.
+
+Sam Park: Guilty. That was me. At least four of those.
+
+Marcus Lee: I know it was you, Sam.
+
+Priya Shah: Elena, anything else?
+
+Elena Ruiz: No, I'm good. I'm just going to go stare at my benefits formula.
+
+Priya Shah: Jordan?
+
+Jordan Blake: Nope, I'm good. Go read the newsletter. Click on things. It helps my numbers.
+
+Priya Shah: Okay. Aisha?
+
+Aisha Bello: Nope, that's it from me.
+
+Priya Shah: Okay. Then, um, I think that's it. I'm not going to do a recap, it's all in the recording and the notes. Thanks, everyone. Oh, and Dana, the calendar redesign, I saw the latest frames, they're looking really good.
+
+Dana Ortiz: Oh, thank you. That's nice to hear.
+
+Priya Shah: Okay. Bye, everyone.
+
+Way: Bye.
+
+Sam Park: Bye, see you.
+
+[crosstalk]
+
+Jordan Blake: Wait, did anybody else's bookshelf ever come with crib screws, or is it just me?
+
+Aisha Bello: Just you, Jordan.
+
+Jordan Blake: Cool. Cool cool cool. Bye.

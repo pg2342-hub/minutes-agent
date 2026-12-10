@@ -18,6 +18,10 @@ export interface EvalCase {
   input: {
     meeting: { title: string; date: string };
     note: string;
+    /** A long note kept in its own file, relative to evals/ (used instead of note). */
+    note_file?: string;
+    /** A shared background board from evals/boards/<name>.yml, seeded before existing. */
+    board?: string;
     existing?: SeedTask[];
   };
   expected: unknown;
@@ -35,9 +39,13 @@ export function loadCases(tiers: readonly Tier[] = TIERS): EvalCase[] {
       ...c,
       input: {
         ...c.input,
+        note: c.input.note_file ? readFileSync(new URL(c.input.note_file, root), "utf8") : c.input.note,
         // YAML reads 2026-03-04 as a string under the 1.2 core schema; normalize anyway.
         meeting: { ...c.input.meeting, date: String(c.input.meeting.date).slice(0, 10) },
-        existing: (c.input.existing ?? []).map((e) => ({ ...e, due: e.due ? String(e.due).slice(0, 10) : null })),
+        existing: [...(c.input.board ? loadBoard(c.input.board) : []), ...(c.input.existing ?? [])].map((e) => ({
+          ...e,
+          due: e.due ? String(e.due).slice(0, 10) : null,
+        })),
       },
     }));
   });
@@ -46,4 +54,9 @@ export function loadCases(tiers: readonly Tier[] = TIERS): EvalCase[] {
 export function loadTeam(): string[] {
   const doc = parse(readFileSync(new URL("team.yml", root), "utf8")) as { owners: string[] };
   return doc.owners;
+}
+
+function loadBoard(name: string): SeedTask[] {
+  const doc = parse(readFileSync(new URL(`boards/${name}.yml`, root), "utf8")) as { tasks: SeedTask[] };
+  return doc.tasks;
 }

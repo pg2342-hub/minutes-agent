@@ -1,0 +1,519 @@
+Aisha Bello: Okay, I think we're recording. Can everyone, um, can everyone see the little banner? Good. Hi everybody. Thanks for making time, I know this is a lot of people for a debrief, but we've got two roles in one meeting so I figured, you know, rip the band-aid.
+
+Marcus: Two for one.
+
+Aisha Bello: Two for one. So we've got, um, Marcus, Priya, Dana, Jordan, Sam. Sam Rivera. Is Sam Park coming?
+
+Sam Rivera: No, he didn't interview anybody, so I don't think he's coming.
+
+Aisha Bello: Right, okay. Just us.
+
+Jordan Blake: Sorry, I'm, I'm here, I'm just eating. I have a mouth full of granola.
+
+Priya Shah: Breakfast of champions.
+
+Jordan Blake: Lunch of champions. I haven't stopped since like seven. The launch stuff is eating me alive.
+
+Dana Ortiz: Is that the, um, the new booking page launch?
+
+Jordan Blake: Yeah. Yeah. Landing pages, emails, the webinar, the whole thing. And our video person is out with the flu, so I'm, like, editing video in, um, in the free version of some app that keeps putting a watermark on everything.
+
+Marcus: Oh no.
+
+Jordan Blake: It's fine. It's fine. It's mostly fine.
+
+Jordan Blake: Did anybody else get snowed in? My street hasn't been plowed. There's a guy on my block who's been, like, shoveling the same spot for an hour.
+
+Priya Shah: Mine's fine, but my car is a snowball. I just gave up and walked.
+
+Marcus: I biked.
+
+Jordan Blake: In the snow?
+
+Marcus: Studded tires. It's actually, it's great, you just, you have to commit.
+
+Dana Ortiz: That's insane.
+
+Marcus: It's freedom, Donna.
+
+Aisha Bello: Alright, we can do snow later.
+
+Aisha Bello: Okay, okay, before we get into it, Sam, didn't you say the support lead posting finally went up?
+
+Sam Rivera: Yeah! It went live this morning. It's on the careers page and on the two job boards. That's done. We already have, like, three applicants, which is wild for a few hours.
+
+Priya Shah: That's fast.
+
+Sam Rivera: I mean, one of them is clearly a bot. The cover letter says "Dear Hiring Manager at [Company Name]." Literally with the brackets.
+
+Dana Ortiz: [laughs] Respect the honesty.
+
+Sam Rivera: But the other two look real. Anyway, that's live, that's handled. We're not talking about new applicants in this one, it's just the people we already interviewed.
+
+Aisha Bello: Right. Okay, so here's the plan. Senior designer first, because that's the one where we're closest to a decision. We had two finalists for that, candidate A, Lena, and candidate C, Grace. Then support lead, where candidate B, Omar, is the one we've been talking about. And then, um, general stuff about the process at the end if we have time.
+
+Marcus: Wait, why is Omar B if he's the support role? I thought A and B were the designers.
+
+Aisha Bello: It's, um, it's just the order they came in. I letter them as they enter the pipeline. Don't read into it.
+
+Marcus: Okay. Asia's filing system.
+
+Aisha Bello: Aisha's filing system, yes, which is perfect, thank you.
+
+Marcus: [laughs] Sorry.
+
+Aisha Bello: So, okay, Lena. Candidate A. Dana, you were the hiring manager, do you want to start?
+
+Dana Ortiz: Yeah. So, um, honestly, I came out of Lena's loop really excited. Her portfolio was, like, the strongest I've seen in a while for this role. The project she walked us through was this, um, intake flow for a physical therapy chain, and it was kind of eerily close to what we do. Like, she had the same problem we have where the clinic wants to collect a ton of information and the patient wants to, you know, just book the appointment and leave.
+
+Priya Shah: Oh, the forms problem.
+
+Dana Ortiz: The forms problem. And she had this really nice approach where she, um, she split the intake into "need it to book" and "need it before you arrive," and the second part goes out by email later. Which, I mean, we've talked about doing basically that for, like, a year.
+
+Priya Shah: We have. It's on the roadmap somewhere.
+
+Dana Ortiz: Right. So she's already thought about the thing we're thinking about. And the craft was really good, like her spacing, her type, the way she presented the before-and-after, it was all very clean. And she was honest about what didn't work, which I loved. She had a whole slide that was like, "here's the version that tested badly and why."
+
+Jordan Blake: That's a good sign. People who show the failures usually actually did the work.
+
+Dana Ortiz: Exactly.
+
+Aisha Bello: Priya, you did the product round with her?
+
+Priya Shah: Yeah. Um, so, I gave her the, um, the scenario we use, where a clinic has double-booked a provider and the patient shows up and there's no slot, and how would you design for that. And she, um, she asked really good questions first. Like, she wanted to know who notices first, the front desk or the patient, and whether the clinic wants to tell the patient there was a mistake or kind of smooth it over.
+
+Marcus: That's a very real question.
+
+Priya Shah: It's the real question! Most people jump straight to drawing screens. She spent like ten minutes just asking, and then sketched something pretty simple. I think she'd be great working with me, honestly. She pushed back on me a couple times, politely, which I want.
+
+Aisha Bello: Marcus, you did the collaboration round?
+
+Marcus: Yeah, so, I did the, um, the engineer-designer pairing one where we go through a spec and I play the annoying engineer who says everything is hard.
+
+Dana Ortiz: You're very good at that role.
+
+Marcus: It's not a role, Donna. It's who I am.
+
+Dana Ortiz: [laughs]
+
+Marcus: But no, she was great. She asked what the constraints were, she didn't get defensive when I said the animation she wanted would be a pain on the tablets, she just, like, offered a simpler version right away. And she knew what a design token was, which, you know, low bar, but some people don't.
+
+Aisha Bello: Okay. And Jordan, you met her for the culture-ish round?
+
+Jordan Blake: Yeah, briefly. Um, she was lovely. Kind of quiet at first, but once we got into, like, how she works with marketing, she had real opinions. She's done brand stuff before, not just product. Which, selfishly, I'd love, because right now when I need a landing page designed I have to beg Dana.
+
+Dana Ortiz: You do have to beg me.
+
+Jordan Blake: I'm aware.
+
+Aisha Bello: Okay so that's, I mean, that sounds like everybody's a yes. Is anybody not a yes on Lena? Any concerns at all?
+
+Marcus: I mean, the only thing, and it's small, is she's never worked in healthcare specifically. The PT thing was close, but she hasn't dealt with, like, HIPAA constraints on what you can show on a screen.
+
+Priya Shah: But that's learnable. Nobody comes in knowing that.
+
+Marcus: Totally. It's not a blocker. I just wanted to say it.
+
+Dana Ortiz: And honestly she asked about it. She asked what kind of compliance stuff we deal with.
+
+Aisha Bello: Okay. So, um, Lena's a yes. Let's call it. We're making an offer to Lena.
+
+Priya Shah: Yay.
+
+Dana Ortiz: Yes!
+
+Marcus: Do we want references before the offer? I can call Lena's references, if nobody's done that yet. I've got a few gaps.
+
+Aisha Bello: Hmm, hold on, let's do comp first and come back to that.
+
+Marcus: Sure.
+
+Aisha Bello: So, um, comp. She asked for, uh, the top of the band for senior. Elena signed off on the band, so we're fine on the range. I think the question is just whether we go top of band or a little below with more equity.
+
+Dana Ortiz: Top of band. Honestly. She's worth it and I don't want to lose her over a few thousand dollars.
+
+Priya Shah: Agree.
+
+Aisha Bello: Okay. Top of band, standard equity. That's decided. So, um, I'll send the offer to Lena by Monday. I want to get the paperwork right, and Elena has to sign the comp letter, but it'll be out by Monday.
+
+Dana Ortiz: Amazing. Is there anything I'm supposed to do on the offer side? Like, a note from the hiring manager?
+
+Aisha Bello: No, nothing. The letter already has the paragraph from the hiring manager that you wrote for the template, it pulls that in automatically. You're done.
+
+Dana Ortiz: Oh, nice, okay.
+
+Marcus: Wait, how does the equity thing even work for a senior? Is it the same vesting as everyone?
+
+Aisha Bello: Same as everyone. Four years, one-year cliff. The only thing that changes by level is the size of the grant. Elena has the table.
+
+Marcus: Okay. I always forget whether the cliff is one year or six months.
+
+Aisha Bello: It's one year. It's been one year since before you started.
+
+Marcus: [laughs] Okay, fair.
+
+Priya Shah: Do we know when she could start? Like roughly? Because if it's soon, I'd love to put her right on the intake stuff.
+
+Aisha Bello: She said she'd give her current job a few weeks' notice. So, um, not immediately, but not forever. We'll see once she accepts, it's in the offer anyway, the start date is a field she fills in.
+
+Priya Shah: Okay. Either way, the intake stuff will still be there.
+
+Dana Ortiz: The intake stuff will always be there. The intake stuff will outlive us all.
+
+Sam Rivera: Honestly, if she fixes intake, my ticket volume drops like twenty percent. Half of my "the patient can't book" tickets are actually "the patient gave up on the form."
+
+Priya Shah: Is it really half?
+
+Sam Rivera: I mean, I haven't counted exactly, but it's a lot. Like, Larch Dental had a patient call in last, um, a while back, furious, because the form asked for her insurance group number three times. Three separate screens. And she just, she gave up and called, and the front desk person had to type it all in while she was on the phone.
+
+Dana Ortiz: Oh, that's the old Larch config. They built their own custom form on top of ours and duplicated the fields.
+
+Sam Rivera: Right, but the patient doesn't know that. To the patient it's just "your software asked me three times."
+
+Dana Ortiz: Yeah. Which is fair. That's exactly the kind of thing Lena's PT project was about.
+
+Priya Shah: See, she's perfect.
+
+Jordan Blake: Oh, that's painful. Three times.
+
+Sam Rivera: Three times. She counted. She told us she counted.
+
+Jordan Blake: I'm so glad. Can we, um, sorry, totally off-topic, but can I tell you guys about the Brightline thing that happened?
+
+Aisha Bello: [laughs] Quickly.
+
+Jordan Blake: So, we did a case study with Brightline, right, for the launch. And their office manager recorded a little testimonial video. And she did it, like, in the break room, and in the background you could see this whiteboard, and on the whiteboard it said, in big letters, "WHO MOVED THE 2PM?!"
+
+Sam Rivera: [laughs] Oh no.
+
+Jordan Blake: And I was like, we can't use this, this is literally a picture of a scheduling problem in a testimonial for our scheduling software.
+
+Priya Shah: That's honestly perfect though. That's the "before."
+
+Jordan Blake: That's what she said! She said, "That was from before you guys." Which, I mean, I'm choosing to believe.
+
+Marcus: Did you reshoot it?
+
+Jordan Blake: She reshot it in her office. Done. It's fine. It's in the cut now. Anyway. Sorry. Lena. Love Lena.
+
+Aisha Bello: [laughs] Okay. So, Grace. Candidate C. Dana?
+
+Dana Ortiz: Yeah. Um. So, Grace is, um, I liked her a lot as a person. And she's talented. But I don't think she's senior yet. Her portfolio was mostly, um, components and visual polish, which, really nice, but when I asked about the problem behind the projects, she didn't really have a lot to say. Like, she was handed a spec and executed it beautifully, but she wasn't the one deciding what to build.
+
+Priya Shah: That matched my round, actually. When I gave her the double-booking scenario, she went straight to the screen, and when I asked "who's the user here" she kind of, um, she sort of said "the clinic" and that was it.
+
+Marcus: She was really strong in my round, though. Like, on the craft side and on working with engineering, she was honestly better than Lena at, like, the nitty-gritty. She knew how to spec responsive behavior really precisely.
+
+Dana Ortiz: Yeah, and that's exactly why I think she's a great mid-level designer. The execution is there. It's the, like, product judgment, the ambiguity part, that isn't there yet.
+
+Jordan Blake: I didn't meet her, so I'm no help.
+
+Aisha Bello: Sam, you didn't either, right?
+
+Sam Rivera: No, I only did the support loops.
+
+Priya Shah: Can I say one more thing on Grace, actually? Just so it's in the record. When I pushed on the scenario, like, "okay, but what if the patient is already in the waiting room," she did come around. She said something like, "then the screen is the wrong place to solve it, the front desk needs a script." Which is actually a really good instinct. It just took a lot of prompting to get there.
+
+Dana Ortiz: Yeah, that's the thing. The instincts are there, they're just not, um, they're not first. With a senior you want that to be the first thing out of their mouth.
+
+Marcus: I think she'd get there in a year or two with a good senior next to her. Like Lena, honestly.
+
+Dana Ortiz: Honestly, yeah. They'd be a great pair.
+
+Jordan Blake: That's kind of a sad thing to say about someone we're declining.
+
+Dana Ortiz: I know. It's the worst part of this. She was so nice. She sent the sweetest thank-you note, like, an actual card. To the office.
+
+Aisha Bello: Oh, I saw that. It's on the fridge in the kitchen.
+
+Sam Rivera: Wait, that's who that's from? I thought it was from a customer.
+
+Aisha Bello: No, that's Grace.
+
+Marcus: Okay, now I feel bad.
+
+Aisha Bello: Don't feel bad. We're making the right call for the role. It's not a call about her as a person.
+
+Aisha Bello: Okay. So, um, it sounds like, for the senior role, Grace is a no.
+
+Dana Ortiz: For senior, yeah. I'm a no for senior.
+
+Priya Shah: No for senior.
+
+Marcus: I'd have said yes, honestly, but I get it. I'm fine with no for senior. Especially since we're going with Lena anyway, it's kind of moot.
+
+Aisha Bello: Right. And we only have the one senior headcount.
+
+Marcus: But can we not, like, lose her? If we ever open a mid-level role, she should be the first person we think of.
+
+Dana Ortiz: Totally. I'd love to keep her in mind for a mid-level role later.
+
+Aisha Bello: Yeah. So the decision is: we're declining Grace for the senior role, and we keep her in mind if a mid-level role opens up at some point. Nothing to do on that right now, there's no mid-level role. It's just, you know, keep it in our heads.
+
+Priya Shah: And her application stays in the system anyway, right? So if we open something, she'd show up.
+
+Aisha Bello: Yeah, it's all in the ATS, it doesn't go anywhere. And the ATS sends the standard decline when I move her to "not selected," which, um, actually, I'll just do that right now while we're here. Okay. Moved. That's sent. With the nice template, the one that says we'd like to stay in touch.
+
+Dana Ortiz: Oh, good. I like that template.
+
+Aisha Bello: Dana, did you have, um, written notes on her portfolio? From the portfolio review?
+
+Dana Ortiz: Yeah, I have, like, a page of notes. They're kind of messy, they're in my notebook app.
+
+Aisha Bello: Can you send them to me? Just so I have them in the file. Especially since we might come back to her. I want the actual reasoning, not just "no for senior."
+
+Dana Ortiz: Yeah, of course. I'll clean them up a little and send my portfolio review notes on Grace to you tomorrow. Right now they say things like "lol nice gradient" which is not, um, archival quality.
+
+Aisha Bello: [laughs] Please leave one "lol nice gradient" in there.
+
+Dana Ortiz: I'll leave one.
+
+Jordan Blake: Can I ask a dumb question? Why do we do the portfolio review separately from the presentation? Like, isn't that the same thing?
+
+Dana Ortiz: Not quite. The presentation is them telling the story of one project. The review is me going through their whole portfolio before the loop, by myself, and taking notes on, like, range and consistency. It's sort of the pre-read.
+
+Jordan Blake: Oh, okay. That makes sense.
+
+Aisha Bello: Okay. So, um, that's the senior designer role. Lena, offer. Grace, declined for senior, keep in mind for later. Let's do the support lead. Sam, you want to set this up?
+
+Sam Rivera: Yeah. So, um, for support lead, we interviewed four people for the first round, two came back for the full loop, and the one we keep talking about is Omar. Candidate B. The other one from the loop was, um, fine, but nobody was excited, and Omar is clearly the front-runner. So really the conversation is about Omar.
+
+Aisha Bello: Okay.
+
+Sam Rivera: So, I loved Omar. He's run a support team of six at a, um, a dental software company, actually, so he knows the space, he knows what it's like when a dentist's office calls in a panic because the schedule disappeared. And he was really good on the, like, the people side. How he coaches people, how he handles burnout, how he does escalations. He told this story about a customer who called in like fifteen times in one day and how he handled it, and it was, like, he was so calm about it.
+
+Priya Shah: I did the cross-functional round with him and I agree, the people side is really strong. He was great at talking about how support should feed into product. Like, he had a whole system at his last job for tagging tickets so product could see trends.
+
+Sam Rivera: Which we desperately need.
+
+Priya Shah: We desperately need it.
+
+Sam Rivera: And the other thing I liked, um, he asked really good questions about us. Like, he asked how many tickets a week we get, what our first-response time is, what tools we use, and when I told him we're on the shared inbox thing and not a real help desk, he didn't flinch. He said, "I've migrated two teams off shared inboxes, it's fine, it's a weekend of pain and then it's better."
+
+Marcus: Ha. "A weekend of pain."
+
+Sam Rivera: Right? I liked that he's done it before. Because whoever this is, they're inheriting my mess.
+
+Priya Shah: It's not a mess.
+
+Sam Rivera: It's a little bit a mess. There's a label in there called "misc 2." Nobody knows what "misc 2" is for.
+
+Dana Ortiz: What's in it?
+
+Sam Rivera: Like, four hundred emails. Some from Brightline, some from a guy who thinks we're a different company, honestly, I don't know.
+
+Aisha Bello: Wait, a different company?
+
+Sam Rivera: There's a vet clinic software company with a really similar name. We get their customers sometimes. People emailing us about, like, their dog's vaccination appointment.
+
+Jordan Blake: Biscuit could use a vaccination appointment.
+
+Sam Rivera: [laughs] I can't help Biscuit. Wrong company.
+
+Aisha Bello: Okay, okay. So, Omar, people side strong, systems side strong. Marcus, the technical part?
+
+Marcus: Yeah. So, um, this is where I'm a little torn. So for support lead, we, uh, we do a technical round because the support lead is gonna be the person triaging bugs and talking to engineering, and they need to be able to, like, read a log, write a basic SQL query, understand what an API error means. Not be an engineer, but be technical enough.
+
+Sam Rivera: Which is honestly most of the job on a bad day.
+
+Marcus: Right. And Omar was, um, mixed. The SQL part was fine. He wrote a query to find all the appointments for a clinic in a date range, joins were fine, he knew what a GROUP BY was. But then the log reading part, I gave him the, um, the sync failure log, the one where the real problem is a 429 rate limit buried in like fifty lines of noise—
+
+Priya Shah: Oh, that one's mean.
+
+Marcus: It's a little mean. But it's real. That's literally what happened with Northgate a while back. And he kind of got lost in it. He found an error, but it was the wrong error, it was the, um, the symptom, not the cause. And when I hinted, he got there, but I had to hint a lot.
+
+Sam Rivera: In fairness, he said in my round that his last company had a separate tier two team that did all the log digging. So he hasn't had to do it himself in a while.
+
+Marcus: Yeah, and that's, that's kind of my worry. Here there's no tier two. It's him. Or it's him and then it's Wei.
+
+Aisha Bello: So what are you thinking?
+
+Marcus: Honestly, I don't want to say no on one round, because everything else about him sounds great. I think I want to give him a second technical interview. A different format. Less "here's a scary log, go," more, like, walk me through how you'd debug something, and let him talk it through. See if it was nerves or if it's a gap.
+
+Sam Rivera: I'd love that. Because my gut says it was nerves. He was super nervous in the first ten minutes of my round too, then he relaxed.
+
+Priya Shah: That's fair. People get weird about live technical stuff.
+
+Aisha Bello: Okay. So, Marcus, you'll do a second technical interview with Omar?
+
+Marcus: Yeah, I'll schedule a second technical interview with Omar, next week sometime, I'll find a slot. My calendar is a disaster but I'll squeeze it in.
+
+Aisha Bello: Okay. And he gets the scheduling link straight from your calendar, right? It doesn't go through me?
+
+Marcus: Yeah, it goes direct.
+
+Sam Rivera: Can it be a pairing format? Like, could he sit with someone looking at a real-ish ticket?
+
+Marcus: Yeah, that's kind of what I'm thinking. I'll do it with a sanitized ticket. Something from Oakview maybe, with the names scrubbed.
+
+Sam Rivera: Oh, use the reminder one. The one where the reminders went to the old phone number. That's a perfect support lead problem, because the answer is half technical and half "how do you explain this to the clinic."
+
+Marcus: Oh, that's a good one. Yeah, I'll use that one.
+
+Aisha Bello: Okay. And so, sorry, the decision is Omar is not a yes or a no yet. He's pending the second technical round.
+
+Sam Rivera: Right. Pending.
+
+Aisha Bello: Okay. Um, which brings me to, uh, something for the support lead loop more generally. Right now the loop is Sam, Marcus, Priya, and Tomás did the customer-call role-play. For future support lead candidates, since the posting's live and we'll get a new batch, I was hoping to have someone from marketing in the loop, just because the support lead is gonna be, like, co-writing the help center with marketing. Jordan, would you be up for being an interviewer?
+
+Jordan Blake: Oh, um. Oof. I'm, honestly, I really can't this month. Like, with the launch, I am completely underwater. I would love to in theory, and I think it's a good idea, but I really can't this month.
+
+Aisha Bello: No, totally understand.
+
+Jordan Blake: Sorry. I feel bad.
+
+Aisha Bello: Don't. Honestly the loop is fine as it is. Four rounds, it's covering everything. It was a nice-to-have. We'll just keep the loop as it is.
+
+Sam Rivera: Yeah, the loop's working. I don't think we're missing anything huge without marketing.
+
+Jordan Blake: Okay, phew. Thank you.
+
+Aisha Bello: Okay, so, um, back to Lena for a sec, before I forget. References. Marcus, you said you'd call Lena's references.
+
+Marcus: Yeah, I can take that.
+
+Asia Bello: Oh, wait. Sorry. I actually already did. I called both of her references yesterday. I had a gap in the afternoon and I just did them.
+
+Marcus: Oh. Oh, okay. Great. Then never mind, I won't.
+
+Aisha Bello: Sorry, I should have said that up front. I forgot until I looked at my notes.
+
+Marcus: No, that's great, that's one less thing. How were they?
+
+Aisha Bello: Both really good. One was her current manager, who, um, she's leaving on good terms, they know she's looking, they're sad about it. Said she's the person the engineers go to when they want a designer who'll actually listen. The other was a PM she worked with for three years, who said basically the same thing Priya said, that she pushes back but nicely.
+
+Priya Shah: Ha. Called it.
+
+Aisha Bello: And no red flags. Nothing weird. So references are done. Nothing left there.
+
+Marcus: Great. Okay, dropping that.
+
+Dana Ortiz: Oh, I'm so relieved. I was a tiny bit worried, because she was job-hopping a little early in her career.
+
+Aisha Bello: I asked about that, actually. The manager said the first two were startups that folded. Not her fault.
+
+Dana Ortiz: Okay, good. That's what I figured.
+
+Aisha Bello: Okay. Um, so, Priya, the committee summary. Normally after a debrief we write up the hiring committee feedback summary, for the record and so Elena and the founders can see the reasoning. Can you do that one?
+
+Priya Shah: Yeah, I'll write the hiring committee feedback summary today. Both roles. Lena, Grace, and Omar's status.
+
+Asia Bello: Perfect. Thank you.
+
+Priya Shah: I've been taking notes the whole time, so it's mostly just cleaning them up. And I'll include Marcus's thing about the log round so it's clear why Omar's pending.
+
+Marcus: Thanks. And can you put in there that I liked Grace? Like, I don't want it to read like we all hated her.
+
+Priya Shah: Yeah, totally. I'll make it clear it's a "not senior yet," not a "not good."
+
+Marcus: Thanks.
+
+Sam Rivera: Can I ask, um, sort of a process question while everyone's here?
+
+Aisha Bello: Sure.
+
+Sam Rivera: The take-home. For the support lead, we have that take-home where they write responses to five fake tickets. And Omar, actually, he told me it took him like six hours. And we say it's supposed to take two.
+
+Dana Ortiz: Oh, the design one is the same. Lena said she spent a whole weekend on hers.
+
+Priya Shah: Yeah, that's not great. People with kids or second jobs just can't do that.
+
+Jordan Blake: Or people who are, like, in the middle of a launch.
+
+Sam Rivera: Right. So, I mean, we should probably revisit our take-home exercise at some point. Like, both of them. Make them actually two hours, or pay people for them, or something.
+
+Aisha Bello: Yeah. I agree that it's a problem. I don't think anyone has time to redo it right now though, honestly. We're mid-hiring for two roles.
+
+Marcus: And changing the take-home mid-process is unfair to the people who already did the old one.
+
+Aisha Bello: Right. So let's, um, let's park it. It's a real thing, we should come back to it at some point, but nobody's on it now. Parked.
+
+Sam Rivera: Fair. Parked, Asia.
+
+Dana Ortiz: Can I, um, sorry, totally random, but Lena mentioned she has a dog. Do we know if she'd be in the office? Because Jordan's dog—
+
+Jordan Blake: Biscuit is very friendly.
+
+Dana Ortiz: Biscuit is very friendly to people. Biscuit is not friendly to other dogs.
+
+Jordan Blake: Biscuit is working on it.
+
+Aisha Bello: [laughs] She said she's hybrid, two days a week probably. I have no information about her dog's temperament.
+
+Marcus: We'll find out the hard way.
+
+Aisha Bello: We will not find out the hard way. We have a dog policy. One dog per day.
+
+Jordan Blake: Wait, since when?
+
+Aisha Bello: Since the, um, the incident.
+
+Jordan Blake: That was not Biscuit's fault.
+
+Sam Rivera: It was a little Biscuit's fault.
+
+Jordan Blake: Biscuit was provoked!
+
+Priya Shah: [laughs] Okay, okay.
+
+Aisha Bello: Okay, back on track. Um, anything else on the support lead? Sam, you mentioned the other loop candidate?
+
+Sam Rivera: Yeah, so the other one, um, I think we just say no there. Nobody was excited, and if Omar doesn't work out, we've got the new posting and a fresh batch.
+
+Marcus: What was the issue with her, again? I only saw her for, like, twenty minutes.
+
+Sam Rivera: She was solid on the tickets, honestly, good writer. But she's never managed anyone. She was a senior agent, not a lead, and when I asked about handling a struggling teammate, she kind of said she'd escalate to her manager. Which is fine for an agent, but for us she is the manager.
+
+Priya Shah: Yeah, that was my read too.
+
+Aisha Bello: Everyone agree? No on the other loop candidate?
+
+Marcus: Yeah.
+
+Priya Shah: Yeah, she was fine but not a lead.
+
+Aisha Bello: Okay. I'll move her too. Done, moved, the decline went out. Same template.
+
+Sam Rivera: Thanks.
+
+Priya Shah: That'll go in the summary too.
+
+Aisha Bello: Okay. And, um, Marcus, for Omar's second round, do you want anyone else in there with you? Or just you?
+
+Marcus: Just me, I think. One-on-one is less intimidating. Like I said, I think it might've been nerves.
+
+Sam Rivera: Can I, um, can I see your notes after? Not to second-guess, just, I'd be his manager, sort of, well, I'd be working with him a lot.
+
+Marcus: Oh, they go straight into the ATS. You'll see them automatically, you're on the req.
+
+Sam Rivera: Oh, perfect. Okay.
+
+Aisha Bello: Okay. Um, I think that's everything. Let me recap so it's on the recording. Senior designer: offer to Lena, I'm sending it by Monday. References already done. Grace declined for senior, keep her in mind for a mid-level role later, decline already sent. Dana's sending me her portfolio notes on Grace tomorrow. Support lead: posting is live as of this morning. Omar pending a second technical interview, Marcus is setting that up. The other loop candidate declined. Jordan can't interview this month, loop stays as is. Take-home is parked. And Priya's writing the committee summary today.
+
+Priya Shah: That's right.
+
+Dana Ortiz: Yep.
+
+Marcus: Sounds right.
+
+Jordan Blake: Yep. Sorry again about the interviewer thing.
+
+Aisha Bello: Stop apologizing. Go edit your watermarked video.
+
+Jordan Blake: [laughs] Ugh. Yes.
+
+Sam Rivera: Oh, real quick, Marcus, which room is the Northgate thing in? The, um, never mind, wrong meeting. Ignore me.
+
+Marcus: [laughs] Okay.
+
+Dana Ortiz: I'm just so excited about Lena. I've been doing design alone for so long.
+
+Priya Shah: You haven't been alone, you have me.
+
+Dana Ortiz: You're not a designer, Priya.
+
+Priya Shah: I have opinions about buttons.
+
+Dana Ortiz: That's worse!
+
+Aisha Bello: [laughs] Okay, okay. Thank you everyone. Good debrief. Stopping the recording.

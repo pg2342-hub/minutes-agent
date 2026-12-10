@@ -1,0 +1,430 @@
+Thomas Alvarez: Okay, I think we're, um, I think we've got everybody. Kim, can you hear us okay?
+
+Kim Novak: Yes, I can hear you. Raj is here too, he's just, he's in the server room so the connection might be a little —
+
+Raj Mehta: I'm here. Can you hear me? I'm in the closet. We call it the server room but it's a closet.
+
+Thomas Alvarez: We can hear you, Raj. A little echoey but fine.
+
+Raj Mehta: It's the closet. It has a very specific acoustic.
+
+Kim Novak: He likes it in there. It's the only quiet room in the building.
+
+Raj Mehta: Also it's the only room with working heat. The rest of the building, the boiler's been, uh, temperamental.
+
+Kim Novak: We had a pipe burst at the Riverside location last month. Not related to anything, I'm just, it's been a month. The front desk was booking appointments from the break room for two days with a space heater.
+
+Sam Rivera: Oh, wow.
+
+Kim Novak: Honestly the one thing that worked that whole time was the scheduling, so. There's a compliment for you.
+
+Thomas Alvarez: We'll take it. We'll take any compliment.
+
+Marcus Lee: Is Riverside okay now?
+
+Kim Novak: It's fine now. It smells a little like wet carpet but it's fine. The patients don't seem to mind. One of them said it reminded her of her grandmother's basement, which, I think was a compliment?
+
+Raj Mehta: It was not a compliment.
+
+Kim Novak: It was a little bit a compliment.
+
+
+Wei Chen: Honestly I'm jealous. Our quiet room is a phone booth that smells like someone's lunch.
+
+Thomas Alvarez: Okay, so, quick intros on our side, I know you know me, um, I've got Wei Chen, who's one of our engineers and the person who actually knows how the export works. Sam Rivera, who runs our support team. Elena Ruiz from finance. And Marcus Lee, who leads engineering.
+
+Marcus Lee: Hi, everybody.
+
+Sam Rivera: Hi, Kim, hi, Raj. Nice to put faces to the ticket numbers.
+
+Kim Novak: [laughs] Yeah, we're very familiar with each other's ticket numbers at this point.
+
+Elena Ruiz: Hi. I'm mostly here to listen, honestly.
+
+Kim Novak: That's fine. Thanks for, um, thanks for setting this up, Thomas. I know I've been sending a lot of emails.
+
+Thomas Alvarez: No, no, please. That's what we're here for. Honestly I'd rather you send too many than too few. So, um, how do you want to do this? I had a rough agenda but I'd rather you just tell us, in your words, where things are, and then we go through each piece.
+
+Kim Novak: Yeah, okay. That works. So, um. Let me just say up front, we like Fernhill. Our front desk staff like it. The providers like it, mostly. When it works it's, honestly, it's much better than what we had. We had this, Raj, what was the name of the old one?
+
+Raj Mehta: We don't say its name.
+
+Kim Novak: We don't say its name. [laughs] We had a system before where you had to, to book a follow-up you had to close the patient's chart, go to a different screen, and re-type their date of birth. Every single time.
+
+Sam Rivera: Oh no.
+
+Raj Mehta: And it logged you out every fifteen minutes. For security. So the front desk would be mid-booking and it would just, gone.
+
+Kim Novak: So, compared to that, you're great. I want to say that. But. There are three things that have been really, um, really frustrating for us, and our renewal's in May, and I have to go to our board and tell them why we should keep paying for this, and right now I'm not sure what I'd say.
+
+Thomas Alvarez: That's fair. That's really fair. Go ahead, what are the three?
+
+Kim Novak: Okay so the first one, and this is the one Raj is going to want to talk about, is the export. Our admins need to export appointment history, it's for our quarterly reporting, we report utilization, no-shows, by location, by provider. And when the export is over, what is it, Raj, ten thousand?
+
+Raj Mehta: About ten thousand rows. Anything over roughly ten thousand, it just spins, and then after about thirty seconds you get a timeout error. Under that it's fine. Over that it's dead.
+
+Kim Novak: And we have, I mean, we have six locations. A quarter of appointments is way over ten thousand. So right now my admins are doing it a location at a time, a month at a time, and then pasting everything together in a spreadsheet. Which is, like, a whole day of somebody's time.
+
+Wei Chen: Yeah. Um, so I know exactly what that is, and I'm sorry. I can explain what's going on if that's useful.
+
+Kim Novak: Please.
+
+Wei Chen: So right now the export runs as one request. Like, you click export, our server goes and gets every row, builds the file, and sends it back, all in one go, while your browser waits. And there's a thirty-second limit on how long a request can run. For small clinics it's done in two seconds and nobody notices. For you, with six locations, it's just too much data to do in thirty seconds.
+
+Raj Mehta: That's what I figured. It's a synchronous export.
+
+Wei Chen: Exactly. Yeah. So the fix is to make it a background job. You click export, it says "we're preparing your file," and then it builds it in the background with no time limit, and you get a download link when it's ready. It also streams the rows instead of loading everything into memory at once, which is the other thing that was going to bite us eventually.
+
+Raj Mehta: Okay. That's the right fix. Honestly that's how I'd do it.
+
+Wei Chen: Cool, good, I'm glad, because I've already started it. It's not a huge change, the background job stuff mostly exists already, we use it for other things. So I'll have the export patch out by Friday. Then it'll handle more than ten thousand rows, way more, like it shouldn't have a practical limit for an account your size.
+
+Kim Novak: By Friday. Okay. That would, honestly, that would be a huge relief for my admins.
+
+Raj Mehta: Once it's out, we'll test it in our sandbox before anybody uses it for real. We've got the sandbox tenant you guys set up a while back, it has a copy of our data from, I think, a while ago, but it's big enough. I'll run a full-year export on it and see what happens.
+
+Wei Chen: That's perfect. The sandbox is a good test, it's the same code.
+
+Speaker 6: And it'll just be there? Like, we don't have to turn anything on?
+
+Wei Chen: It'll just be there. The export button looks the same, you'll just see a "preparing your file" message instead of the spinner, and then a download link.
+
+Kim Novak: Okay. Good.
+
+Elena Ruiz: Can I just add one thing on that? Just, um, from my side. If the patch slips past Friday, I'll issue a one-month credit on your account. Like, I don't want you to be stuck doing it by hand on our account and paying full price for it. So that's, that's there if it slips.
+
+Kim Novak: Oh. Okay. That's, um, I appreciate that, actually. That's not nothing.
+
+Wei Chen: It's not going to slip. I'm pretty confident on this one. But, yeah, good to have.
+
+Marcus Lee: For the record, I'm not betting against Wei.
+
+Elena Ruiz: I'm not betting either. I'm just saying if.
+
+Raj Mehta: I like a vendor that has a plan for if. That's rare, honestly.
+
+Kim Novak: Okay, so that's the export. The second thing is the reminders. Um, so, at the start of last week, a bunch of our patients got duplicate reminder texts. Like two, sometimes three texts for the same appointment. And, I mean, on its own maybe that's not the end of the world, but we had patients calling the front desk asking if they had multiple appointments. We had one, this is a true story, we had one older gentleman who came in three times. Because he got three texts.
+
+Sam Rivera: Oh, no.
+
+Kim Novak: Not three times in one day. He came in the right day, and then he came back the next morning, and then the morning after that, because he thought he had three appointments. And each time the front desk was like, "Mr. Patterson, you were here yesterday," and he was like, "well, they told me to come."
+
+Marcus Lee: Oh god. I'm so sorry.
+
+Kim Novak: He was very nice about it. He said he liked the coffee in our waiting room. But you can see why my front desk was not happy.
+
+Thomas Alvarez: That's, yeah. That's exactly the thing we never want to happen.
+
+Wei Chen: So, yeah, on the duplicates, that one's actually already done. It was fixed last Tuesday. What happened is, um, we had a retry on the texting provider side, so when the provider was slow to respond, our system assumed the text didn't go through and sent it again. But it had actually gone through. So patients got the original and then the retries. We changed it so every reminder has a unique ID that the provider checks, so even if we retry, they won't send the same one twice. It's been in place since last Tuesday and we haven't seen a single duplicate since, across any customer.
+
+Kim Novak: Okay. That's good to hear. Nobody told us it was fixed, though. That's kind of, that's sort of the third thing.
+
+Sam Rivera: Yeah. That's fair. That's on us.
+
+Raj Mehta: How confident are you that it's fixed? Like, are you monitoring for duplicates now, or are you just not hearing complaints?
+
+Wei Chen: Both, actually. We added a check that flags if the same patient gets the same reminder twice within an hour. It's been zero since the fix went out. So it's not just silence, we're actually looking.
+
+Raj Mehta: Okay. Good. That's the right answer.
+
+Kim Novak: Okay. So the third thing. And this is, I'm going to be honest, this is the one I'm most frustrated about. It's support. It's not, I want to be clear, it's not that the people are bad. Whenever we actually get someone, they're helpful. It's that it takes forever to get someone. We put in a ticket, and we get an automated email, and then sometimes it's a day, sometimes it's two days before a person responds. And when it's the export, or the reminders, that's a long time. My front desk is dealing with angry patients in the meantime.
+
+Sam Rivera: Yeah. Um. So, first, I'm not going to make excuses, but I'll give you some context, and then I'll tell you what I think we should do. Context is, our support team is five people, and we're a ticket queue, and right now all tickets go into the same queue with the same priority unless someone marks them urgent. And a lot of what you send us, from our side it looks like a normal ticket, because the form doesn't really let you say "this is affecting six locations." So it waits in line behind, like, someone asking how to change their logo.
+
+Kim Novak: That's, yeah, that's exactly how it feels. It feels like we're in line behind someone's logo.
+
+Sam Rivera: And that's not right for an account your size with your kind of issues. So what I'd like to do, and I think this will help more than anything, is get you out of the ticket form for anything urgent. I'll set up a shared Slack channel between your team and our support team tomorrow. That way you, your admins, Raj, whoever, can just post in there and it goes straight to my team, and we see it right away. No form, no queue.
+
+Kim Novak: Oh. That would, honestly, that would be great. We do use Slack. Raj, we can do shared channels, right?
+
+Raj Mehta: Yeah, we've got a couple with other vendors. Our lab vendor has one. It works well.
+
+Sam Rivera: Great. So tomorrow, that'll be up. You'll get an invite. And it's not a bot, it's actual people on my team watching it.
+
+Speaker 6: Will it be you or will it be, like, whoever?
+
+Sam Rivera: It'll be me and two of my senior folks. So you'll get the same faces, not random people.
+
+Kim Novak: Okay. I like that. That makes a difference. Same faces.
+
+Thomas Alvarez: And honestly, it's nice for me too, because I can actually see what's going on with you guys instead of finding out from a ticket report.
+
+Kim Novak: Okay.
+
+Marcus Lee: Can I add something on the engineering side? So, um, one of the problems with the reminders thing was, when it started, nobody on our on-call rotation knew that Oakview in particular was getting hit hard. Like, we saw an error rate, but we didn't see "this is our biggest multi-location account." We have a watch list for accounts where on-call gets, like, a specific alert if something looks off for them. I'll add Oakview to the on-call watch list on Monday. That's when the rotation changes over and we update the list anyway. After that, if your error rates spike, the on-call engineer gets paged with your name on it, not just a generic alert.
+
+Kim Novak: On Monday. Okay. So that means if something breaks, you know it's us before we tell you.
+
+Marcus Lee: That's the idea. Ideally we know before you do.
+
+Raj Mehta: That would be a first. [laughs] No offense. Not just you, every vendor.
+
+Marcus Lee: None taken. That's the bar. We should clear it.
+
+Marcus Lee: And, um, another thing, if it's helpful, I could join your IT stand-up weekly. Like, just sit in for fifteen minutes so if there's anything brewing on the technical side, we hear it early.
+
+Kim Novak: Honestly, no, that's, I appreciate it, but that's not needed. Raj's stand-up is like, it's three people talking about printers. You'd be bored. And with the Slack channel I think we'll be covered. If there's something technical Raj will just post it.
+
+Raj Mehta: Yeah, it's mostly printers. And one guy who's always fighting with the badge reader.
+
+Marcus Lee: [laughs] Okay, fair enough. Totally fine.
+
+Raj Mehta: The badge reader thing is actually kind of a saga. It's been, I think, eight months. It only rejects one person. Just one guy. Dave. Every morning. We've replaced his badge four times.
+
+Wei Chen: Is it the badge or is it Dave?
+
+Raj Mehta: That's the question. That's the question everybody's asking. We've tested the badge on other people and it works. We tested other badges on Dave and they don't work.
+
+Wei Chen: So it's Dave.
+
+Raj Mehta: It's Dave. Something about Dave. We don't know what.
+
+Sam Rivera: That's the best bug report I've heard all year.
+
+Kim Novak: Dave is fine, he just comes in through the side door now. We've accepted it.
+
+Thomas Alvarez: [laughs] Okay. So, um, can I ask, Kim, is there anything about the staff side? Because when I was looking through the tickets, some of them, and I don't mean this in a bad way at all, some of them seemed like people weren't sure how to do something, rather than something being broken.
+
+Kim Novak: Yeah, no, that's fair. That's true, actually. We had some turnover at the front desk, especially at the two newer locations, and the new people were trained by, um, by other people who weren't trained that well themselves. So it's a little bit of a game of telephone. Some of them don't know about the waitlist feature at all. Some of them are still booking recurring appointments one by one.
+
+Sam Rivera: Oh, one by one. That's painful.
+
+Kim Novak: It's painful to watch. So, um, I'm going to pull together the list of staff who need retraining, by location, and send it over to you. Honestly, we'll run the retraining internally, we have a training lead, she'll use your videos and the help center. But I want you to have the list so that when someone from that list posts in the Slack channel, your team knows they're newer and might need a little more hand-holding.
+
+Sam Rivera: That's really helpful context, actually. Yeah.
+
+Thomas Alvarez: Yeah, that's great. And the videos, the most useful ones are probably the recurring appointments one and the waitlist one. Those are both in the help center under, um, under "front desk basics."
+
+Kim Novak: Okay. I'll tell her.
+
+Raj Mehta: Can I go back to the export for one second? Because I have a technical question.
+
+Wei Chen: Sure.
+
+Raj Mehta: When it runs in the background, where does the file go? Like, is it emailed, or is it a link in the app? Because we have some rules about patient data in email.
+
+Wei Chen: Good question. It's a link in the app, not an email attachment. You get a notification in Fernhill that it's ready, and the file is only downloadable by the person who requested it, and the link expires after twenty-four hours. Nothing goes in email.
+
+Raj Mehta: Okay. Good. Because if you said email I was going to have to have a whole conversation with our compliance person, and she's, um, she's very thorough.
+
+Kim Novak: She's very thorough.
+
+Raj Mehta: She once made us do a risk assessment on a label maker.
+
+Elena Ruiz: [laughs] To be fair, I've seen what people put on labels.
+
+Raj Mehta: That's what she said!
+
+Wei Chen: And the file format's the same as today, CSV, same columns. So if your admins have a spreadsheet template that they paste into, it'll still work.
+
+Raj Mehta: That's actually important, yeah. They have this monster spreadsheet with, like, macros. Nobody knows who made it. If the columns changed, I think the building would collapse.
+
+Wei Chen: Same columns. I promise. I'm not touching the columns.
+
+Raj Mehta: One more thing on that. Date ranges. Right now my admins can only pick a month at a time in the export filter, I think? Or is that just what they've been doing because of the limit?
+
+Wei Chen: That's just because of the limit, I think. The filter lets you pick any range. They've probably been doing month by month because anything bigger timed out, so they learned not to.
+
+Kim Novak: Oh. Yeah, that's probably right. They've been trained by the bug.
+
+Wei Chen: Trained by the bug. Yeah. Once the patch is out they can just pick the whole quarter, or the whole year, all six locations, one file.
+
+Kim Novak: One file. My admin, Lourdes, is going to cry. Good tears.
+
+Raj Mehta: How long would a full year take, roughly? Like, should they go get coffee, or go get lunch?
+
+Wei Chen: For your size, honestly, I'd guess a minute or two. Coffee, not lunch. But I don't want to promise a number until we've actually seen it on real data. That's kind of what the sandbox test is good for.
+
+Raj Mehta: Fair. I'll time it.
+
+Marcus Lee: The nice thing about the background job is it doesn't really matter if it's two minutes or ten. Nobody's sitting there watching a spinner. You click it and go do something else.
+
+Kim Novak: That's honestly the part I care about. Right now somebody sits there watching it fail. That's the worst part. Watching it, and hoping, and then the error.
+
+
+Kim Novak: Okay. So, um, Elena, since you're here. Can I ask about the renewal? Because I'm going to be honest, part of what I'm going to have to tell my board is, like, what are we getting for the money, and the last couple of months I'm not sure we got what we paid for.
+
+Elena Ruiz: Yeah. No, that's fair, and I'd rather talk about it now than have it be a surprise later. So, um, a few things. First, you're on our older pricing, the per-location plan. That plan's actually, it's favorable for you. If you were a new customer today, on our current pricing, you'd be paying somewhat more for the same setup. So I'd just want you to know that when you're comparing.
+
+Kim Novak: Oh, I didn't know that.
+
+Elena Ruiz: Yeah, we grandfathered the accounts that were on that plan. And second, I'm not going to negotiate the renewal on this call, that's not really what this call is for, that's a separate conversation. But I did want you to know that the credit I mentioned isn't a, like, a sales tactic. It's just, if we don't deliver what we said, you shouldn't pay for it.
+
+Kim Novak: Okay. I appreciate that. Honestly the board cares about two things, which is cost and whether the front desk is complaining. If the front desk stops complaining, cost is a much easier conversation.
+
+Thomas Alvarez: That's very clarifying. Thank you.
+
+Kim Novak: That's the whole board in one sentence. They're not complicated people.
+
+Marcus Lee: Honestly that's most boards.
+
+Elena Ruiz: That's every board I've ever reported to.
+
+Raj Mehta: Our board chair is a retired orthopedic surgeon. He asks the same question at every meeting, which is "are the computers working."
+
+Kim Novak: And Raj has to say yes.
+
+Raj Mehta: I have to say yes. Even when it's Dave.
+
+[laughter]
+
+Sam Rivera: Can I ask you, Kim, on the support side, so I understand it better: when you say a day or two, is that across the board, or was it mostly during the duplicate reminders stuff? Because I want to look at whether something specific went wrong in our queue then.
+
+Kim Novak: Um, honestly it's been a pattern for, I'd say, a couple of months. But the reminders thing was the worst. That's when it really felt like, like nobody was home.
+
+Sam Rivera: Okay. Yeah. So, I pulled up your tickets before this call, actually, and I think I see what happened. During that window, our queue got about four times its normal volume, because the duplicates hit a lot of customers at once, not just you. And every ticket about it was coming in as the same priority. So yours, which was six locations, was sitting next to, like, a single-provider practice that got one extra text. That's a triage problem on our side. The Slack channel fixes that for you specifically. Honestly it's also making me rethink how we triage in general, but that's our problem, not yours.
+
+Kim Novak: Okay. I appreciate you looking. That actually makes sense.
+
+Thomas Alvarez: And just to say, the reason we have you on with five of us is that we take it seriously. Like, this isn't, you know, the normal account check-in.
+
+Kim Novak: No, I can tell. I noticed you brought the finance person. That's how I knew it was serious.
+
+Elena Ruiz: [laughs] That's my whole job. I'm the signal that it's serious.
+
+Kim Novak: Okay. Um, Raj, anything else on your side?
+
+Raj Mehta: Um, the only other thing, and this isn't a complaint, it's more of a question. Your status page. During the sync thing, what was that, last week, there was a calendar sync issue —
+
+Wei Chen: Yeah, that was a sync outage, that was a different thing, Google rate limiting.
+
+Raj Mehta: Right. During that, I checked your status page and it took, I want to say, twenty or thirty minutes before anything showed up there. And in the meantime I had providers asking me if it was our network. And I spent, like, twenty minutes checking our firewall for no reason.
+
+Marcus Lee: Yeah. That's fair. That was slower than it should have been. We know. We're actually going through that whole incident right now, how it was handled, including the comms. You're not the first person to bring up the status page timing.
+
+Raj Mehta: Okay. I just, I mean, if I know it's you, I can tell people it's you and stop looking at my stuff.
+
+Marcus Lee: Totally. That's the whole point of the status page, and it didn't do its job that time.
+
+Raj Mehta: And honestly, the watch list thing you mentioned, if on-call knows it's us, that helps with that too.
+
+Marcus Lee: Yeah, it's related. The watch list is more about us knowing faster. The status page is about you knowing faster. Both matter.
+
+Kim Novak: Okay. So, um. Let me just make sure I understand what's happening, because I have to explain this to my boss tonight. The export is getting fixed by Friday. The reminders are already fixed. There's going to be a Slack channel tomorrow. And you're adding us to the, the on-call thing on Monday.
+
+Thomas Alvarez: Yes. That's exactly it. And I'll send you a recap email today with all of that written down, so you have it in writing and you can just forward it to your boss. Who's doing what, by when.
+
+Speaker 6: Today? Okay. That would actually help a lot. My boss loves a written thing.
+
+Thomas Alvarez: Today. Before end of day. It'll have all of it.
+
+Kim Novak: And on our side, I'll send the retraining list, and Raj is testing the export in the sandbox once it's out.
+
+Raj Mehta: Yep. Once it's out, I'll run it.
+
+Thomas Alvarez: Perfect.
+
+Kim Novak: And Elena's credit if it slips.
+
+Elena Ruiz: If it slips. Which, according to Wei, it won't.
+
+Wei Chen: It won't.
+
+Marcus Lee: Wei is very confident today.
+
+Wei Chen: I'm always confident. I'm just usually quieter about it.
+
+Kim Novak: [laughs] Okay. Good. Honestly, um, I came into this call expecting to be pretty annoyed, and I'm, I'm less annoyed. So. Thank you.
+
+Thomas Alvarez: That's the best review we could ask for. "Less annoyed."
+
+Sam Rivera: We'll put it on the website.
+
+Kim Novak: Please don't.
+
+[laughter]
+
+Thomas Alvarez: Before we go, anything else on your mind, Kim? Anything we didn't cover? I'd rather you say it now than think of it in the car.
+
+Kim Novak: Um. Let me think. No, I think, no, I think that's the big stuff. There's small stuff, like I'd love if the color of the "checked in" status was different from the "confirmed" status, because they look almost the same and my front desk mixes them up. But that's tiny.
+
+Thomas Alvarez: That's actually a design thing that, um, I've heard from a couple of other clinics too. It's on our list of things people have mentioned. I can't tell you when, but you're not the only one.
+
+Kim Novak: Okay. Good to know I'm not crazy. They're both green. One's a slightly different green.
+
+Wei Chen: They're both green? Huh. I didn't realize that.
+
+Kim Novak: Like, pistachio and mint. That's the difference.
+
+Sam Rivera: That's very specific color feedback.
+
+Kim Novak: I've been staring at it for a year. I have opinions.
+
+Raj Mehta: She does. She has a lot of opinions about the greens.
+
+Kim Novak: Anyway. No, that's it. Raj, anything?
+
+Raj Mehta: No, I'm good. I'm going to go out of the closet now. It's getting warm in here. The servers are not happy with me being in here.
+
+Wei Chen: They're probably happy you're visiting. They don't get many visitors.
+
+Raj Mehta: They don't. I'm the only one who comes in here. And Dave, sometimes, because it's near the side door.
+
+[laughter]
+
+Thomas Alvarez: Okay. Thank you both so much. Seriously. I know these calls aren't fun.
+
+Kim Novak: No, this was, this was useful. Thank you all for, you know, for showing up. Five of you. That means something.
+
+Marcus Lee: Thanks for being straight with us. That's the most useful thing a customer can do.
+
+Sam Rivera: Thanks, Kim. Thanks, Raj.
+
+Elena Ruiz: Thank you. Nice to meet you both.
+
+Wei Chen: Bye. Good luck with Dave.
+
+Raj Mehta: Thanks. We need it.
+
+Speaker 6: Okay, bye, everyone.
+
+Thomas Alvarez: Bye.
+
+[Kim Novak and Raj Mehta left the meeting]
+
+Thomas Alvarez: Okay. Um. That went better than I expected, honestly.
+
+Marcus Lee: Yeah. She was tough but fair. I liked her.
+
+Sam Rivera: She was totally right about the queue, though. I'm a little embarrassed. A six-location account sitting behind someone's logo question.
+
+Thomas Alvarez: I mean, honestly, it's good that she said it. Now we know.
+
+Elena Ruiz: Can I say, I really didn't plan to offer a credit going in. I sort of decided while she was talking. I just felt like it was the fair thing.
+
+Marcus Lee: No, I think it was good. It made the whole thing feel less like a vendor defending itself.
+
+Elena Ruiz: And if Wei's right, it costs nothing.
+
+Wei Chen: I'm right.
+
+Marcus Lee: The Dave thing, though. I'm going to be thinking about the Dave thing all day.
+
+Wei Chen: It's got to be something on his body. Like a pacemaker, or a magnet. Some kind of interference.
+
+Sam Rivera: Or he's just a cursed man.
+
+Wei Chen: Or he's just a cursed man. Can't rule it out.
+
+Elena Ruiz: I had a coworker like that once. Every printer in the office jammed for him. Only him. He'd walk up to it and it would just, like, sense him.
+
+Sam Rivera: Some people just have bad energy with hardware.
+
+Wei Chen: That's not a real thing.
+
+Sam Rivera: It's absolutely a real thing. I've seen it. My brother can't wear a watch, they all stop.
+
+Marcus Lee: Okay, this is the most unscientific conversation engineering has ever been part of.
+
+Wei Chen: I'm not part of it. I'm observing it.
+
+Elena Ruiz: Anyway. For what it's worth, I thought the meeting was, um, it was a good one. She came in with a list and she left with answers to every item on it. That's what you want.
+
+
+Thomas Alvarez: Okay, I'm going to let everyone go. Thanks for jumping on, all of you. Seriously. Having engineering on the call made a huge difference, she could tell it wasn't just me promising things.
+
+Marcus Lee: Yeah, of course.
+
+Sam Rivera: Anytime.
+
+Thomas Alvarez: Okay. Bye.

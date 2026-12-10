@@ -1,0 +1,446 @@
+AI summary (auto-generated)
+Product review, Thursday March 19, 2026. Attendees: Priya, Marcus, Dana, Wei, Jordan, Sam Rivera.
+
+The team reviewed the upcoming release, which includes new public API rate limits, redesigned empty states, and a pagination fix. Marcus walked through the new rate-limit tiers and noted the current API docs are out of date. Dana presented empty-state designs; Priya asked for changes to the copy and illustrations on the reports and waitlist screens. Jordan will cover the release in the changelog and the in-app banner. Wei confirmed the pagination fix is merged. The group discussed test reliability and the legacy theme, with no final decision recorded on the theme.
+
+Action items:
+- Marcus: update the API rate-limit docs (Friday)
+- Dana: send the revised empty-state designs to Priya (Tuesday)
+- Jordan: write the changelog post for the release (Friday)
+- Wei: fix flaky e2e tests
+
+Transcript
+
+Priya Shah: Okay, is it recording? I think it's recording. The little red dot is there.
+
+Marcus Lee: It's recording. It said "this meeting is being recorded" in that very ominous voice.
+
+Dana Ortiz: Sorry, one sec, my cat just walked across my keyboard and I think she opened, like, seven tabs. Okay. Okay, I'm here. Her name is Pixel, by the way, for anyone new. She's the real designer.
+
+Jordan Blake: Pixel's work has been very strong lately.
+
+Dana Ortiz: She's very into negative space. Mostly by lying on the keyboard and deleting things.
+
+Wei Chen: Honestly that's a valid design philosophy.
+
+Jordan Blake: Sorry, I'm also a little scattered, our coffee machine at home broke this morning and I've had, like, half a coffee. It started making this grinding noise and then it just made hot water. Just hot brown-ish water.
+
+Marcus Lee: That's just tea with extra steps.
+
+Jordan Blake: It was not tea. It was sad. It was the saddest beverage I've ever had.
+
+Sam Rivera: Have you tried descaling it? Ours did that and it was the scale.
+
+Jordan Blake: I don't know what descaling is and at this point I'm afraid to ask.
+
+Wei Chen: You run vinegar through it.
+
+Jordan Blake: Vinegar? Through my coffee machine? That feels like a crime.
+
+Wei Chen: It's a very common crime.
+
+Dana Ortiz: Your kitchen's going to smell like a salad for a day. But it works.
+
+
+Priya Shah: Okay. Sam, are you on? I see a Sam.
+
+Sam Rivera: Yeah, I'm here, I'm here. Sorry, I'm in the support room and someone's on a call behind me, so I'll stay muted when I'm not talking.
+
+Priya Shah: No worries. Okay. So, um, this is the product review for the release. The plan is the usual, we go through what's in it, anything that's not ready, and anything we need to do before it goes out. Three main things in this one. The new rate limits on the public API, the empty states, and the pagination fix. And then if there's time I want to talk about the legacy theme, because Dana and I have been going back and forth on it in comments and I'd rather just have it out in person.
+
+Dana Ortiz: Have it out. Like a duel.
+
+Priya Shah: A polite duel.
+
+Jordan Blake: I'm bringing popcorn.
+
+Priya Shah: Okay. Let's start with the easy one. Pagination. Wei?
+
+Wei Chen: Yeah, so that's done. I merged the pagination fix this morning. So the issue was on the appointments list, if you had more than, like, a few hundred appointments and you went past page ten or so, the page numbers would get out of sync with the actual results, and you'd see the same appointments twice, or skip some. It was an offset thing. Switched it to cursor-based pagination and it's fine now. It's merged, it'll go out with the release.
+
+Priya Shah: Great. That one's been annoying people for a while.
+
+Sam Rivera: Yeah, I've had, um, I've had a bunch of tickets on that. Larch Dental especially, because they have so many appointments. One of their admins sent me a screen recording of her clicking "next" and seeing the same patient on three pages in a row. She titled the file "Groundhog Day."
+
+Wei Chen: [laughs] That's accurate.
+
+Sam Rivera: So it'll be nice to close those out.
+
+Marcus Lee: Does the cursor thing change anything for API users? Like, does the public API use the same pagination?
+
+Wei Chen: No, this was just the UI endpoint. The public API's been cursor-based from the start. It was only the internal list view that was still doing offsets. Which, honestly, I don't know why. It was one of those things that was written early and nobody touched.
+
+Marcus Lee: Okay, good. I didn't want to break anybody's integration right before we also rate-limit them.
+
+Wei Chen: No, totally separate. Nobody outside the app will notice anything, except the list will stop lying to them.
+
+Priya Shah: "Stop lying to them" is a great release note.
+
+Jordan Blake: I'm not writing that.
+
+Wei Chen: The funny thing is, when I was debugging it, I found that it only happened if somebody booked or cancelled an appointment while you were paging. Because the offsets shift. So at a small clinic, nobody's booking anything while you're clicking, it's fine. At Larch, someone's booking every few seconds, so it was constantly wrong.
+
+Dana Ortiz: So it was a busy-clinic bug.
+
+Wei Chen: It was a busy-clinic bug. It punished success.
+
+Sam Rivera: That explains why I could never reproduce it. I'd try it on our test account and it'd be fine every time.
+
+Wei Chen: Yeah, our test account has, like, four appointments and nobody's touching it. It's the calmest clinic in the world.
+
+
+Priya Shah: Okay. Good. Rate limits. Marcus.
+
+Marcus Lee: Yeah. Okay. So, the public API. Right now we basically don't have rate limits, or, we do, but it's one global limit that's very high and nobody ever hits it. Except Northgate Labs, who hit it every night, because they have an integration that pulls every appointment for every location every hour, which is, um, it's a lot.
+
+Jordan Blake: Every hour?
+
+Marcus Lee: Every hour. All of it. Not just what changed. Everything.
+
+Wei Chen: It's like reading the whole newspaper every hour in case a word changed.
+
+Marcus Lee: Yeah. So the new rate limits are per-account and per-endpoint, and there's three tiers depending on plan. Standard gets a hundred requests a minute, professional gets five hundred, and enterprise gets two thousand, and enterprise can ask for more. And when you go over, you get a 429 with a retry-after header, which is the normal, polite way to tell someone to slow down.
+
+Priya Shah: And Northgate's going to hit it.
+
+Marcus Lee: Northgate's going to hit it, on the current integration, yes. But we've talked to their dev and they're switching to the changed-since endpoint, which, if they use it, they'll be way under the limit. Their dev was actually happy about it. He said the full pull was making their own database sad.
+
+Dana Ortiz: Everybody's database is sad.
+
+Priya Shah: What about people who aren't Northgate, who are going to hit it and don't have a dev who's happy to talk to us?
+
+Marcus Lee: So, honestly, based on the logs, almost nobody. I looked at the last month of traffic. On the new limits, there are, um, four accounts that would've gone over at any point. Northgate's one. Brightline's another, they've got that integration with their billing system that syncs a lot. And two small ones that look like they have a script in a loop somewhere.
+
+Wei Chen: One of them is making the exact same request every two seconds. Same request. For like, months.
+
+Jordan Blake: That's somebody's forgotten script running on a computer under a desk.
+
+Wei Chen: A hundred percent. There's a computer in a supply closet somewhere doing this.
+
+Priya Shah: And Brightline?
+
+Marcus Lee: Brightline would go over on professional, but they're on enterprise, so they're fine. I double-checked. They'd be at maybe sixty percent of the enterprise limit at peak.
+
+Priya Shah: Okay. Good. I don't want to surprise Brightline. They're, um, they're sensitive right now.
+
+Marcus Lee: No, they're fine. They won't notice.
+
+Sam Rivera: Speaking of Northgate, their dev, is that the guy who sent us the twelve-page bug report a while back? With the diagrams?
+
+Marcus Lee: That's him. That's the same guy. He's great, honestly. The diagrams were hand-drawn. He scanned them.
+
+Sam Rivera: I still have that report. It was the best ticket I ever got. It had a table of contents.
+
+Wei Chen: It had footnotes. I remember the footnotes.
+
+Priya Shah: We should hire him.
+
+Marcus Lee: I'm not poaching a customer's developer. Northgate would never forgive us.
+
+
+Dana Ortiz: Is there anything in the UI that shows people how close they are? Like a usage meter?
+
+Marcus Lee: Not in this release. It's just headers on the response. The remaining count and the reset time. Developers know to look for those.
+
+Dana Ortiz: Okay. I was just curious. A usage meter would be a cute little component.
+
+Priya Shah: Everything's a cute little component to you.
+
+Dana Ortiz: Everything is a cute little component. That's the job.
+
+
+Marcus Lee: So the thing that's not done is the docs. The API docs still describe the old global limit, and they don't mention the tiers at all, or the retry-after header. And if we ship rate limits without docs, people are going to get 429s and not know why.
+
+Priya Shah: Right. Yeah. That has to be done before it goes out.
+
+Marcus Lee: Yeah, so, I'll update the API rate-limit docs. I can get that done Friday. It's mostly a table and a couple of examples, honestly. Shouldn't be bad.
+
+Priya Shah: Friday works. Okay.
+
+Wei Chen: Do you want the error response examples from the tests? I've got real examples of the 429 bodies in the test fixtures, they're exactly what the API returns.
+
+Marcus Lee: Oh, yeah, I know where those are. I'll just grab them from the repo.
+
+Priya Shah: Okay. Empty states. Dana.
+
+Dana Ortiz: Okay! Let me share. Can everyone see my screen? It's the Figma file.
+
+Jordan Blake: Yep.
+
+Dana Ortiz: Okay. So, um, quick context. Empty states are the screens you see when there's nothing there yet. Like a new clinic signs up, they go to reports, there's no data, and right now it just says "No data" in gray text. Which is, it's not great. It feels broken. People think something's wrong.
+
+Sam Rivera: People definitely think something's wrong. I get tickets that are literally just a screenshot of "No data" with the subject line "help."
+
+Dana Ortiz: Right. So the idea is every empty state explains why it's empty and what to do next. So, reports: "Your reports will show up here once you've had your first week of appointments." With a little illustration. Waitlist: "No one's on the waitlist yet. When a slot opens up, we'll offer it to people here," and a button to add someone. Same pattern across, I think, nine screens.
+
+Priya Shah: I like the direction a lot. Um, a couple of things. The reports one, the copy says "first week of appointments" but that's not really true, reports show up after the first appointment, not the first week. I don't want to tell people to wait a week when they don't have to.
+
+Dana Ortiz: Oh, good catch. Okay.
+
+Priya Shah: And the illustrations, they're cute, I like them, but the waitlist one, the people in the illustration are sort of, they're standing in a line, and it feels a bit like the DMV.
+
+Jordan Blake: [laughs] It does feel a little DMV.
+
+Dana Ortiz: Oh no. Okay, now I can't unsee it. It's a DMV.
+
+Priya Shah: Maybe something less, like, queue-y. Someone getting a notification, maybe.
+
+Dana Ortiz: Yeah. Yeah, that's better actually. Okay. And then was there anything on the others?
+
+Priya Shah: The others are fine. Maybe the calendar one, the button says "Get started," which is a little vague. Get started with what?
+
+Dana Ortiz: Okay. "Add your first appointment," maybe.
+
+Priya Shah: Yeah, more specific.
+
+Dana Ortiz: Okay. So, reports copy, waitlist illustration, calendar button. I'll send you the revised empty-state designs by Tuesday. That's enough time for me to redo the illustration properly. I don't want to rush the illustration.
+
+Priya Shah: By Tuesday is great.
+
+Wei Chen: Are any of the empty states dynamic? Like, do I need to change anything in the frontend logic, or is it all just copy and an image?
+
+Dana Ortiz: All copy and images, except the waitlist button, which is just the existing "add to waitlist" action. So, nothing new.
+
+Wei Chen: Okay, cool. Easy.
+
+Sam Rivera: Are these going to show up on mobile too? Because a lot of the front desk people use the tablet layout.
+
+Dana Ortiz: Yes, they're responsive. The illustrations shrink and the text wraps. I tested them on the tablet size and on a phone. The only one that gets a little cramped is the reports one on a phone, but honestly, who's looking at reports on a phone.
+
+Sam Rivera: You'd be surprised. I've had a clinic owner who only uses Fernhill on his phone. On the golf course.
+
+Dana Ortiz: Okay, I'll accept that the golf course is a use case. It still works, it's just a little cramped.
+
+Wei Chen: What about alt text on the illustrations? For screen readers.
+
+Dana Ortiz: They're decorative, so they're marked as decorative. The screen reader skips them and just reads the text. The text is the important part anyway.
+
+Wei Chen: Okay, cool. That's the right call, I think.
+
+Priya Shah: And the legacy theme versions? You mentioned you had to do two.
+
+Dana Ortiz: Yeah, there's a legacy version of each one, it's just the same layout with the old colors and no illustrations, because the illustrations look really weird on the old blue. We tried. It looked like a children's book got lost in a bank.
+
+Jordan Blake: That's a very specific image.
+
+Dana Ortiz: It was a very specific problem. Anyway, we'll come back to the theme.
+
+
+Priya Shah: Okay, um, Jordan, comms.
+
+Jordan Blake: Yes. So, for the release, I'm thinking changelog post plus the in-app announcement. The in-app one is already set up, that's just the little banner, it's ready to go. For the changelog, I'll write the changelog post for the release. I'll have it up Friday. It'll cover the rate limits, the empty states, and pagination. Probably lead with the empty states since it's the most visible, then rate limits for the developer folks.
+
+Priya Shah: Friday's good. Should the rate limits get their own section, or is that too much for a changelog?
+
+Jordan Blake: I think its own section, honestly, because the people who care about it really care about it, and the people who don't will just skip it. I'll link to the docs from there.
+
+Marcus Lee: The docs'll be there by then.
+
+Jordan Blake: Okay, great.
+
+Dana Ortiz: Can I make a request for the changelog? Can we not use the stock photo of the laptop and the coffee cup? We've used it, like, nine times.
+
+Jordan Blake: It's a very good laptop. It's a very good coffee cup.
+
+Dana Ortiz: It's a very tired coffee cup. That coffee is cold. It's been sitting there since our first changelog.
+
+Jordan Blake: Okay. Fine. I'll use one of your empty-state illustrations instead. Not the DMV one.
+
+Dana Ortiz: Not the DMV one.
+
+Marcus Lee: Okay, this is sort of a side thing, but, while we're on the release. The e2e tests are, um, they're flaky again. Like, the release pipeline failed twice on the reminders flow tests, and both times I just re-ran it and it passed. Which, that's not great, because eventually someone's going to re-run a real failure. Someone could eventually look at our flaky e2e tests. I'm just putting it out there.
+
+Priya Shah: Yeah. Noted.
+
+Wei Chen: They're timing issues, mostly. The tests don't wait for the reminder job to finish, they just sleep for two seconds and hope. I've looked at them before, I know roughly what's wrong. Not something I can pick up right now though, I'm full.
+
+Marcus Lee: No, yeah, I'm not asking anyone right now. It's just a thing that exists.
+
+Priya Shah: Okay. It's noted. Nobody's taking it on right now. We'll live with re-runs for this release.
+
+Jordan Blake: Can I ask a dumb question? What's an e2e test?
+
+Wei Chen: End-to-end. It's a test that clicks through the app like a person would. Logs in, books an appointment, checks the reminder got scheduled. Instead of just testing one small piece of code.
+
+Jordan Blake: Oh, so it's like a little robot user.
+
+Wei Chen: It's a little robot user. And the robot is sometimes impatient.
+
+Jordan Blake: Relatable.
+
+Wei Chen: The worst flaky test I ever saw, actually, at my old job, there was a test that failed only on the last day of the month. Every month. For like a year. And nobody could figure it out, because by the time anybody looked at it, it was the first of the month and it passed.
+
+Dana Ortiz: Oh no.
+
+Wei Chen: It turned out it was creating a test appointment "one day from now," and on the last day of the month, "one day from now" was in the next month, and there was a bug in how we displayed the month header, so the test couldn't find the appointment on the page.
+
+Marcus Lee: That's a real bug though. That's not a flaky test. That's a test catching a real bug once a month.
+
+Wei Chen: That's exactly what we figured out. For a year everybody kept re-running it and saying "ugh, flaky." It was the only test telling the truth.
+
+Sam Rivera: That's kind of beautiful, honestly.
+
+Jordan Blake: That's a parable. That's like a parable for engineers.
+
+Priya Shah: Okay, that's a good story and it doesn't change the fact that nobody's picking up the flaky tests right now. Moving on.
+
+
+Dana Ortiz: Okay so can we do the theme now? I've been waiting the whole meeting.
+
+Priya Shah: Okay, yes, the theme. Okay. So, for context, we have the legacy theme, which is the old blue-and-gray look from before the redesign. Some customers still have it turned on. I want to remove it. Dana, I think, wants to keep it a while longer. Is that fair?
+
+Dana Ortiz: That's, mostly fair. I want to remove it too, eventually. I just don't want to rip it out on people with no warning. There's a bunch of clinics that still use it, and some of them are, um, they're not the most tech-comfortable people. If one day their whole screen looks different, they're going to panic.
+
+Priya Shah: How many still use it?
+
+Wei Chen: I can check. Hold on. Um. Okay, it's, about eleven percent of active accounts. Most of them are small, like one or two providers.
+
+Dana Ortiz: Eleven percent is a lot of people to surprise.
+
+Priya Shah: It is, but every time we ship anything, Dana, you and the team have to design it twice. Once for the new theme, once for the legacy one. The empty states, you had to do two versions.
+
+Dana Ortiz: I did have to do two versions. That's true. It was annoying.
+
+Priya Shah: And it's slowing everything down. It's like, a tax on every single feature.
+
+Dana Ortiz: Okay, I'm not disagreeing about the tax. I'm disagreeing about the timing. If we yank it out with this release, with zero warning, Sam's going to get flooded.
+
+Sam Rivera: I would get flooded. I can confirm. I'd love to not get flooded.
+
+Priya Shah: But we're always going to have to warn them at some point. There's never a good time. If we wait for a good time it'll be on for another two years.
+
+Dana Ortiz: I'm not saying wait for a good time. I'm saying give them, like, some time. A heads-up. Something in the app that says "this is going away, here's what it'll look like." Let them try the new theme first, and switch back if they hate it, and then one day the switch-back goes away.
+
+Wei Chen: That's actually pretty easy to do. There's already a toggle in settings. We could just put a banner above it.
+
+Sam Rivera: And from my side, if they get the warning in the app, I can point them to it. "Yes, it's going away, here's when." That's a much easier ticket than "why did everything turn white."
+
+Priya Shah: Okay, I don't actually disagree with any of that. I just don't want it to drag on forever.
+
+
+Priya Shah: Okay. So what if it's not this release. What if it's April. That gives people time to know it's coming, we put the warning in the app, and then we remove it.
+
+Dana Ortiz: April I can live with. April's reasonable. That's enough runway.
+
+Marcus Lee: From an engineering side, honestly, removing it is easy. It's like a few hundred lines of CSS and a setting. Deleting things is the most fun part of my job.
+
+Priya Shah: Okay. Then that's the decision. We remove the legacy theme in April. Not this release.
+
+Dana Ortiz: Deal. I'm glad we did this live. The comment thread was getting long.
+
+Priya Shah: The comment thread was getting very long. It had sub-threads.
+
+Jordan Blake: I was reading it like a novel. It had a whole arc.
+
+Dana Ortiz: There was a twist in the middle where Priya almost agreed with me.
+
+Priya Shah: I never almost agreed with you.
+
+Dana Ortiz: Comment fourteen. You said "fair point." I have it screenshotted.
+
+[laughter]
+
+Priya Shah: Okay. Sam, anything from support before we wrap? You've been patient.
+
+Sam Rivera: Um, yeah, one thing. The rate limits. I'm a little worried, honestly, about the integrations people. Like, the clinics that have someone's nephew who built them an integration three years ago, and nobody knows how it works anymore. When they start getting 429s, they're not going to read the docs, they're going to email me.
+
+Marcus Lee: That's fair. The docs are for the developers. Your people aren't developers.
+
+Sam Rivera: Right. My people are an office manager who's like, "the thing that puts appointments in our other thing stopped working."
+
+Jordan Blake: "The thing that puts things in the other thing" is honestly most integrations.
+
+Sam Rivera: So I'd like a help center article, like a plain-English one. "What's a rate limit, why did my integration stop, what do I tell my IT person." I'll add a help article about the new rate limits. It'll probably be sometime next sprint, no promises on a day. Depends what the queue looks like when the release goes out.
+
+Priya Shah: That's fine. That's a good idea, actually. Plain English is right for that audience.
+
+Dana Ortiz: If you want an illustration for it, I've got a spare from the empty states. There was one of a little traffic light that didn't make the cut.
+
+Sam Rivera: Oh, that's perfect, actually. A traffic light. That's exactly the vibe. I know where the Figma is, I'll grab it from there when I write it.
+
+Dana Ortiz: Sure, it's on the "unused" page. It's the one with the little sad car.
+
+Sam Rivera: Sad car. Got it.
+
+Wei Chen: The sad car is good. I remember the sad car.
+
+Priya Shah: Okay. Anything else? I think we're, um, we're in good shape.
+
+Jordan Blake: Can I do a tiny tangent? It's a customer story, it's good, it's short.
+
+Priya Shah: Go.
+
+Jordan Blake: So I was on a call with Brightline for the testimonial thing, and their office manager told me that before Fernhill, they had a paper appointment book, and one of their doctors used to hide it. Like, literally hide it, in his desk drawer, so the front desk couldn't book him more patients on busy days.
+
+Dana Ortiz: Oh my god.
+
+Jordan Blake: And when they switched to us, the first week, he asked IT how to "hide the calendar." And IT just said "you can't." And he was devastated.
+
+Wei Chen: That's an incredible feature request. "Hide calendar from front desk."
+
+Marcus Lee: We're not building that.
+
+Priya Shah: We're definitely not building that.
+
+Sam Rivera: I've actually gotten that ticket. Not from Brightline, from someone else. "Can a provider block their own calendar without the front desk knowing."
+
+Jordan Blake: See, it's a market. There's a market.
+
+Priya Shah: There is no market. Okay. Anything else?
+
+Priya Shah: Actually, before we close, just so everyone has the picture: release is on track otherwise? Wei, anything blocking from engineering?
+
+Wei Chen: Nope. Pagination's merged, rate limits are merged behind the flag, empty states just need the final assets. Nothing blocking.
+
+Marcus Lee: The rate-limit flag is off right now, so even though the code's in, nobody's being limited yet. We turn it on when the release goes out. And there's a kill switch if something goes wrong.
+
+Jordan Blake: I love a kill switch. It makes me feel safe.
+
+Marcus Lee: It makes me feel safe too. I've used it before. Not on this, on something else, a long time ago. We don't talk about it.
+
+Priya Shah: Okay. Dana, anything blocking from design?
+
+Dana Ortiz: No. Just the revisions we talked about.
+
+Priya Shah: Sam?
+
+Sam Rivera: No. I'm good. I'm excited to close the pagination tickets. I'm going to close them one by one and enjoy each one.
+
+
+Marcus Lee: Oh, wait. Shoot. I just looked at my calendar. I'm out Friday. My sister's thing, I totally forgot. I put the rate-limit docs on Friday and I'm literally not going to be here.
+
+Priya Shah: Ah.
+
+Marcus Lee: Sorry. That's on me. Wei, could you take the rate-limit docs? You know the limits as well as I do, you wrote half the middleware.
+
+Wei Chen: Yeah, I can take it. I've got the 429 examples already anyway, so that's half of it. I'll have the rate-limit docs updated by Monday.
+
+Priya Shah: By Monday's fine. That's still before the release goes out. Jordan, does that work for the changelog link?
+
+Jordan Blake: Yeah, I'll just link to the docs page. The URL doesn't change. If the content updates a little after the post, nobody will notice.
+
+Marcus Lee: Okay. So I'm off the docs. Wei has them. Thank you, seriously.
+
+Wei Chen: No problem. Enjoy your sister's thing.
+
+Marcus Lee: It's a wedding. There's going to be a lot of cousins. I'm going to be asked what I do for a living about forty times.
+
+Dana Ortiz: Just say "scheduling."
+
+Marcus Lee: I do say scheduling. And then they say "like a calendar?" And then I say "yes, like a calendar." And then they say "huh." And that's the whole conversation.
+
+Jordan Blake: That's the elevator pitch. "Like a calendar." "Huh."
+
+Wei Chen: We should put that on the website.
+
+Jordan Blake: Please do not put that on the website.
+
+Priya Shah: Okay. I think that's everything. Thanks, everyone. Good release. Pixel, thank you for your contributions.
+
+Dana Ortiz: She says you're welcome. She's asleep on my notebook now.
+
+Sam Rivera: Bye, all.
+
+Wei Chen: Bye.
+
+Marcus Lee: Bye. See you after the wedding.

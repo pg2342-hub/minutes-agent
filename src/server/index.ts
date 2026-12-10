@@ -31,7 +31,7 @@ const LIMITS = {
   proposePerWorkspaceHour: 20,
   previewPerClientHour: 5,
   previewGlobalDay: 150,
-  noteMaxChars: 20000,
+  noteMaxChars: 60000, // a one-hour transcript is about 50,000 characters
 };
 
 const store = new Store();

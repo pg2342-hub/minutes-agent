@@ -1,0 +1,619 @@
+Marcus Lee: Okay, I think it's recording now. Is the little red dot on? Yeah, okay. Morning everybody. This is sprint sixteen planning. Um, we've got Priya, Donna, Wei, and Sam. Sam Rivera, I mean, not Sam Park, he's on the road I think.
+
+Sam Rivera: Yeah he's at that clinic ops conference thing. You just get the support Sam.
+
+Marcus Lee: The good Sam.
+
+Sam Rivera: I'm gonna tell him you said that.
+
+Dana Ortiz: Can everybody hear me okay? My headphones were doing the thing where they cut out every like ten seconds.
+
+Wei Chen: You sound fine. A little echo-y.
+
+Dana Ortiz: That's my kitchen. Sorry, I'm working from the kitchen because the office room is full of balloons. We did my daughter's birthday over the weekend and there are like forty balloons in there and I can't, I physically can't get to the desk.
+
+Priya Shah: How old?
+
+Dana Ortiz: Seven. Seven going on thirty-five. She asked for a, um, a "spa party," which apparently means eight seven-year-olds putting cucumber slices on their faces and screaming.
+
+Wei Chen: That sounds terrifying.
+
+Dana Ortiz: It was, honestly. What did you do, Wei, you were going skiing right?
+
+Wei Chen: Yeah, went up to the mountain. Snow was kind of icy. I fell on the bunny hill, which, you know, I'm not gonna talk about.
+
+Marcus Lee: [laughs] We're definitely gonna talk about it.
+
+Wei Chen: No we're not. Sprint planning.
+
+Marcus Lee: Okay fine, fine. So, um, the plan for this is, I'll walk the board real quick, the stuff that's carrying over from fifteen, and then the big thing this sprint is bulk reschedule, which Priya's been, uh, pushing on for a while, and then we'll do the smaller stuff and capacity. Sound okay?
+
+Priya Shah: Sounds good.
+
+Marcus Lee: Cool. So I'm sharing my screen, can you see the board?
+
+Sam Rivera: I see a, um, I see your email.
+
+Marcus Lee: Oh God. Hang on. Okay. Now?
+
+Sam Rivera: Now it's the board.
+
+Marcus Lee: Okay. So carryover. First one is FERN-1388, that's Wei's calendar sync retry backoff. That's still carrying over, it's already on the board, it's just moving columns into sixteen. Wei, where's that at, roughly?
+
+Wei Chen: So it's, like, it's maybe sixty percent. The exponential part is in, the piece that's left is the jitter, because right now if Google rate-limits us and we have, like, three hundred clinics all syncing at the top of the hour, they all back off the same amount and then they all retry at the same time and we just get rate-limited again. Thundering herd, basically.
+
+Marcus Lee: Right, right.
+
+Wei Chen: So I'm adding full jitter and a cap, and then there's the, um, the Outlook side, which has a different error shape, it gives you a Retry-After header sometimes and sometimes it doesn't, so I have to handle both.
+
+Marcus Lee: Is the Retry-After one in seconds or is it the, like, HTTP date format?
+
+Wei Chen: Both. Depends on the, uh, depends on which endpoint, which is fun.
+
+Priya Shah: Of course it does.
+
+Marcus Lee: Okay. So that one's just carrying, no change in scope. Next, FERN-1391, Donna, settings v2 mockups. Also already on the board from last sprint, still carrying over.
+
+Dana Ortiz: Yeah, that's, um, so that's mostly there, I have the notification settings page and the, the team permissions page done, what's left is the integrations page, which is kind of a mess because every integration has different settings and I'm trying to figure out a pattern that doesn't just look like a junk drawer.
+
+Priya Shah: It is a junk drawer, though.
+
+Dana Ortiz: It is a junk drawer, but it should look like a nice junk drawer.
+
+Marcus Lee: A curated junk drawer.
+
+Dana Ortiz: Exactly.
+
+Marcus Lee: Okay. And then the third carryover is mine, FERN-1375, audit log export. Still carrying over. That's, uh, I got the CSV path working, the part that's not done is the date range filter and the, like, the streaming, because some of these clinics have a ton of events and I don't want to build the whole file in memory.
+
+Wei Chen: Are you doing that through the job queue or inline?
+
+Marcus Lee: Job queue. Inline would time out on Oakview, they have, like, I looked it up, they have like two million audit events since they onboarded.
+
+Sam Rivera: Jeez.
+
+Marcus Lee: Yeah, because every time a front desk person opens a patient record it logs an event, which, you know, compliance, but.
+
+Wei Chen: Oh, while you're on the board, Marcos, sorry, totally unrelated, I just noticed, can you scroll down to, uh, the staging one, 1399? The staging config.
+
+Marcus Lee: Uh, yeah. This?
+
+Wei Chen: Yeah so that's, the reason staging was flaky on the webhook stuff is there's a typo in the config, it says "calender_sync_url" with an E-R instead of A-R, so it's falling back to the default and the default points at the old box.
+
+Priya Shah: Wait, that's the whole thing? That's why staging's been broken?
+
+Wei Chen: That's part of it at least. Hang on. I'm just gonna fix it right now. It's a one-line thing.
+
+Marcus Lee: Sure.
+
+[crosstalk]
+
+Dana Ortiz: —the thing where the calendar preview on staging was showing like nineteen-seventy dates?
+
+Wei Chen: Probably yeah, that's probably the same thing. Okay, done, pushed. It's on staging main now, it should redeploy in a couple minutes.
+
+Marcus Lee: Nice. Closing the ticket, I'm just moving it to done right now. There. Done.
+
+Sam Rivera: That's the fastest ticket in Fernhill history.
+
+Wei Chen: Not true, I once closed a ticket that was already fixed.
+
+Marcus Lee: [laughs] Okay. So that's the carryover. Three things carrying over, plus the staging thing is closed. Now the big one. Priya, you want to take bulk reschedule?
+
+Priya Shah: Yeah. Um, okay, so, FERN-1402 is the epic. So the short version is, when a provider calls in sick or, you know, has an emergency, the front desk has to move every one of that provider's appointments for the day, and right now they do that one at a time. Like, open appointment, click reschedule, pick a new slot, send the notification, close, next one.
+
+Sam Rivera: It's brutal. It's honestly the number one thing I hear about in, like, angry tickets.
+
+Priya Shah: Right. And so the ask is: select a bunch of appointments, or select a provider and a time range, and move them all at once. Either to another provider, or to the next available slots, or just cancel-and-notify with a rebooking link. Those are kind of the three modes.
+
+Marcus Lee: Three modes is a lot for one sprint.
+
+Priya Shah: I know, I know. So I think, honestly, the first cut is probably just, um, move to next available with the same provider, and move to a different provider. Cancel-and-notify could come later. But let me get into it before we cut.
+
+Marcus Lee: Sure, sorry, go ahead.
+
+Priya Shah: So, the reason it's urgent, I was on a call with Oakview last, uh, a little while back, and the office manager there, Rhonda, she told me this story. One of their pediatricians had to go to the hospital, like a family emergency, at seven in the morning, and she had something like, forty-two appointments that day.
+
+Dana Ortiz: Oh no.
+
+Priya Shah: And Rhonda and one other person sat there for, she said, almost two hours moving them one by one. Meanwhile the phones are ringing, patients are showing up at the door. She said, and I wrote this down, she said "your software is great until the day it really matters."
+
+Wei Chen: Oof.
+
+Priya Shah: Yeah. That one stuck with me.
+
+Sam Rivera: I mean, that's, that matches what I see. We had a ticket from Larch Dental, um, where the person was rescheduling one by one and the notification emails went out with the wrong time zone on half of them because she was switching between two locations, so the patients got the wrong time.
+
+Marcus Lee: Wait, is that the DST thing or a different thing?
+
+Sam Rivera: Different thing, I think. It was the location time zone, not DST.
+
+Wei Chen: The DST thing was a whole saga. Do you remember that, Marcos? Before Donna and Sam started?
+
+Marcus Lee: Oh God, yes.
+
+Wei Chen: So, for Donna and Sam who weren't here then, um, we had a bug where appointments booked during the hour that doesn't exist, like the two to three AM hour when clocks spring forward, would get stored as, like, a valid time in UTC, but when you rendered it back it would, um, it would roll forward an hour. Which nobody books appointments at two AM so we didn't think it mattered.
+
+Dana Ortiz: Right, who books at two AM.
+
+Wei Chen: Except Northgate Labs has an overnight lab draw thing, like for fasting tests, and they had recurring slots at two-thirty AM. And every one of them shifted. And a recurring series, so it shifted every week forever.
+
+Sam Rivera: Oh no.
+
+Wei Chen: And the fun part is the bug was in a library, not in our code, and the fix in the library was already out, we just hadn't upgraded because the upgrade broke something else.
+
+Marcus Lee: The circle of life.
+
+Wei Chen: Anyway. Not relevant. Sorry.
+
+Priya Shah: No, it is kind of relevant, actually, because bulk reschedule has to deal with all the time zone stuff, right? If you're moving forty appointments across two locations.
+
+Marcus Lee: Yeah, that's a good point.
+
+Priya Shah: So okay. Um. Where I'm at is, I have, like, a rough doc, it's mostly notes and Rhonda's story and some screenshots. It doesn't have real acceptance criteria. And I know, Marcus, you're gonna say you can't size it without acceptance criteria.
+
+Marcus Lee: I was absolutely gonna say that.
+
+Priya Shah: So, I'll write the acceptance criteria for bulk reschedule today. Like, real ones, given-when-then, the edge cases, the time zone thing, what happens with conflicts, all of it, on the epic.
+
+Marcus Lee: Okay, great. That unblocks a lot. Can you put the conflict behavior in there explicitly? Like, if the next available slot is already taken by the time we try to write it.
+
+Priya Shah: Yeah, that'll be in there. Actually, let's just, let's answer it right now, so it's not a question. What do we want to happen?
+
+Wei Chen: I mean, my vote is we don't do partial silently. Like, either we tell the user "thirty-eight moved, four couldn't, here they are," or we roll back. I think tell the user.
+
+Marcus Lee: Agree. Rollback on forty things is miserable and the front desk would rather have thirty-eight done.
+
+Priya Shah: Okay, so partial success with a clear list of the ones that failed. That's the answer. I'll write that as the criteria.
+
+Dana Ortiz: And the failed ones should be, like, actionable from that list, right? Not just "these failed, good luck."
+
+Priya Shah: Yes. Yeah. Click into each one.
+
+Marcus Lee: Okay. Sam, you had something about customer examples?
+
+Sam Rivera: Yeah, so, I think, um, the doc has Rhonda's story, which is great, but it's one story. And I think when Donna's designing this and when Wei's building it, it would help to have, like, the actual variety of what people do. Because some clinics move to a different provider, some just push everybody to the next day, some cancel everybody, and some, like, Brightline does this weird thing where they split it, half go to one provider and half go to another based on, like, the visit type.
+
+Priya Shah: Oh, I didn't know that.
+
+Sam Rivera: Yeah, it's, they have a whole spreadsheet. It's wild. So, I can pull together real examples. I'll collect five customer examples of rescheduling pain by Thursday. Like, from tickets and from the calls I've been on, with what they actually did and how long it took.
+
+Priya Shah: That would be amazing. Five's good. Can you include the Brightline one?
+
+Sam Rivera: Yeah, Brightline's definitely one of them. And probably the Larch one with the time zones.
+
+Dana Ortiz: Sam, can you, um, sorry, can you include screenshots if they sent any? Like, what their screen looked like?
+
+Sam Rivera: If they sent them, yeah. A lot of them do send screenshots, sometimes with, like, a big red circle drawn on them in Paint.
+
+Dana Ortiz: [laughs] The red circle is my favorite UI research artifact.
+
+Marcus Lee: Okay. So, um, now let's talk about the actual build. So, the way I see it, there's two pieces. There's the API, the backend endpoint that takes a list of appointments and a target, and does the move and returns results. And then there's the UI, the modal, where you select and pick a mode and confirm. FERN-1403 is the endpoint, FERN-1404 is the modal design.
+
+Wei Chen: Can I, um, can I ask about the endpoint shape before we assign it? Because I have opinions.
+
+Marcus Lee: Of course you do.
+
+Wei Chen: So, my worry is if it's synchronous, a POST that takes forty appointment IDs and does it all in the request, it'll mostly work, but then Oakview does a hundred and twenty and it times out, and now the user doesn't know what happened.
+
+Marcus Lee: Right. So you want it async.
+
+Wei Chen: I want, like, POST creates a job, returns a job ID, and then you poll or we push, and the job result has the per-appointment status. And the job has to be idempotent, so if the front desk person double-clicks, which they will—
+
+Priya Shah: They will.
+
+Wei Chen: —we don't move everything twice.
+
+Marcus Lee: Idempotency key from the client?
+
+Wei Chen: Yeah, idempotency key header, and we store it for, like, a day or whatever.
+
+Marcus Lee: Okay, but then, sorry, the notifications. Do the patient notifications go out per appointment as each one succeeds, or batch at the end?
+
+Wei Chen: Per appointment, I think, but after the write commits. Otherwise if the write fails we've already told the patient.
+
+[crosstalk]
+
+Marcus Lee: —but if you send per appointment and the job dies halfway—
+
+Wei Chen: —then the ones that committed have been notified and the ones that didn't haven't, which is correct, right? That's the partial success thing.
+
+Marcus Lee: Yeah, okay, that's fine. That's consistent with what Priya just said.
+
+Priya Shah: I'm putting that in the criteria. Notify per appointment after commit.
+
+Wei Chen: And one more, sorry, the calendar sync. When we move an appointment we fire a sync event to Google or Outlook. If we move forty at once that's forty sync events to the same calendar in a few seconds.
+
+Marcus Lee: Which is exactly where your backoff work comes in.
+
+Wei Chen: Which is exactly where my backoff work comes in, yeah. So it's actually good that that's carrying over, they kind of go together.
+
+Marcus Lee: Okay. So, Wei, do you want the endpoint? FERN-1403?
+
+Wei Chen: Yeah, I'll build the bulk-reschedule API endpoint this sprint. The async job version, with the idempotency key and per-item results.
+
+Marcus Lee: Great. And that's on top of the backoff carryover. Is that realistic?
+
+Wei Chen: I think so. The backoff is, like, a couple days of work left. The endpoint is the bigger chunk. If something has to give it'll be something else, not those two.
+
+Marcus Lee: Okay. Noted. Assigning it to you on the board. There.
+
+Priya Shah: Do we need the select-by-provider-and-time-range in the API or just a list of IDs?
+
+Wei Chen: Just IDs, I think. The UI can resolve "this provider, this range" into IDs by calling the existing search endpoint. Keeps the bulk endpoint dumb.
+
+Marcus Lee: I like dumb endpoints.
+
+Priya Shah: Okay, IDs only. That's decided.
+
+Marcus Lee: Okay. And then the modal. Donna, FERN-1404.
+
+Dana Ortiz: Yeah. So, I've been sketching this a little already because Priya talked to me about it, so I have some, like, rough frames. Um, the big design question is how do you select. Because right now the day view is a calendar grid and there's no multi-select at all. So, um, one option is checkboxes on the list view, another option is you, like, click the provider's column header and it selects everything in that column for the day, and then a third is a little, like, "reschedule this provider's day" button that just opens the modal with everything pre-selected.
+
+Priya Shah: I love the third one for the sick-provider case.
+
+Dana Ortiz: Yeah, I think the third one is the eighty percent case. But then you need the checkboxes for, like, "just move the afternoon."
+
+Marcus Lee: Can you do both? Button for the whole day, and then in the modal you can uncheck the ones you don't want to move?
+
+Dana Ortiz: That's, um, actually yeah, that's kind of where I was landing. The modal shows the list with everything checked, you uncheck, then you pick the mode. That way we don't need multi-select on the calendar grid at all, which is great because multi-select on the grid is a nightmare on tablets.
+
+Sam Rivera: A lot of front desks are on tablets. Like, Oakview, almost all of them.
+
+Dana Ortiz: Yeah, that's why I'm scared of it.
+
+Wei Chen: And for the results, like after the job runs, is that in the same modal or a new screen?
+
+Dana Ortiz: Same modal, I think. It goes into a progress state, then results. Green checks, and the failed ones at the top in, like, a warning style, each clickable.
+
+Wei Chen: Okay, cool, that works with polling. I'll make the job status endpoint return the per-item list so you can just render it.
+
+Dana Ortiz: Perfect.
+
+Marcus Lee: Okay so when can Wei have the designs? Because he's gonna want them pretty early to wire up the API contract.
+
+Dana Ortiz: Um, I can hand off the bulk-reschedule modal designs to Wei by Wednesday. Like, the full flow, selection, mode, confirm, progress, results, failed state.
+
+Wei Chen: Wednesday's great. Honestly I can start the backend before that anyway, the design mostly affects the response shape.
+
+Dana Ortiz: And the settings v2 stuff keeps going in parallel. I'll just, you know, juggle.
+
+Marcus Lee: You sure that's okay? That's two design things.
+
+Dana Ortiz: Yeah, the modal is pretty contained. And Sam's examples will help me make sure I'm not designing for a fake clinic.
+
+Sam Rivera: No fake clinics.
+
+Marcus Lee: Okay. Um, Priya, anything else on bulk reschedule before we move on?
+
+Priya Shah: Um, one thing. Should we let them do this across days? Like, move everything from one day to some day later? Or is it all within the day?
+
+Marcus Lee: What do customers actually do?
+
+Sam Rivera: Across days, honestly. Most of the time if the provider's out, they're out the whole day, so you're pushing to whatever's next. Sometimes it's three days out.
+
+Priya Shah: Okay. So "next available" has to look forward across days. Not just same day.
+
+Wei Chen: That's fine, the availability search already does that. We just need a cap. Like, don't search more than, I don't know, thirty days out.
+
+Marcus Lee: Thirty days, sure. Put that in, Priya.
+
+Priya Shah: Thirty-day cap. Got it.
+
+Marcus Lee: Okay, moving on. Um, so the audit log viewer, FERN-1410. So this is different from the export. The export is the carryover. The viewer is the, uh, the in-app screen where an admin can browse and filter the audit log. I actually got pretty far on it as a side thing last sprint, because I needed it to debug the export honestly.
+
+Priya Shah: Oh nice, I didn't know that existed.
+
+Marcus Lee: Yeah it's sort of, it's behind a flag. It has filters by user, by event type, by patient record, and a date picker. It's ugly, Donna's gonna hate it.
+
+Dana Ortiz: I'm sure it's fine.
+
+Marcus Lee: It's not fine. But it works. So, um, I think the thing to do is, I'll demo the audit log viewer to the team on Friday. Like, at the end-of-sprint-ish demo slot, I'll walk everybody through it, and then we can decide whether it's worth productizing or whether it stays internal.
+
+Priya Shah: Yes please. Because the compliance people at Northgate have been asking for exactly this, and right now Sam's team has to pull it for them by hand.
+
+Sam Rivera: Every quarter. It's like a whole afternoon.
+
+Marcus Lee: Okay. Yeah, so I'm gonna show it then. It's not a big ticket, it's mostly done.
+
+Wei Chen: Is it hitting the same table as the export? Because if both are reading two million rows—
+
+Marcus Lee: It's paginated with a cursor, and there's an index on clinic plus timestamp. It's fine. I checked the explain plan on Oakview's data, it's like forty milliseconds.
+
+Wei Chen: Okay, nice.
+
+Marcus Lee: Okay. Next. FERN-1417. The rate limiter rewrite. That's mine. So, um, the current rate limiter is the in-memory one per instance, which means if we scale to four instances everyone effectively gets four times the limit, which is dumb. I want to move it to Redis with a sliding window.
+
+Wei Chen: Which is the right thing to do. But.
+
+Marcus Lee: But.
+
+Wei Chen: But you've got the export carrying over and the viewer demo and you're the lead, so you're in every meeting.
+
+Marcus Lee: Yeah. Yeah. I know. And honestly nothing's on fire with it right now. We're on three instances and nobody's hitting the limit.
+
+Priya Shah: Is there a customer risk?
+
+Marcus Lee: Not really. The only person who's ever hit it is Brightline's integration, and that was a bug on their side, they were polling every second.
+
+Sam Rivera: Oh I remember that. Their IT guy was so mad at us and then it turned out to be his own cron job.
+
+Marcus Lee: Right. So, yeah. Let's push that to seventeen. The rate limiter rewrite goes to sprint seventeen. I'm moving it to the seventeen column right now. Not in this sprint at all.
+
+Priya Shah: Fine by me.
+
+Marcus Lee: Okay. Next, um, FERN-1425, the support tools spike. Sam, this is yours originally, right? From the retro?
+
+Sam Rivera: Yeah. So, um, basically, when a customer writes in and says, like, "my appointment disappeared" or "the reminder didn't go out," my team has no way to see what happened without asking engineering. We have to open a ticket, someone like Wei goes and looks at logs, and it takes, you know, sometimes a day. And for a lot of these, the answer is in the data, like, the appointment was moved by this user at this time, or the reminder bounced.
+
+Marcus Lee: Which, side note, the audit log viewer would solve half of that.
+
+Sam Rivera: Right, exactly, that's partly why I got excited. But the other half is the notification stuff, the reminder delivery status, the sync status, like "did this appointment actually make it to their Google calendar." That's not in the audit log.
+
+Wei Chen: No, that's in the sync job table and the messaging provider's webhooks.
+
+Sam Rivera: So the spike is basically, what would a lightweight internal support tool look like. Like, I type in an appointment ID or a patient email and I get the whole story. Not building it, just figuring out what it would take.
+
+Marcus Lee: And you want an engineer on it with you.
+
+Sam Rivera: I mean, I can't spike it alone, I don't know where any of the data lives.
+
+Wei Chen: I can pair with you on it. Since I'm already deep in the sync stuff for the backoff, I know where all that lives. I'll pair with Sam on the support-tools spike.
+
+Sam Rivera: Oh, awesome. Thank you.
+
+Marcus Lee: Wei, that's a third thing for you.
+
+Wei Chen: It's a spike, it's a few sessions of pairing, it's not building anything. And honestly it'll help me with the endpoint because I'll see what support actually needs to see when bulk moves go wrong.
+
+Marcus Lee: Okay. Fair. Putting you both on it. There, done.
+
+Sam Rivera: Can it be, like, screen share and I just ask dumb questions?
+
+Wei Chen: That's what pairing is.
+
+Sam Rivera: [laughs] Okay great.
+
+Priya Shah: Can I add a thing for the spike, actually, just as context, not a new ticket? When you look at it, the most common one I hear from Tomás's team is the reminder that went to the wrong phone number because the patient updated it in the portal but the clinic had an old one.
+
+Sam Rivera: Yeah that's a big one. That's on my list already.
+
+Priya Shah: Okay good.
+
+Marcus Lee: Okay. So now, um, let's talk stretch. FERN-1420, dark mode tokens.
+
+Dana Ortiz: Oh, the dark mode tokens.
+
+Marcus Lee: So this has been sitting in the backlog forever. The idea is we move all the hard-coded colors into design tokens so dark mode is, like, possible someday. It's not dark mode itself, just the tokens.
+
+Dana Ortiz: I have the token list from the design system. It's not hard, it's just tedious. Like, find and replace, but with judgment.
+
+Priya Shah: Is anyone asking for dark mode?
+
+Sam Rivera: One person. One person at Larch who works the overnight emergency line, she says the screen is blinding at three AM.
+
+Priya Shah: That's fair, actually.
+
+Marcus Lee: So, look, I'm gonna put it as a stretch. If we have room, someone could do dark mode tokens. But nobody's on it. It's not assigned. If someone finishes everything and is bored, it's there.
+
+Wei Chen: I won't be bored.
+
+Dana Ortiz: I won't be bored either.
+
+Marcus Lee: Right, so, it's a stretch. Unowned. Stays in the stretch column. Moving on.
+
+Dana Ortiz: Um, actually, sorry, before capacity, can I ask something quick?
+
+Marcus Lee: Yeah, go.
+
+Dana Ortiz: So I put together an accessibility checklist, like, for new UI. Contrast, focus states, keyboard nav, screen reader labels, that kind of stuff. Because a lot of clinic staff, and patients on the booking page, you know, some of them are older or have vision stuff. And I wanted someone from engineering to review it, just to make sure it's actually doable and I'm not asking for something crazy. Could anyone review it?
+
+Marcus Lee: Ugh. I'd love to, but I can't this week. Between the export and the demo and, like, four customer calls, I just, I can't.
+
+Dana Ortiz: Totally fine. Wei?
+
+Wei Chen: [pause] I mean, I'm kind of full. Endpoint, backoff, the spike.
+
+Dana Ortiz: Yeah, no, that's fair. Priya, Sam, I know it's not really your thing.
+
+Priya Shah: Yeah, I'd be no help on the screen reader stuff, honestly.
+
+Sam Rivera: Same.
+
+Dana Ortiz: Okay, then I'll just skip it. It's fine. It doesn't need a review to be useful, I'll just use it myself for the modal and the settings stuff. Forget I asked.
+
+Marcus Lee: Sorry, Donna.
+
+Dana Ortiz: No, really, it's fine. It's a nice-to-have.
+
+Marcus Lee: Okay. So, capacity. Um, let me just, let me read back what's in sixteen. Wei: calendar sync retry backoff, carrying over. Bulk-reschedule endpoint, new. Support tools spike pairing with Sam, new. Donna: settings v2 mockups, carrying over. Bulk-reschedule modal designs, new. Me: audit log export, carrying over. The viewer demo. Priya: acceptance criteria for the epic. Sam: the customer examples.
+
+Priya Shah: That's a lot for Wei.
+
+Wei Chen: It's fine. Honestly. The spike's light.
+
+Marcus Lee: How many points are we at?
+
+Wei Chen: Um, I don't think we pointed the endpoint yet.
+
+Marcus Lee: Oh, right. Let's do that. Quick poker. FERN-1403, bulk-reschedule endpoint. Async job, idempotency key, per-item results, the thirty-day cap, the notification ordering. Ready? Three, two, one.
+
+Wei Chen: Eight.
+
+Marcus Lee: Eight.
+
+Dana Ortiz: I put five but I don't know backend so ignore me.
+
+Priya Shah: I'm not voting, I always put three for everything.
+
+Marcus Lee: [laughs] Okay, eight. Wei and I both said eight. Eight it is.
+
+Wei Chen: The thing that makes it eight is the notification ordering and the sync fan-out. The endpoint itself is like a three.
+
+Marcus Lee: Yeah. Okay so with the carryovers, Wei's at, what, the backoff was a five, three left, so like three plus eight plus the spike which we're not pointing. That's fine.
+
+Wei Chen: That's fine.
+
+Marcus Lee: Donna, how about you?
+
+Dana Ortiz: I think I'm okay. The integrations page is the risky part of settings, but the modal is pretty clear in my head after this conversation.
+
+Marcus Lee: Okay. And me, export's a five, I've done maybe two of it. The viewer is basically done. So I'm okay. And since the rate limiter moved out, I actually have some breathing room for meetings.
+
+Priya Shah: You always say that.
+
+Marcus Lee: And I'm always wrong. Okay. Um, anything I'm missing? Sam?
+
+Sam Rivera: Um, one question for Wei, actually, about the endpoint. When a bulk move happens, does it show up in the audit log as one event or forty events?
+
+Wei Chen: Oh. Good question. Um.
+
+Marcus Lee: Forty. One per appointment. Compliance wants per-record events. But they should share a, like, a batch ID, so you can see they were part of the same bulk move.
+
+Wei Chen: Yeah, batch ID on each event. That's easy, I'll just thread the job ID through as the batch ID.
+
+Sam Rivera: Perfect, that's exactly what I'd want when someone writes in saying "all my appointments moved and I don't know why."
+
+Priya Shah: Okay, that's going in the criteria too. Audit event per appointment with a shared batch ID.
+
+Marcus Lee: Good. That answers that.
+
+Dana Ortiz: Oh, and, um, does the patient-facing notification say anything about why? Like, "your provider is unavailable"? Or just "your appointment has moved"?
+
+Priya Shah: Hmm. I think, um, let's just decide. We don't say why. Clinics are really sensitive about saying anything about a provider's health. Just "your appointment has been moved to this time, here's a link if it doesn't work for you."
+
+Sam Rivera: Yeah. Definitely don't say why. We had a clinic freak out once because a template said "Dr. So-and-so is out sick."
+
+Marcus Lee: Wait, which one?
+
+Sam Rivera: I'm not gonna say on a recording. [laughs]
+
+Marcus Lee: Fair.
+
+Dana Ortiz: Okay so no reason, just the new time and a link. I'll use the existing reschedule template.
+
+Priya Shah: Yeah, the existing template's fine.
+
+Marcus Lee: Okay. Um, oh, Wei, is staging back up? After your typo fix?
+
+Wei Chen: Let me look. Um, yeah, the deploy finished. Calendar preview's showing real dates now. No more nineteen-seventy.
+
+Dana Ortiz: Oh thank God, I was going crazy, I thought it was my browser.
+
+Wei Chen: Nope. It was an E.
+
+Marcus Lee: One letter. Two weeks of flaky staging.
+
+Priya Shah: Okay, can we talk about the demo slot real quick? Like, who's invited? Just engineering or everybody?
+
+Marcus Lee: For the audit log viewer? Everybody's welcome. Especially Sam, and I think Tomás would want to see it for the Northgate stuff.
+
+Sam Rivera: Oh, it's on the team calendar, he'll see it.
+
+Marcus Lee: Yeah, it's already on there as the usual demo slot.
+
+Priya Shah: Cool.
+
+Marcus Lee: Okay. Uh, Dana, sorry, one more on the modal. Mobile. Like, actual phones, not tablets. Do we care?
+
+Dana Ortiz: I'd say no for v1. Nobody reschedules forty appointments from their phone.
+
+Sam Rivera: Some providers do, actually. Like, the provider themselves, from bed, at six AM, when they're sick.
+
+Dana Ortiz: Hmm. Okay, but would they do the bulk move or would they call the front desk?
+
+Sam Rivera: Honestly, they call the front desk. Mostly. Let me think. Yeah, it's mostly front desk. Fine, no phones.
+
+Dana Ortiz: Okay, tablet and desktop. Phone just doesn't break, but it's not designed for.
+
+Marcus Lee: Okay, decided. Priya, put that in too, maybe.
+
+Priya Shah: Yeah, I'll put "tablet and desktop, phone is not broken but not optimized." It's all going into the same doc.
+
+Marcus Lee: Cool. Um, anything else? Anybody have anything they're worried about?
+
+Wei Chen: Just, um, a general one, not a task. I'm a little worried about the Google calendar quota with bulk moves. Like, if three clinics all do a bulk move at the same moment, and each one is a hundred appointments, we could hit our project-level quota, not just per-user.
+
+Marcus Lee: What's our project quota?
+
+Wei Chen: I looked at it a while ago, I think we're using like eight percent of it on a normal day. So even a big spike is fine. I just wanted to say it out loud.
+
+Marcus Lee: Okay. Eight percent, plenty of headroom. Not a problem for now.
+
+Wei Chen: Yeah. Just paranoia.
+
+Marcus Lee: Healthy paranoia.
+
+Dana Ortiz: Can I ask, um, this is totally random, but does anyone know if the office is getting the new chairs? Because I was in on, um, last time and my back is still mad.
+
+Priya Shah: Aisha said they're on backorder.
+
+Dana Ortiz: Of course they are.
+
+Sam Rivera: I've just been sitting on the yoga ball.
+
+Wei Chen: You're the one who took the yoga ball.
+
+Sam Rivera: I didn't take it, it was available.
+
+Wei Chen: It was by my desk.
+
+Sam Rivera: It was in the common area. Possession is nine tenths.
+
+Marcus Lee: Okay, okay. The yoga ball dispute is out of scope for sprint sixteen.
+
+Priya Shah: Push it to seventeen.
+
+Marcus Lee: [laughs] Push the yoga ball to seventeen.
+
+Dana Ortiz: Ha.
+
+Marcus Lee: Okay, actually, one more thing before we go. Um, the epic. Priya, do you want us to ship it behind a flag or do you want it to just turn on?
+
+Priya Shah: Flag. Definitely flag. I want to turn it on for Oakview first, since Rhonda basically designed it with her story, and then Brightline because of their weird split thing.
+
+Sam Rivera: Brightline's split thing might not work in v1, though, right? Since we're only doing move-to-next-available and move-to-a-provider?
+
+Priya Shah: Oh, hmm. Right. Well, they could do it in two passes. Select half, move to provider A. Select the other half, move to provider B.
+
+Dana Ortiz: Oh, yeah, that works with the uncheck design. You just run the modal twice.
+
+Sam Rivera: Okay, yeah, that's actually how they'd want to do it anyway I think. They're very methodical.
+
+Priya Shah: Great. So, flag, Oakview first, Brightline second. That's just the rollout order, decided.
+
+Marcus Lee: And the flag's per clinic?
+
+Wei Chen: Per clinic, yeah, we have the per-clinic flag system already, it's the same thing we used for the new reminders.
+
+Marcus Lee: Cool.
+
+Priya Shah: Oh, and Wei, sorry, last thing from me. The cancel-and-notify mode, the third one we cut. Is there anything in the endpoint design that would make it hard to add later?
+
+Wei Chen: No. The job takes a mode parameter. Right now it accepts two values. Adding a third is just a new branch in the worker.
+
+Priya Shah: Okay, perfect, then I'm not worried about cutting it.
+
+Marcus Lee: Okay. Then I think we're good. Let me just do the board one more time so it's on the recording. Sprint sixteen. Carrying over, already on the board: Wei's calendar sync retry backoff, Donna's settings v2 mockups, my audit log export. New: Wei's bulk-reschedule endpoint, Donna's modal designs to Wei, the acceptance criteria from Priya, Sam's five customer examples, my viewer demo, and Wei and Sam pairing on the support tools spike. Moved out: rate limiter to seventeen. Stretch, unowned: dark mode tokens. Done during the meeting: the staging config typo.
+
+Dana Ortiz: Sounds right.
+
+Priya Shah: Yep.
+
+Sam Rivera: Yep.
+
+Wei Chen: Yep.
+
+Marcus Lee: Okay. Great. Thanks everybody. Wei, I still want to hear about the bunny hill.
+
+Wei Chen: Absolutely not.
+
+Dana Ortiz: There's a video, isn't there.
+
+Wei Chen: There is no video.
+
+Sam Rivera: There's definitely a video.
+
+Wei Chen: Bye, everybody.
+
+Marcus Lee: [laughs] Bye. Stopping the recording.
