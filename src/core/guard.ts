@@ -1,0 +1,145 @@
+// Code checks on the model's proposal. These never call a model: they validate names,
+// dates and quotes, catch duplicates the model missed, and decide what starts checked.
+
+import { createHash } from "node:crypto";
+import type { RawProposal } from "./agent.js";
+import type { AlreadyTracked, Assignee, ExistingTask, Flag, NotATask, ProposedTask } from "./types.js";
+
+export interface GuardResult {
+  tasks: ProposedTask[];
+  alreadyTracked: AlreadyTracked[];
+  notTasks: NotATask[];
+}
+
+export function guard(
+  raw: RawProposal,
+  ctx: { notePageId: string; markdown: string; meetingDate: string; assignees: Assignee[]; ownerFreeText: boolean; hasOwnerColumn: boolean; openTasks: ExistingTask[] },
+): GuardResult {
+  const noteText = normalize(ctx.markdown);
+  const byId = new Map(ctx.openTasks.map((t) => [t.id, t]));
+  const alreadyTracked: AlreadyTracked[] = [];
+
+  for (const a of raw.already_tracked) {
+    const t = byId.get(a.existing_task_id) ?? byId.get(a.existing_task_id.replace(/-/g, ""));
+    // An id the model made up is dropped; the action item then has no task, which the eval catches.
+    if (t) alreadyTracked.push({ quote: a.quote, existingTaskId: t.id, existingTitle: t.title, foundBy: "model" });
+  }
+
+  const tasks: ProposedTask[] = [];
+  const seenKeys = new Set<string>();
+  raw.tasks.forEach((r) => {
+    const title = r.title.trim().replace(/\s+/g, " ");
+    if (!title) return;
+
+    // Duplicate the model missed: same work as an open task by word overlap, same owner when both have one.
+    const dup = ctx.openTasks.find((t) => sameWork(title, t.title) && (!t.owner || !r.owner || sameName(t.owner, r.owner)));
+    if (dup) {
+      alreadyTracked.push({ quote: r.quote, existingTaskId: dup.id, existingTitle: dup.title, foundBy: "code" });
+      return;
+    }
+
+    const key = writeKey(ctx.notePageId, title);
+    if (seenKeys.has(key)) return; // the same task twice in one proposal
+    seenKeys.add(key);
+
+    const flags: Flag[] = [];
+    let owner = r.owner?.trim() || null;
+    if (owner && !ctx.ownerFreeText && ctx.hasOwnerColumn) {
+      const match = matchAssignee(owner, ctx.assignees);
+      if (match) owner = match.name;
+      else flags.push("owner_unknown");
+    }
+    if (!ctx.hasOwnerColumn) owner = null;
+    if (!owner && ctx.hasOwnerColumn) flags.push("no_owner");
+
+    let due = r.due_date?.trim() || null;
+    if (due && !isIsoDate(due)) due = null;
+    if (due && due < ctx.meetingDate) flags.push("due_before_meeting");
+
+    const quoteFound = noteText.includes(normalize(r.quote)) || fuzzyContains(noteText, normalize(r.quote));
+    if (!quoteFound) flags.push("quote_not_in_note");
+    if (r.confidence === "low") flags.push("low_confidence");
+
+    tasks.push({
+      id: `p${tasks.length + 1}`,
+      title,
+      owner,
+      due,
+      dueText: r.due_text,
+      quote: r.quote,
+      confidence: r.confidence,
+      reviewerNote: r.reviewer_note,
+      flags,
+      key,
+      // Unknown owners and missing quotes need a person to look; owner-less tasks are still fine to write.
+      preselected: !flags.some((f) => f === "owner_unknown" || f === "quote_not_in_note" || f === "due_before_meeting" || f === "low_confidence"),
+    });
+  });
+
+  return { tasks, alreadyTracked, notTasks: raw.not_tasks.slice(0, 8) };
+}
+
+/** Same action item from the same note => same key, so re-running a note never writes it twice. */
+export function writeKey(notePageId: string, title: string): string {
+  const h = createHash("sha256").update(`${notePageId.replace(/-/g, "")}|${normalize(title)}`).digest("hex");
+  return `mn_${h.slice(0, 20)}`;
+}
+
+export function matchAssignee(name: string, people: Assignee[]): Assignee | null {
+  const n = name.toLowerCase().trim();
+  const exact = people.find((p) => p.name.toLowerCase() === n);
+  if (exact) return exact;
+  // First name or last name alone, if exactly one person has it.
+  const parts = people.filter((p) => p.name.toLowerCase().split(/\s+/).includes(n));
+  return parts.length === 1 ? parts[0] : null;
+}
+
+function sameName(a: string, b: string): boolean {
+  const x = a.toLowerCase().split(/[\s,]+/);
+  const y = b.toLowerCase().split(/[\s,]+/);
+  return x.some((t) => y.includes(t));
+}
+
+const STOP = new Set(
+  "a an the to for of on in and or with by from up out about into our their this that it be is are send share get make do set".split(" "),
+);
+
+export function contentWords(s: string): string[] {
+  return normalize(s)
+    .split(" ")
+    .filter((w) => w.length > 2 && !STOP.has(w))
+    .map((w) => w.replace(/(ing|ed|es|s)$/, ""));
+}
+
+/** Two task titles describe the same work: most content words shared, in both directions. */
+export function sameWork(a: string, b: string): boolean {
+  const x = new Set(contentWords(a));
+  const y = new Set(contentWords(b));
+  if (x.size < 2 || y.size < 2) return false;
+  let both = 0;
+  for (const w of x) if (y.has(w)) both++;
+  return both / Math.min(x.size, y.size) >= 0.75 && both / Math.max(x.size, y.size) >= 0.5;
+}
+
+export function normalize(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/[*_`~>#\[\]()]/g, " ")
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/[^a-z0-9'"$%@.,:;/ -]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Allows a quote that skips Markdown punctuation or list markers between words. */
+function fuzzyContains(hay: string, needle: string): boolean {
+  const strip = (s: string) => s.replace(/[^a-z0-9]/g, "");
+  return needle.length >= 8 && strip(hay).includes(strip(needle));
+}
+
+function isIsoDate(s: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const d = new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+}

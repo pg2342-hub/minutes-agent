@@ -1,0 +1,9 @@
+gate:
+  name: Headroom tier
+  # Deliberately hard cases, aimed at about 30% passing. This tier never blocks a release;
+  # it reports where the agent is weak.
+  max_critical_failures: 1000
+  rules:
+    - name: headroom cases (report only)
+      group: headroom
+      min_pass: 0

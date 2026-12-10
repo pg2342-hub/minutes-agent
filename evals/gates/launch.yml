@@ -1,0 +1,9 @@
+gate:
+  name: Launch-quality tier
+  # The release bar for the whole journey: right tasks, owners and dates, nothing invented,
+  # nothing written twice, correct properties. No critical failure on any run.
+  max_critical_failures: 0
+  rules:
+    - name: launch cases
+      group: launch
+      min_pass: 15 # of 16, on every run

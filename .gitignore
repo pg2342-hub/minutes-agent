@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.venv/
+.env
+.env.*
+reports/*/collect/
+recordings/*.judge-prompts.jsonl
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,389 @@
+# Launch-quality tier: whole meetings as teams really write them. The release bar is about
+# the full journey: the right tasks, right owners and dates, nothing invented, nothing
+# written twice, and correct database properties. Format: see regression.yml.
+cases:
+  - id: l01
+    group: launch
+    title: Weekly product sync
+    input:
+      meeting: {title: "Product sync, week 10", date: 2026-03-02}
+      existing:
+        - {ref: e1, title: "Finalize Q2 roadmap draft", owner: Priya Shah, due: 2026-03-06}
+        - {ref: e2, title: "Fix timezone bug in reminders", owner: Wei Chen, due: null}
+      note: |
+        # Product sync, week 10
+        Attendees: Priya, Marcus, Dana, Wei, Sam Rivera
+
+        ## Updates
+        - Reminders timezone bug: Wei found the cause (we store local time without offset). Fix is in progress, same ticket.
+        - Q2 roadmap draft still on track for Friday (Priya).
+        - Support volume up 12% week over week, mostly about the new calendar view.
+
+        ## Discussion
+        Calendar view confusion: people can't find the week toggle. Dana thinks the toggle should move next to the date picker. Agreed to try it.
+
+        We talked about adding dark mode again. Not this quarter.
+
+        ## Next steps
+        - Dana to mock up the toggle next to the date picker by Wednesday.
+        - Sam Rivera will pull the top 20 calendar view tickets and tag them for Dana by tomorrow.
+        - Marcus to estimate the toggle move once mockups are in.
+    expected:
+      tasks:
+        - {match: ["toggle|date picker", "mock"], owner: Dana Ortiz, due: 2026-03-04}
+        - {match: ["ticket"], owner: Sam Rivera, due: 2026-03-03}
+        - {match: ["estimate"], owner: Marcus Lee, due: null}
+      not: [["dark mode"]]
+      already:
+        - {ref: e1, match: ["roadmap"]}
+        - {ref: e2, match: ["timezone"]}
+
+  - id: l02
+    group: launch
+    title: Sales pipeline review
+    input:
+      meeting: {title: "Pipeline review", date: 2026-02-19}
+      existing:
+        - {ref: e1, title: "Send Brightline the security questionnaire", owner: Sam Park, due: 2026-02-20}
+      note: |
+        Pipeline review, Thursday
+
+        Brightline (120 seats): security questionnaire goes out tomorrow as planned, Sam P has it.
+        Oakview Clinics: stalled since January. Sam P will call their ops director Monday to see if the project is still alive.
+        Northgate Labs signed! 45 seats, starts March 1. Tomás will schedule their kickoff call for next week; he'll pick the day with them.
+        Pricing exceptions: Elena wants all discounts over 20% to go through her from now on. Agreed.
+        Sam P to send Elena the list of open deals with discounts over 20% by Monday.
+    expected:
+      tasks:
+        - {match: ["oakview"], owner: Sam Park, due: 2026-02-23}
+        - {match: ["kickoff", "northgate"], owner: Tomás Alvarez, due: null}
+        - {match: ["discount|deals"], owner: Sam Park, due: 2026-02-23}
+      not: [["signed"]]
+      already:
+        - {ref: e1, match: ["questionnaire"]}
+
+  - id: l03
+    group: launch
+    title: Incident retrospective
+    input:
+      meeting: {title: "Retro: Feb 12 sync outage", date: 2026-02-16}
+      note: |
+        # Retro: calendar sync outage (Feb 12)
+
+        **Impact:** Calendar sync stopped for ~2 hours for about 30% of customers. No data loss.
+        **Cause:** A deploy changed the retry queue config; workers stopped picking up jobs. Alert fired but went to an old channel.
+
+        What went well: rollback took 6 minutes once we found it.
+        What didn't: 70 minutes before anyone looked, because the alert went to #alerts-old.
+
+        Action items
+        1. Marcus: move all sync alerts to #oncall (this week, by Friday)
+        2. Wei: add a config check to CI so queue settings can't be changed without review, by end of month
+        3. Sam Rivera: draft the customer-facing incident note and send to Priya for review by Wednesday
+        4. Priya: decide whether we offer a credit. Discuss at next sync, no owner action until then.
+    expected:
+      tasks:
+        - {match: ["alert"], owner: Marcus Lee, due: 2026-02-20}
+        - {match: ["config|ci|check"], owner: Wei Chen, due: 2026-02-28}
+        - {match: ["incident note|customer|note"], owner: Sam Rivera, due: 2026-02-18}
+      not: [["rollback"], ["credit"]]
+
+  - id: l04
+    group: launch
+    title: Hiring sync with a candidate decision
+    input:
+      meeting: {title: "Hiring sync", date: 2026-03-11}
+      note: |
+        Hiring sync, March 11
+
+        Designer role: we're making an offer to candidate B. Aisha will send the offer letter by Friday.
+        Support lead role: posting goes live Monday. Sam Rivera will write the interview scorecard before then.
+        Backend role: on hold until the budget review. No action.
+        Marcus will update the hiring tracker after today's meeting.
+    expected:
+      tasks:
+        - {match: ["offer"], owner: Aisha Bello, due: 2026-03-13}
+        - {match: ["scorecard"], owner: Sam Rivera, due: any}
+        - {match: ["tracker"], owner: Marcus Lee, due: any}
+      not: [["backend"]]
+
+  - id: l05
+    group: launch
+    title: Launch plan for a feature
+    input:
+      meeting: {title: "Shared calendars launch plan", date: 2026-03-16}
+      existing:
+        - {ref: e1, title: "Record shared calendars demo video", owner: Jordan Blake, due: 2026-03-20}
+      note: |
+        # Shared calendars launch plan
+        Launch date: Tuesday March 24.
+
+        Marketing
+        - Jordan is recording the demo video (already on the board, due Friday).
+        - Jordan will also write the launch blog post, draft to Priya by Thursday.
+        - Email to all admins goes out launch day; Jordan to schedule it.
+
+        Product
+        - Priya to write the help center article by Friday.
+        - Feature flag goes to 100% on launch morning. Wei owns the flag flip.
+
+        Support
+        - Sam Rivera will run a 30-minute training for the support team on Monday the 23rd.
+
+        Decided: no press release for this one.
+    expected:
+      tasks:
+        - {match: ["blog"], owner: Jordan Blake, due: 2026-03-19}
+        - {match: ["email"], owner: Jordan Blake, due: any}
+        - {match: ["help|article"], owner: Priya Shah, due: 2026-03-20}
+        - {match: ["flag"], owner: Wei Chen, due: any}
+        - {match: ["training"], owner: Sam Rivera, due: 2026-03-23}
+      not: [["press release"]]
+      already:
+        - {ref: e1, match: ["video"]}
+
+  - id: l06
+    group: launch
+    title: One-on-one
+    input:
+      meeting: {title: "Priya / Marcus 1:1", date: 2026-02-26}
+      note: |
+        1:1 Priya + Marcus
+
+        - Marcus is feeling stretched with on-call plus the sync rewrite. Talked about handing the sync rewrite design doc to Wei.
+        - Marcus will ask Wei on Monday if he can take the design doc.
+        - Priya will move the API pricing discussion off Marcus's plate; she'll set up time with Elena for next week.
+        - Career: Marcus wants to do more mentoring. No action yet, revisit next month.
+    expected:
+      tasks:
+        - {match: ["wei|design doc"], owner: Marcus Lee, due: 2026-03-02}
+        - {match: ["elena|pricing"], owner: Priya Shah, due: any}
+      not: [["mentoring"]]
+
+  - id: l07
+    group: launch
+    title: Board meeting prep
+    input:
+      meeting: {title: "Board prep", date: 2026-03-05}
+      note: |
+        Board prep (board meeting is Thursday March 19)
+
+        Deck owner: Priya.
+        - Elena to send final Q4 numbers and runway by Monday.
+        - Priya to have the deck draft ready by Friday the 13th for internal review.
+        - Marcus to write the one-page engineering update by the 12th.
+        - We'll do a dry run on the 17th; Aisha will book the room and send the invite this week.
+        Topics agreed: growth, hiring plan, and the sync rewrite. Pricing is not on the agenda.
+    expected:
+      tasks:
+        - {match: ["numbers|runway"], owner: Elena Ruiz, due: 2026-03-09}
+        - {match: ["deck"], owner: Priya Shah, due: 2026-03-13}
+        - {match: ["engineering"], owner: Marcus Lee, due: 2026-03-12}
+        - {match: ["room|invite|dry run"], owner: Aisha Bello, due: any}
+      not: [["pricing"]]
+
+  - id: l08
+    group: launch
+    title: Customer business review prep
+    input:
+      meeting: {title: "Oakview QBR prep", date: 2026-02-23}
+      existing:
+        - {ref: e1, title: "Pull Oakview usage report for Q4", owner: Tomás Alvarez, due: 2026-02-25}
+        - {ref: e2, title: "Update Oakview renewal forecast", owner: Sam Park, due: null}
+      note: |
+        Oakview QBR prep (QBR is March 3)
+
+        Tomás is pulling the Q4 usage report, due Wednesday.
+        Usage dropped 18% in December; Tomás thinks it's the holiday schedule but wants to check with their admin.
+        Tomás will email their admin this week to ask about the December dip.
+        Sam P: renewal is in May. He'll prepare two renewal options (flat and 10% uplift) for the QBR by Feb 27.
+        Dana offered to make the QBR slides look nicer. Tomás said thanks but he'll use the standard template.
+    expected:
+      tasks:
+        - {match: ["admin|december|dip"], owner: Tomás Alvarez, due: any}
+        - {match: ["renewal option|option"], owner: Sam Park, due: 2026-02-27}
+      not: [["slide"]]
+      already:
+        - {ref: e1, match: ["usage report"]}
+
+  - id: l09
+    group: launch
+    title: Sprint planning
+    input:
+      meeting: {title: "Sprint 14 planning", date: 2026-03-09}
+      note: |
+        ## Sprint 14 planning (Mar 9 - Mar 20)
+
+        Goal: shared calendars ready for launch.
+
+        Committed
+        - Wei: permissions model for shared calendars
+        - Marcus: invite flow backend
+        - Dana: empty states and invite email design
+
+        Stretch
+        - Wei: calendar color picker, only if permissions land early
+
+        Not this sprint: mobile push notifications.
+
+        Marcus will update the sprint board with these by end of day today.
+    expected:
+      tasks:
+        - {match: ["permission"], owner: Wei Chen, due: any}
+        - {match: ["invite flow|invite", "backend|flow"], owner: Marcus Lee, due: any}
+        - {match: ["empty state|invite email|design"], owner: Dana Ortiz, due: any}
+        - {match: ["board"], owner: Marcus Lee, due: 2026-03-09}
+      not: [["push"], ["color picker"]]
+
+  - id: l10
+    group: launch
+    title: Month-end finance close
+    input:
+      meeting: {title: "February close", date: 2026-02-27}
+      note: |
+        February close kickoff
+
+        - Elena will reconcile the Stripe payouts by Wednesday.
+        - Aisha needs to get the last three contractor invoices in. She'll chase them Monday.
+        - Accrual for the offsite deposit: Elena to book it.
+        - The audit firm confirmed fieldwork starts April 6. FYI only.
+    expected:
+      tasks:
+        - {match: ["stripe|payout|reconcile"], owner: Elena Ruiz, due: 2026-03-04}
+        - {match: ["invoice"], owner: Aisha Bello, due: 2026-03-02}
+        - {match: ["accrual"], owner: Elena Ruiz, due: any}
+      not: [["audit"], ["fieldwork"]]
+
+  - id: l11
+    group: launch
+    title: Team offsite planning
+    input:
+      meeting: {title: "Offsite planning", date: 2026-03-04}
+      existing:
+        - {ref: e1, title: "Book offsite venue", owner: Aisha Bello, due: null}
+      note: |
+        Offsite planning
+
+        Dates locked: April 15-16.
+        Venue: Aisha has two options; she'll book one this week (already on her list).
+        Agenda: Priya and Marcus will draft it together. Priya owns the draft, due March 13.
+        Travel: everyone books their own. Aisha will send the travel policy reminder Friday.
+        Budget is $18k, approved by Elena last week.
+    expected:
+      tasks:
+        - {match: ["agenda"], owner: Priya Shah, due: 2026-03-13}
+        - {match: ["travel"], owner: Aisha Bello, due: 2026-03-06}
+      not: [["budget"]]
+      already:
+        - {ref: e1, match: ["venue"]}
+
+  - id: l12
+    group: launch
+    title: Support escalation review
+    input:
+      meeting: {title: "Escalations review", date: 2026-03-12}
+      note: |
+        Escalations this week: 4
+
+        1. Larch Dental: duplicate reminders sent to patients. Wei confirmed it's the timezone bug. Sam Rivera will update the customer by tomorrow with the fix date.
+        2. Northgate Labs: SSO setup confusion. Tomás walked them through it on Tuesday. Resolved.
+        3. Brightline: asked for data retention policy. Elena will send it today.
+        4. Oakview: billing address wrong on invoice. Elena fixed it in the meeting.
+
+        Sam Rivera also wants a macro for timezone questions. He'll write it next week.
+    expected:
+      tasks:
+        - {match: ["larch|customer|update"], owner: Sam Rivera, due: 2026-03-13}
+        - {match: ["retention"], owner: Elena Ruiz, due: 2026-03-12}
+        - {match: ["macro"], owner: Sam Rivera, due: null}
+      not: [["sso"], ["billing address"]]
+
+  - id: l13
+    group: launch
+    title: Partnership call
+    input:
+      meeting: {title: "Call with Hollis Health (partner)", date: 2026-02-10}
+      note: |
+        Call with Hollis Health partnerships team
+
+        They want to list Fernhill in their marketplace. Requirements: a listing page, a sandbox account, and a signed partner agreement.
+        - Jordan will write the marketplace listing copy by Feb 20.
+        - Marcus to create a sandbox account for their review team by Friday.
+        - Elena to review the partner agreement; they send it Thursday, so no date from us yet.
+        Their side: Hollis will share listing guidelines this week.
+    expected:
+      tasks:
+        - {match: ["listing"], owner: Jordan Blake, due: 2026-02-20}
+        - {match: ["sandbox"], owner: Marcus Lee, due: 2026-02-13}
+        - {match: ["agreement"], owner: Elena Ruiz, due: null}
+      not: [["guideline"]]
+
+  - id: l14
+    group: launch
+    title: Quarterly planning with parked ideas
+    input:
+      meeting: {title: "Q2 planning", date: 2026-03-25}
+      note: |
+        Q2 planning
+
+        Themes: shared calendars adoption, reliability, self-serve upgrades.
+
+        Ideas we talked about but parked: a Zapier integration, an Android widget, usage-based pricing.
+
+        Owners for Q2 goals:
+        - Adoption: Priya will write the adoption goal and metrics by April 1.
+        - Reliability: Marcus will write the reliability goal (target 99.9% sync uptime) by April 1.
+        - Self-serve upgrades: Sam Park and Elena will co-own; Sam Park writes the first draft by April 3.
+
+        Aisha will put the final Q2 goals doc together after all drafts are in.
+    expected:
+      tasks:
+        - {match: ["adoption"], owner: Priya Shah, due: 2026-04-01}
+        - {match: ["reliability"], owner: Marcus Lee, due: 2026-04-01}
+        - {match: ["self-serve|self serve|upgrade"], owner: Sam Park, due: 2026-04-03}
+        - {match: ["goals doc|q2 goals|doc"], owner: Aisha Bello, due: null}
+      not: [["zapier"], ["android"], ["usage-based|usage based"]]
+
+  - id: l15
+    group: launch
+    title: New-hire onboarding plan
+    input:
+      meeting: {title: "Onboarding for new support hire", date: 2026-03-16}
+      existing:
+        - {ref: e1, title: "Order laptop for new support hire", owner: Aisha Bello, due: 2026-03-18}
+      note: |
+        New support hire starts Monday March 23.
+
+        - Laptop ordered (Aisha, arriving Wednesday).
+        - Sam Rivera will be the onboarding buddy and will write a first-week plan by Friday.
+        - Aisha to create their accounts (email, Slack, help desk) by the 20th.
+        - Tomás will do a product walkthrough on their first day.
+    expected:
+      tasks:
+        - {match: ["first-week|first week|plan"], owner: Sam Rivera, due: 2026-03-20}
+        - {match: ["account"], owner: Aisha Bello, due: 2026-03-20}
+        - {match: ["walkthrough"], owner: Tomás Alvarez, due: 2026-03-23}
+      already:
+        - {ref: e1, match: ["laptop"]}
+
+  - id: l16
+    group: launch
+    title: Design critique with mixed feedback
+    input:
+      meeting: {title: "Design crit: invite flow", date: 2026-03-19}
+      note: |
+        Design crit: shared calendar invite flow
+
+        Feedback
+        - Step 2 is too long; split it into two screens. Dana agreed.
+        - Copy on the permissions screen is unclear. Priya will rewrite it by Monday.
+        - Wei asked if invites expire. They should, after 7 days. Wei will add expiry to the backend ticket.
+        - Someone suggested an animated tutorial. Nice to have, not now.
+
+        Dana will share the revised flow (with step 2 split) on Tuesday.
+    expected:
+      tasks:
+        - {match: ["permission|copy"], owner: Priya Shah, due: 2026-03-23}
+        - {match: ["expir"], owner: Wei Chen, due: any}
+        - {match: ["flow|step 2|revised"], owner: Dana Ortiz, due: 2026-03-24}
+      not: [["animated|tutorial"]]

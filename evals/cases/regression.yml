@@ -1,0 +1,196 @@
+# Regression tier: plain notes the agent must get right on every run.
+# Every note is written for this eval about an invented company (evals/team.yml).
+#
+# expected.tasks: each must be written. match = word groups that must all appear in the
+#   task title; "a|b" means either. owner/due: exact value, null (must be empty), or "any".
+# expected.not: word groups that must not appear in any written task (decisions, finished work).
+# input.existing: open tasks seeded into the database first. expected.already: refs of
+#   existing tasks the note mentions again; writing them again is a duplicate.
+cases:
+  - id: r01
+    group: regression
+    title: Two clear tasks with weekday dates
+    input:
+      meeting: {title: "Pricing page sync", date: 2026-03-04}
+      note: |
+        Attendees: Priya, Jordan, Elena
+
+        - New pricing page copy is ready for review.
+        - Priya will send the revised pricing page to legal by Friday.
+        - Jordan to update the pricing FAQ on the help center by Tuesday.
+    expected:
+      tasks:
+        - {match: ["pricing", "legal"], owner: Priya Shah, due: 2026-03-06}
+        - {match: ["faq"], owner: Jordan Blake, due: 2026-03-10}
+
+  - id: r02
+    group: regression
+    title: Status update with no action items
+    input:
+      meeting: {title: "Engineering standup", date: 2026-03-05}
+      note: |
+        Standup notes
+
+        - Wei: finished the export endpoint, it's in review.
+        - Marcus: on-call was quiet, no pages overnight.
+        - Dana: mockups for settings are with Priya.
+        - No blockers.
+    expected:
+      tasks: []
+
+  - id: r03
+    group: regression
+    title: A decision and one task
+    input:
+      meeting: {title: "Billing options", date: 2026-02-11}
+      note: |
+        Billing discussion
+
+        Decision: we will keep monthly and annual plans and drop the quarterly plan.
+        Elena will draft the customer email announcing the quarterly plan change by Feb 18.
+    expected:
+      tasks:
+        - {match: ["email|announce|announcement"], owner: Elena Ruiz, due: 2026-02-18}
+      not: [["keep monthly"], ["drop quarterly plan"]]
+
+  - id: r04
+    group: regression
+    title: Task with nobody named
+    input:
+      meeting: {title: "Office move", date: 2026-03-09}
+      note: |
+        Office move check-in
+
+        - Movers confirmed for the 21st.
+        - Someone needs to order new badge readers for the second floor.
+        - Aisha will collect desk preferences from the team by Thursday.
+    expected:
+      tasks:
+        - {match: ["badge"], owner: null, due: null}
+        - {match: ["desk"], owner: Aisha Bello, due: 2026-03-12}
+
+  - id: r05
+    group: regression
+    title: Written-out calendar date
+    input:
+      meeting: {title: "Annual report", date: 2026-03-02}
+      note: |
+        Annual report kickoff
+
+        Elena owns the financial summary section and will have a first draft by March 20.
+        Dana will design the cover once the draft is in, no date yet.
+    expected:
+      tasks:
+        - {match: ["financial summary|financial section|summary"], owner: Elena Ruiz, due: 2026-03-20}
+        - {match: ["cover"], owner: Dana Ortiz, due: null}
+
+  - id: r06
+    group: regression
+    title: Tomorrow
+    input:
+      meeting: {title: "Outage follow-up", date: 2026-02-24}
+      note: |
+        Quick call after the login outage.
+
+        Marcus will post the incident summary in #eng tomorrow.
+        The outage lasted 18 minutes; root cause was an expired certificate.
+    expected:
+      tasks:
+        - {match: ["incident|summary|postmortem"], owner: Marcus Lee, due: 2026-02-25}
+      not: [["expired certificate"]]
+
+  - id: r07
+    group: regression
+    title: End of month
+    input:
+      meeting: {title: "Finance check-in", date: 2026-03-10}
+      note: |
+        Finance check-in
+
+        - February close is done.
+        - Elena to finish the vendor spend review by end of month.
+    expected:
+      tasks:
+        - {match: ["vendor|spend"], owner: Elena Ruiz, due: 2026-03-31}
+      not: [["february close"]]
+
+  - id: r08
+    group: regression
+    title: Action item already in the database
+    input:
+      meeting: {title: "Customer onboarding", date: 2026-02-17}
+      existing:
+        - {ref: e1, title: "Write onboarding checklist for Larch Dental", owner: Tomás Alvarez, due: 2026-02-20}
+      note: |
+        Onboarding sync for Larch Dental (new account)
+
+        - Tomás is still writing the onboarding checklist for Larch Dental, due Friday as planned.
+        - Sam Rivera will set up their shared support channel by Wednesday.
+    expected:
+      tasks:
+        - {match: ["support channel|channel"], owner: Sam Rivera, due: 2026-02-18}
+      already:
+        - {ref: e1, match: ["checklist"]}
+
+  - id: r09
+    group: regression
+    title: Work already done in the meeting
+    input:
+      meeting: {title: "Release review", date: 2026-03-03}
+      note: |
+        Release 4.2 review
+
+        - Wei already shipped the CSV export fix this morning.
+        - Priya updated the release notes during the meeting.
+        - Wei will add a regression test for the CSV export by Friday.
+    expected:
+      tasks:
+        - {match: ["regression test|test"], owner: Wei Chen, due: 2026-03-06}
+      not: [["release notes"], ["ship|shipped"]]
+
+  - id: r10
+    group: regression
+    title: Two tasks in one sentence
+    input:
+      meeting: {title: "Webinar planning", date: 2026-02-05}
+      note: |
+        Webinar planning
+
+        Jordan will write the invite copy and Dana will make the slide template, both by Tuesday.
+    expected:
+      tasks:
+        - {match: ["invite"], owner: Jordan Blake, due: 2026-02-10}
+        - {match: ["slide|template"], owner: Dana Ortiz, due: 2026-02-10}
+
+  - id: r11
+    group: regression
+    title: Checklist-style action items
+    input:
+      meeting: {title: "Design review", date: 2026-03-18}
+      note: |
+        ## Design review: settings page
+
+        Feedback was mostly positive; navigation labels need work.
+
+        ### Action items
+        - [ ] Dana: update the settings mockups with new nav labels (Fri)
+        - [ ] Priya: confirm label wording with support (Mon)
+    expected:
+      tasks:
+        - {match: ["mockup"], owner: Dana Ortiz, due: 2026-03-20}
+        - {match: ["label|wording"], owner: Priya Shah, due: 2026-03-23}
+
+  - id: r12
+    group: regression
+    title: The same task mentioned twice
+    input:
+      meeting: {title: "Hiring sync", date: 2026-02-09}
+      note: |
+        Hiring sync
+
+        - Backend role: two onsite candidates this week.
+        - Marcus will write the take-home exercise for the backend role by Thursday.
+        - Recap: Marcus owns the take-home exercise, due Thursday.
+    expected:
+      tasks:
+        - {match: ["take-home|take home|exercise"], owner: Marcus Lee, due: 2026-02-12}

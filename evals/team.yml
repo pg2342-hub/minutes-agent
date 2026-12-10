@@ -1,0 +1,14 @@
+# The made-up team behind every eval note. Fernhill is invented; so are these people.
+# They are the options of the "Owner" select in each seeded task database.
+company: Fernhill (invented; a 40-person software company)
+owners:
+  - Priya Shah # product
+  - Marcus Lee # engineering lead
+  - Dana Ortiz # design
+  - Sam Park # sales
+  - Sam Rivera # support
+  - Jordan Blake # marketing
+  - Elena Ruiz # finance
+  - Wei Chen # engineering
+  - Tomás Alvarez # customer success
+  - Aisha Bello # operations

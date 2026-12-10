@@ -1,0 +1,6 @@
+# headroom tier. Replays recordings/$MINUTES_LABEL.jsonl (default: final); see minutes_eval.py.
+cases: cases/headroom.yml
+checks: minutes_eval:checks
+agent: minutes_eval:recorded_agent
+gate: gates/headroom.yml
+runs: 3

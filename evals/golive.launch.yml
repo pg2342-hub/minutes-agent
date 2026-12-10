@@ -1,0 +1,6 @@
+# launch tier. Replays recordings/$MINUTES_LABEL.jsonl (default: final); see minutes_eval.py.
+cases: cases/launch.yml
+checks: minutes_eval:checks
+agent: minutes_eval:recorded_agent
+gate: gates/launch.yml
+runs: 3

@@ -1,0 +1,8 @@
+gate:
+  name: Regression tier
+  # Plain notes. One miss per run is allowed for model randomness; nothing critical, ever.
+  max_critical_failures: 0
+  rules:
+    - name: regression cases
+      group: regression
+      min_pass: 11 # of 12, on every run
