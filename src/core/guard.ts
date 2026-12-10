@@ -47,7 +47,11 @@ export function guard(
     if (owner && !ctx.ownerFreeText && ctx.hasOwnerColumn) {
       const match = matchAssignee(owner, ctx.assignees);
       if (match) owner = match.name;
-      else flags.push("owner_unknown");
+      else if (candidatesFor(owner, ctx.assignees).length > 1) {
+        // "Sam" with two Sams on the team: a guess would assign the wrong person, so leave it blank.
+        owner = null;
+        flags.push("owner_ambiguous");
+      } else flags.push("owner_unknown");
     }
     if (!ctx.hasOwnerColumn) owner = null;
     if (!owner && ctx.hasOwnerColumn) flags.push("no_owner");
@@ -84,6 +88,11 @@ export function guard(
 export function writeKey(notePageId: string, title: string): string {
   const h = createHash("sha256").update(`${notePageId.replace(/-/g, "")}|${normalize(title)}`).digest("hex");
   return `mn_${h.slice(0, 20)}`;
+}
+
+export function candidatesFor(name: string, people: Assignee[]): Assignee[] {
+  const n = name.toLowerCase().trim();
+  return people.filter((p) => p.name.toLowerCase().split(/\s+/).includes(n));
 }
 
 export function matchAssignee(name: string, people: Assignee[]): Assignee | null {

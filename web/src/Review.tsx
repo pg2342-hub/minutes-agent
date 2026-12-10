@@ -3,6 +3,7 @@ import type { Approval, Flag, Proposal, ProposedTask, WriteResult } from "../../
 
 const FLAG_TEXT: Record<Flag, string> = {
   owner_unknown: "Owner not in this database",
+  owner_ambiguous: "Name fits more than one person",
   no_owner: "No owner named",
   due_before_meeting: "Date is before the meeting",
   quote_not_in_note: "Quote not found in the note",

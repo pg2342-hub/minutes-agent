@@ -45,6 +45,7 @@ export interface MeetingNote {
 /** Why a reviewer should look twice at a proposed task. Set by code, not the model. */
 export type Flag =
   | "owner_unknown" // the model named someone who is not an assignee option
+  | "owner_ambiguous" // the name fits more than one assignee (two people named Sam): left blank
   | "no_owner" // nobody was named
   | "due_before_meeting" // the date is earlier than the meeting
   | "quote_not_in_note" // the supporting quote is not in the note: possible invention

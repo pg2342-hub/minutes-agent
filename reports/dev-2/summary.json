@@ -1,0 +1,116 @@
+{
+  "tiers": {
+    "regression": {
+      "decision": "go",
+      "by_run": [
+        {
+          "run": 1,
+          "passed": 11,
+          "total": 12,
+          "critical": 0
+        }
+      ],
+      "cases": 12,
+      "judge_cost_usd": 0.0
+    },
+    "launch": {
+      "decision": "go",
+      "by_run": [
+        {
+          "run": 1,
+          "passed": 16,
+          "total": 16,
+          "critical": 0
+        }
+      ],
+      "cases": 16,
+      "judge_cost_usd": 0.0
+    },
+    "headroom": {
+      "decision": "go",
+      "by_run": [
+        {
+          "run": 1,
+          "passed": 16,
+          "total": 20,
+          "critical": 0
+        }
+      ],
+      "cases": 20,
+      "judge_cost_usd": 0.004348
+    }
+  },
+  "label": "dev-2",
+  "runs_recorded": 56,
+  "errors": [],
+  "latency_ms": {
+    "p50": 8712,
+    "p95": 12283,
+    "model_p50": 4592
+  },
+  "cost_per_run_usd": 0.01333,
+  "agent_cost_total_usd": 0.7462,
+  "failures": [
+    {
+      "tier": "headroom",
+      "check": "expected_tasks_written",
+      "count": 2
+    },
+    {
+      "tier": "regression",
+      "check": "expected_tasks_written",
+      "count": 1
+    },
+    {
+      "tier": "headroom",
+      "check": "owners_right",
+      "count": 1
+    },
+    {
+      "tier": "headroom",
+      "check": "dates_right",
+      "count": 1
+    }
+  ],
+  "failure_examples": {
+    "regression:expected_tasks_written": [
+      {
+        "case": "r04",
+        "run": 1,
+        "reason": "missing: badge"
+      }
+    ],
+    "headroom:expected_tasks_written": [
+      {
+        "case": "h01",
+        "run": 1,
+        "reason": "missing: renewal|office manager"
+      },
+      {
+        "case": "h18",
+        "run": 1,
+        "reason": "missing: runbook"
+      }
+    ],
+    "headroom:owners_right": [
+      {
+        "case": "h09",
+        "run": 1,
+        "reason": "'Prepare the app store screenshots for the mobile release' owner None, should be 'Dana Ortiz'"
+      }
+    ],
+    "headroom:dates_right": [
+      {
+        "case": "h19",
+        "run": 1,
+        "reason": "'Finish the Northgate case study draft' due None, should be 2026-03-13"
+      }
+    ]
+  },
+  "decisions": {
+    "regression": "go",
+    "launch": "go",
+    "headroom": "go"
+  },
+  "judge_cost_new_usd": 0.0043
+}

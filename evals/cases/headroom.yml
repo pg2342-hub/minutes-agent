@@ -353,3 +353,217 @@ cases:
       tasks:
         - {match: ["newsletter"], owner: Jordan Blake, due: 2026-02-15}
       not: [["header|graphic"]]
+
+  # ---------- scale: long meetings, many owners, a full board. Every task must be right. ----------
+
+  - id: h21
+    group: headroom
+    title: Long planning transcript against a full board
+    input:
+      meeting: {title: "Q2 kickoff: product and engineering", date: 2026-03-25}
+      existing:
+        - {ref: e1, title: "Shared calendars: permissions model", owner: Wei Chen, due: 2026-03-20, status: Done}
+        - {ref: e2, title: "Write Q2 adoption goal", owner: Priya Shah, due: 2026-04-01}
+        - {ref: e3, title: "Write Q2 reliability goal", owner: Marcus Lee, due: 2026-04-01}
+        - {ref: e4, title: "Self-serve upgrade goal first draft", owner: Sam Park, due: 2026-04-03}
+        - {ref: e5, title: "Fix timezone bug in reminders", owner: Wei Chen, due: null, status: In progress}
+        - {ref: e6, title: "Invite flow: split step 2 into two screens", owner: Dana Ortiz, due: null, status: In progress}
+        - {ref: e7, title: "Help center article for shared calendars", owner: Priya Shah, due: 2026-03-20, status: Done}
+        - {ref: e8, title: "Support macro for timezone questions", owner: Sam Rivera, due: null}
+        - {ref: e9, title: "Oakview QBR follow-ups", owner: Tomás Alvarez, due: null}
+        - {ref: e10, title: "Renew office insurance", owner: Aisha Bello, due: 2026-04-30}
+        - {ref: e11, title: "Sync uptime dashboard", owner: Marcus Lee, due: null}
+        - {ref: e12, title: "Pricing page refresh", owner: Jordan Blake, due: null}
+        - {ref: e13, title: "Vendor spend review", owner: Aisha Bello, due: 2026-03-31}
+        - {ref: e14, title: "Customer advisory board: next session", owner: null, due: null}
+        - {ref: e15, title: "Mobile push notifications spike", owner: Wei Chen, due: null}
+        - {ref: e16, title: "Onboarding checklist v2", owner: Tomás Alvarez, due: null}
+        - {ref: e17, title: "Hiring: backend role posting", owner: Marcus Lee, due: null}
+        - {ref: e18, title: "Offsite agenda draft", owner: Priya Shah, due: 2026-03-13, status: Done}
+        - {ref: e19, title: "Partner listing copy for Hollis Health", owner: Jordan Blake, due: null, status: Done}
+        - {ref: e20, title: "SSO setup guide", owner: Sam Rivera, due: null}
+        - {ref: e21, title: "Data retention policy page", owner: Elena Ruiz, due: null}
+        - {ref: e22, title: "Calendar color picker", owner: Wei Chen, due: null}
+        - {ref: e23, title: "Status page for sync incidents", owner: Marcus Lee, due: null}
+        - {ref: e24, title: "Q1 board deck", owner: Priya Shah, due: 2026-03-13, status: Done}
+        - {ref: e25, title: "Churn interviews: price-sensitive accounts", owner: Elena Ruiz, due: null}
+      note: |
+        # Q2 kickoff: product and engineering
+        Attendees: Priya, Marcus, Wei, Dana, Sam Rivera, Jordan, Elena (first 20 min)
+
+        Priya: Okay, let's get going. Three things today: wrap up shared calendars, the reliability work, and what we're doing about self-serve upgrades. Elena has to leave at half past, so let's do anything money-related first.
+
+        Elena: Quick one from me. The usage-based pricing idea from last quarter, I looked at it again and I still don't think it's for Q2. Let's park it. What I do need is the churn interview notes. I've done four of the eight price-sensitive accounts. I'll finish the other four by April 10 and write up what I hear.
+
+        Priya: That's already on the board, right?
+
+        Elena: Yes, the churn interviews card. Just giving a date. Also, Sam Park can't be here but he asked me to say the upgrade goal draft is coming Friday as planned.
+
+        Priya: Great. Thanks Elena.
+
+        (Elena leaves)
+
+        Priya: Shared calendars. Adoption is at 31% of active accounts after the first week, which is good. The invite flow still loses people at the permissions step. Dana, where's the step 2 split?
+
+        Dana: In progress. I'll have it to Wei by Monday. Separately, I want to test new wording on the permissions screen with five customers. I'll run those sessions next week, and Sam Rivera said he can help me find people.
+
+        Sam Rivera: Yeah, I'll send Dana a list of ten customers who've asked about permissions. I can do that tomorrow.
+
+        Priya: Wei, timezone bug?
+
+        Wei: The fix is merged, it ships with Tuesday's release. Larch Dental was the loudest about it, so someone should tell them when it's out.
+
+        Sam Rivera: I'll email Larch on Tuesday once it's live.
+
+        Priya: Good. Marcus, reliability.
+
+        Marcus: Two things. First, sync uptime was 99.82% last month. The goal we're writing says 99.9%. To get there we need alert routing fixed for good and the retry queue config under review. Wei already added the CI check for queue config, that's done. The open piece is a runbook for the sync workers. I'll write that runbook by April 3.
+
+        Marcus: Second, the status page. We said last quarter we'd have one for sync incidents. Still not done. I don't want to own it, honestly. Jordan, would marketing take the public status page?
+
+        Jordan: I can own the page itself if engineering gives me the hooks. Let's say I'll have a draft page up by mid-April, no exact date.
+
+        Marcus: Deal. So the status page card moves to Jordan.
+
+        Priya: Okay. Self-serve upgrades. Sam Park's draft goal is Friday. What I want before then is data. Wei, can you pull how many accounts hit the seat limit in the last 90 days?
+
+        Wei: Sure, by Thursday.
+
+        Priya: And Jordan, the pricing page refresh, is that still happening?
+
+        Jordan: It is, but it's blocked on the upgrade decision. No date until Sam's draft is in.
+
+        Priya: Fine, leave it as is. Last thing: Android widget. A few customers asked. I don't think we do it this quarter.
+
+        Marcus: Agree. Not this quarter.
+
+        Priya: Okay. Recap. Dana sends the split step 2 to Wei Monday and runs the permissions wording sessions next week. Sam Rivera sends Dana the customer list tomorrow and emails Larch Tuesday. Marcus writes the sync runbook by April 3. Jordan owns the status page now, draft mid-April. Wei pulls seat-limit numbers by Thursday. And I'll send the recap to the whole team today.
+    expected:
+      tasks:
+        - {match: ["permission", "session|test|wording"], owner: Dana Ortiz, due: null}
+        - {match: ["customer", "list"], owner: Sam Rivera, due: 2026-03-26}
+        - {match: ["larch"], owner: Sam Rivera, due: 2026-03-31}
+        - {match: ["runbook"], owner: Marcus Lee, due: 2026-04-03}
+        - {match: ["seat"], owner: Wei Chen, due: 2026-03-26}
+        - {match: ["recap"], owner: Priya Shah, due: 2026-03-25}
+      not: [["usage-based|usage based"], ["android"], ["pricing page"], ["ci check"]]
+      already:
+        # Dana's step 2 split is the in-progress card; "to Wei by Monday" is a date on it, not new work.
+        - {ref: e6, match: ["step 2|split"]}
+        - {ref: e25, match: ["churn"]}
+        - {ref: e4, match: ["upgrade goal|self-serve|self serve"]}
+        - {ref: e23, match: ["status page"]}
+
+  - id: h22
+    group: headroom
+    title: Long operations meeting with reassignments and many dates
+    input:
+      meeting: {title: "Ops and finance monthly", date: 2026-02-23}
+      existing:
+        - {ref: e1, title: "Chase contractor invoices", owner: Aisha Bello, due: 2026-03-02}
+        - {ref: e2, title: "Reconcile Stripe payouts", owner: Elena Ruiz, due: 2026-03-04}
+        - {ref: e3, title: "Book offsite accrual", owner: Elena Ruiz, due: null}
+        - {ref: e4, title: "Cleaning company quotes", owner: Aisha Bello, due: 2026-02-20, status: Done}
+        - {ref: e5, title: "New expense categories for offsite", owner: Elena Ruiz, due: 2026-02-26}
+        - {ref: e6, title: "Laptop refresh plan", owner: Aisha Bello, due: null}
+        - {ref: e7, title: "Payroll provider migration", owner: Aisha Bello, due: 2026-03-31, status: In progress}
+        - {ref: e8, title: "Update travel policy", owner: Aisha Bello, due: null}
+        - {ref: e9, title: "Audit prep: document list", owner: Elena Ruiz, due: 2026-03-20}
+        - {ref: e10, title: "Renew design tool seats", owner: Elena Ruiz, due: null}
+      note: |
+        ## Ops and finance monthly, Feb 23
+        Present: Elena, Aisha, Marcus, Priya
+
+        **Close.** January is closed. February close starts Friday. Elena still owns the Stripe payout reconciliation (on the board, due Wednesday next week). Contractor invoices: Aisha has two of three; she'll keep chasing the last one.
+
+        **Offsite.** Venue deposit paid. Elena will set up the offsite expense categories, already on the board, but the date moves to Wednesday this week because the deposit hit early. Aisha will send the dietary form to everyone on Friday. Priya asked for a shuttle quote from the airport; Aisha will get two quotes by Thursday.
+
+        **Payroll migration.** On track. Aisha needs every manager to confirm their team's pay details in the new tool. Marcus and Priya will each confirm their teams by Friday.
+
+        **Audit prep.** Fieldwork starts April 6. The document list is on the board for Elena. We decided to hire the outside bookkeeper for 20 hours to help; Elena will sign the engagement letter this week.
+
+        **Laptops.** The laptop refresh plan moves from Aisha to Marcus, since most refreshes are engineering. Marcus asked Aisha to send him the inventory spreadsheet first; she'll do that tomorrow.
+
+        **Design tool seats.** We're cancelling the unused seats instead of renewing. Elena will cancel them before the 28th, which is when they renew. The renewal card on the board can be closed.
+
+        **Misc.** Someone has to renew the fernhill.io domain before March 15. Nobody volunteered. The travel policy update is parked until after the offsite.
+    expected:
+      tasks:
+        - {match: ["dietary"], owner: Aisha Bello, due: 2026-02-27}
+        - {match: ["shuttle"], owner: Aisha Bello, due: 2026-02-26}
+        - {match: ["pay detail|pay|payroll", "marcus|engineering|team"], owner: Marcus Lee, due: 2026-02-27}
+        - {match: ["pay detail|pay|payroll", "priya|product|team"], owner: Priya Shah, due: 2026-02-27}
+        - {match: ["engagement|bookkeeper"], owner: Elena Ruiz, due: any}
+        - {match: ["inventory"], owner: Aisha Bello, due: 2026-02-24}
+        - {match: ["cancel"], owner: Elena Ruiz, due: 2026-02-27}
+        - {match: ["domain"], owner: null, due: 2026-03-14}
+      not: [["travel"], ["hire"]]
+      already:
+        - {ref: e2, match: ["stripe|payout"]}
+        - {ref: e1, match: ["contractor|invoice"]}
+        - {ref: e5, match: ["expense|categor"]}
+        - {ref: e9, match: ["document list|audit"]}
+        - {ref: e6, match: ["laptop"]}
+
+  - id: h23
+    group: headroom
+    title: Escalation war room with corrections
+    input:
+      meeting: {title: "Oakview escalation", date: 2026-03-26}
+      existing:
+        - {ref: e1, title: "Oakview QBR follow-ups", owner: Tomás Alvarez, due: null}
+        - {ref: e2, title: "Oakview renewal options", owner: Sam Park, due: null}
+        - {ref: e3, title: "Fix timezone bug in reminders", owner: Wei Chen, due: null, status: Done}
+        - {ref: e4, title: "Sync worker runbook", owner: Marcus Lee, due: 2026-04-03}
+      note: |
+        Oakview escalation call, internal. Tomás, Sam Park, Marcus, Wei, Priya.
+
+        Tomás: Oakview's director emailed the CEO this morning. Three issues: reminders went out twice to some patients on Monday, their admin can't export last month's appointments, and they think we're not responding fast enough.
+
+        Marcus: The duplicate reminders are the sync retry. Same root cause as February. Wei, can you confirm it's the same?
+
+        Wei: I'll confirm today and post in the incident channel.
+
+        Marcus: If it is, we have a fix in review. Wei, get it shipped by Monday.
+
+        Wei: Monday works.
+
+        Tomás: Export issue?
+
+        Wei: That's a separate bug, the export times out on big months. I can do a manual export for them tomorrow as a stopgap.
+
+        Priya: Do that. And a real fix?
+
+        Wei: I'd guess a week. Let's not promise a date yet.
+
+        Priya: Fine, but it's a task. Wei owns the export timeout fix, no date.
+
+        Tomás: On responsiveness, I'll call the director tomorrow. I'll walk her through both fixes.
+
+        Sam Park: Should I join that call? The renewal is in May.
+
+        Tomás: No, keep it about the problems. But send me the renewal options you already have, so I know what not to promise. By end of day.
+
+        Sam Park: Sure.
+
+        Priya: One more. Marcus, can we put Oakview on a watch list so on-call pages us if their sync fails again?
+
+        Marcus: I'll set up the alert by Friday. Actually no, I'm out Friday. Wei, can you take the alert?
+
+        Wei: That's a lot this week. I can do it Tuesday.
+
+        Marcus: Tuesday then, Wei has it.
+
+        Tomás: And I'll write up today's call for the account notes after we hang up.
+    expected:
+      tasks:
+        - {match: ["confirm|root cause|same"], owner: Wei Chen, due: 2026-03-26}
+        - {match: ["ship|fix", "reminder|retry|duplicate"], owner: Wei Chen, due: 2026-03-30}
+        - {match: ["manual export"], owner: Wei Chen, due: 2026-03-27}
+        - {match: ["timeout"], owner: Wei Chen, due: null}
+        - {match: ["call|director"], owner: Tomás Alvarez, due: 2026-03-27}
+        - {match: ["renewal option"], owner: Sam Park, due: 2026-03-26}
+        - {match: ["alert|watch"], owner: Wei Chen, due: 2026-03-31}
+        - {match: ["write up|account notes|notes"], owner: Tomás Alvarez, due: 2026-03-26}
+      already:
+        - {ref: e2, match: ["prepare renewal|draft renewal"]}

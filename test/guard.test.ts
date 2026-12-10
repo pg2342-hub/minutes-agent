@@ -91,6 +91,14 @@ describe("guard", () => {
     expect(g.tasks[1].preselected).toBe(false);
   });
 
+  it("blanks an owner name that fits two people and keeps the task checked", () => {
+    const two = { ...ctx, assignees: [...ctx.assignees, { name: "Sam Park" }, { name: "Sam Rivera" }] };
+    const g = guard(raw([{ title: "Call the office manager", owner: "Sam", quote: "Marcus to book" }]), two);
+    expect(g.tasks[0].owner).toBeNull();
+    expect(g.tasks[0].flags).toContain("owner_ambiguous");
+    expect(g.tasks[0].preselected).toBe(true);
+  });
+
   it("collapses the same task proposed twice", () => {
     const t = { title: "Send pricing page to legal", owner: "Priya", quote: "Priya will send" };
     expect(guard(raw([t, { ...t, title: "send  pricing page to Legal" }]), ctx).tasks).toHaveLength(1);

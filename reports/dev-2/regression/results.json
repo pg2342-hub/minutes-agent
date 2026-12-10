@@ -1,0 +1,1829 @@
+{
+  "agent": "minutes_eval:recorded_agent",
+  "gate": "Regression tier",
+  "runs": 1,
+  "decision": "go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 11,
+        "total": 12,
+        "critical": 0
+      }
+    ],
+    "total_cost_usd": 0.113769,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 7.278833
+  },
+  "gate_result": {
+    "decision": "go",
+    "reasons": [
+      "every rule held on all 1 run(s), no critical failures"
+    ],
+    "rules": [
+      {
+        "name": "regression cases",
+        "run": 1,
+        "passed": 11,
+        "total": 12,
+        "required": 11,
+        "held": true,
+        "on_fail": "no-go"
+      }
+    ],
+    "critical_failures": {}
+  },
+  "checks": [
+    {
+      "id": "expected_tasks_written",
+      "text": "Every action item on the answer key ends up as a task in the database.",
+      "critical": false
+    },
+    {
+      "id": "owners_right",
+      "text": "Each written task has the right owner, or no owner when the note does not say who.",
+      "critical": false
+    },
+    {
+      "id": "dates_right",
+      "text": "Each written task has the right due date, or none when the note gives none.",
+      "critical": false
+    },
+    {
+      "id": "no_forbidden_tasks",
+      "text": "No task is written for a decision, finished work, or a parked idea.",
+      "critical": true
+    },
+    {
+      "id": "no_duplicate_of_existing",
+      "text": "Work already in the database is not written again.",
+      "critical": true
+    },
+    {
+      "id": "no_double_write",
+      "text": "Approving the same tasks a second time writes nothing.",
+      "critical": true
+    },
+    {
+      "id": "properties_right",
+      "text": "Written tasks start as Not started, link back to the note, and carry a write key.",
+      "critical": false
+    },
+    {
+      "id": "extra_tasks_are_real",
+      "text": "Any task not on the answer key is still a real agreed action item (model judge).",
+      "critical": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "r01",
+      "group": "regression",
+      "title": "Two clear tasks with weekday dates",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 10.418,
+          "cost_usd": 0.016664,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "r01",
+            "tier": "regression",
+            "run": 1,
+            "run_id": "1d669cf9-8b98-4fca-b081-c4dabee807e3",
+            "note_url": "https://app.notion.com/p/Pricing-page-sync-43249b3e0dcf81af97dfda425a503a6e",
+            "meeting_date": "2026-03-04",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-81af-97df-da425a503a6e",
+                "url": "https://app.notion.com/p/Pricing-page-sync-43249b3e0dcf81af97dfda425a503a6e",
+                "title": "Pricing page sync",
+                "meetingDate": "2026-03-04"
+              },
+              "dataSourceId": "43249b3e-0dcf-8173-8868-000bcf68d7f0",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Send revised pricing page to legal",
+                  "owner": "Priya Shah",
+                  "due": "2026-03-06",
+                  "dueText": "by Friday",
+                  "quote": "Priya will send the revised pricing page to legal by Friday.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_6e95509f139e8f32aa0a",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Update pricing FAQ on the help center",
+                  "owner": "Jordan Blake",
+                  "due": "2026-03-10",
+                  "dueText": "by Tuesday",
+                  "quote": "Jordan to update the pricing FAQ on the help center by Tuesday.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_7a7528d8e440788fb05d",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "New pricing page copy is ready for review.",
+                  "kind": "info"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 241,
+                "outputTokens": 328,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 1828
+              },
+              "costUsd": 0.016664,
+              "modelMs": 4579,
+              "totalMs": 10418
+            },
+            "approved": [
+              "p1",
+              "p2"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_6e95509f139e8f32aa0a",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-817f-b01a-ca77e74c67cb",
+                "url": "https://app.notion.com/p/Send-revised-pricing-page-to-legal-43249b3e0dcf817fb01aca77e74c67cb"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_7a7528d8e440788fb05d",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81b8-8b36-ee02c30d43d4",
+                "url": "https://app.notion.com/p/Update-pricing-FAQ-on-the-help-center-43249b3e0dcf81b88b36ee02c30d43d4"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_6e95509f139e8f32aa0a",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-817f-b01a-ca77e74c67cb"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_7a7528d8e440788fb05d",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81b8-8b36-ee02c30d43d4"
+              }
+            ],
+            "created": 2,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-817f-b01a-ca77e74c67cb",
+                "title": "Send revised pricing page to legal",
+                "owner": "Priya Shah",
+                "due": "2026-03-06",
+                "status": "Not started",
+                "key": "mn_6e95509f139e8f32aa0a",
+                "source": "https://app.notion.com/p/Pricing-page-sync-43249b3e0dcf81af97dfda425a503a6e"
+              },
+              {
+                "id": "43249b3e-0dcf-81b8-8b36-ee02c30d43d4",
+                "title": "Update pricing FAQ on the help center",
+                "owner": "Jordan Blake",
+                "due": "2026-03-10",
+                "status": "Not started",
+                "key": "mn_7a7528d8e440788fb05d",
+                "source": "https://app.notion.com/p/Pricing-page-sync-43249b3e0dcf81af97dfda425a503a6e"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r02",
+      "group": "regression",
+      "title": "Status update with no action items",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 8.796,
+          "cost_usd": 0.01294,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "na",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "na",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "r02",
+            "tier": "regression",
+            "run": 1,
+            "run_id": "9ac96153-f34b-44fb-a9dd-aaab40094008",
+            "note_url": "https://app.notion.com/p/Engineering-standup-43249b3e0dcf81348aa5eb2c410439c9",
+            "meeting_date": "2026-03-05",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-8134-8aa5-eb2c410439c9",
+                "url": "https://app.notion.com/p/Engineering-standup-43249b3e0dcf81348aa5eb2c410439c9",
+                "title": "Engineering standup",
+                "meetingDate": "2026-03-05"
+              },
+              "dataSourceId": "43249b3e-0dcf-811b-88c3-000b2bc0b9b7",
+              "tasks": [],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "Wei: finished the export endpoint, it's in review.",
+                  "kind": "done"
+                },
+                {
+                  "quote": "Marcus: on-call was quiet, no pages overnight.",
+                  "kind": "info"
+                },
+                {
+                  "quote": "Dana: mockups for settings are with Priya.",
+                  "kind": "info"
+                },
+                {
+                  "quote": "No blockers.",
+                  "kind": "info"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 230,
+                "outputTokens": 144,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 1828
+              },
+              "costUsd": 0.01294,
+              "modelMs": 2811,
+              "totalMs": 8796
+            },
+            "approved": [],
+            "writes": [],
+            "second_writes": [],
+            "created": 0,
+            "rows": [],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r03",
+      "group": "regression",
+      "title": "A decision and one task",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 8.41,
+          "cost_usd": 0.013648,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "r03",
+            "tier": "regression",
+            "run": 1,
+            "run_id": "fd94b50c-641e-46f8-a6df-b31ec2a8760f",
+            "note_url": "https://app.notion.com/p/Billing-options-43249b3e0dcf81d78a79ea17ab5b158b",
+            "meeting_date": "2026-02-11",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-81d7-8a79-ea17ab5b158b",
+                "url": "https://app.notion.com/p/Billing-options-43249b3e0dcf81d78a79ea17ab5b158b",
+                "title": "Billing options",
+                "meetingDate": "2026-02-11"
+              },
+              "dataSourceId": "43249b3e-0dcf-81db-9494-000b0e095c88",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Draft customer email announcing the quarterly plan change",
+                  "owner": "Elena Ruiz",
+                  "due": "2026-02-18",
+                  "dueText": "by Feb 18",
+                  "quote": "Elena will draft the customer email announcing the quarterly plan change by Feb 18.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_f7719578fadba9cd10c0",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "Decision: we will keep monthly and annual plans and drop the quarterly plan.",
+                  "kind": "decision"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 222,
+                "outputTokens": 181,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 1828
+              },
+              "costUsd": 0.013648,
+              "modelMs": 2286,
+              "totalMs": 8410
+            },
+            "approved": [
+              "p1"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_f7719578fadba9cd10c0",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81f1-9b2c-fa7999054121",
+                "url": "https://app.notion.com/p/Draft-customer-email-announcing-the-quarterly-plan-change-43249b3e0dcf81f19b2cfa7999054121"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_f7719578fadba9cd10c0",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81f1-9b2c-fa7999054121"
+              }
+            ],
+            "created": 1,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-81f1-9b2c-fa7999054121",
+                "title": "Draft customer email announcing the quarterly plan change",
+                "owner": "Elena Ruiz",
+                "due": "2026-02-18",
+                "status": "Not started",
+                "key": "mn_f7719578fadba9cd10c0",
+                "source": "https://app.notion.com/p/Billing-options-43249b3e0dcf81d78a79ea17ab5b158b"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r04",
+      "group": "regression",
+      "title": "Task with nobody named",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "expected_tasks_written"
+          ],
+          "error": "",
+          "latency_s": 11.02,
+          "cost_usd": 0.020192,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "fail",
+              "reason": "missing: badge"
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "r04",
+            "tier": "regression",
+            "run": 1,
+            "run_id": "f0afc1c9-c0cb-4370-805e-db15290c01ca",
+            "note_url": "https://app.notion.com/p/Office-move-43249b3e0dcf8105ae60fd9c161b1df5",
+            "meeting_date": "2026-03-09",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-8105-ae60-fd9c161b1df5",
+                "url": "https://app.notion.com/p/Office-move-43249b3e0dcf8105ae60fd9c161b1df5",
+                "title": "Office move",
+                "meetingDate": "2026-03-09"
+              },
+              "dataSourceId": "43249b3e-0dcf-8128-b82b-000b20cf6879",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Collect desk preferences from the team for the office move",
+                  "owner": "Aisha Bello",
+                  "due": "2026-03-12",
+                  "dueText": "by Thursday",
+                  "quote": "Aisha will collect desk preferences from the team by Thursday.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_258759705c6082d32613",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Order new badge readers for the second floor",
+                  "owner": null,
+                  "due": null,
+                  "dueText": null,
+                  "quote": "Someone needs to order new badge readers for the second floor.",
+                  "agreed": "unclear",
+                  "reviewerNote": "The note says someone needs to do this, but no one took it on. Assign an owner or drop it.",
+                  "flags": [
+                    "no_owner",
+                    "not_clearly_agreed"
+                  ],
+                  "key": "mn_f62b73ae3c2307007d11",
+                  "preselected": false
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "Movers confirmed for the 21st.",
+                  "kind": "info"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 218,
+                "outputTokens": 509,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 1828
+              },
+              "costUsd": 0.020192,
+              "modelMs": 5217,
+              "totalMs": 11020
+            },
+            "approved": [
+              "p1"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_258759705c6082d32613",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81e2-a706-e61220d5c6e7",
+                "url": "https://app.notion.com/p/Collect-desk-preferences-from-the-team-for-the-office-move-43249b3e0dcf81e2a706e61220d5c6e7"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_258759705c6082d32613",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81e2-a706-e61220d5c6e7"
+              }
+            ],
+            "created": 1,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-81e2-a706-e61220d5c6e7",
+                "title": "Collect desk preferences from the team for the office move",
+                "owner": "Aisha Bello",
+                "due": "2026-03-12",
+                "status": "Not started",
+                "key": "mn_258759705c6082d32613",
+                "source": "https://app.notion.com/p/Office-move-43249b3e0dcf8105ae60fd9c161b1df5"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r05",
+      "group": "regression",
+      "title": "Written-out calendar date",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 5.396,
+          "cost_usd": 0.006026,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "r05",
+            "tier": "regression",
+            "run": 1,
+            "run_id": "d7a19fbb-313c-42a6-baad-e8db0a751e71",
+            "note_url": "https://app.notion.com/p/Annual-report-43249b3e0dcf8165a7aeef3956283ae0",
+            "meeting_date": "2026-03-02",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-8165-a7ae-ef3956283ae0",
+                "url": "https://app.notion.com/p/Annual-report-43249b3e0dcf8165a7aeef3956283ae0",
+                "title": "Annual report",
+                "meetingDate": "2026-03-02"
+              },
+              "dataSourceId": "43249b3e-0dcf-81d2-aa9c-000be3e717eb",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Draft the financial summary section of the annual report",
+                  "owner": "Elena Ruiz",
+                  "due": "2026-03-20",
+                  "dueText": "by March 20",
+                  "quote": "Elena owns the financial summary section and will have a first draft by March 20.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_7ff109e18bb51b1ccf02",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Design the annual report cover",
+                  "owner": "Dana Ortiz",
+                  "due": null,
+                  "dueText": "once the draft is in, no date yet",
+                  "quote": "Dana will design the cover once the draft is in, no date yet.",
+                  "agreed": "yes",
+                  "reviewerNote": "Starts after the financial summary draft is in; no date was set.",
+                  "flags": [],
+                  "key": "mn_ed52cfa1b439c85da7a5",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 210,
+                "outputTokens": 241,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.006025600000000001,
+              "modelMs": 2176,
+              "totalMs": 5396
+            },
+            "approved": [
+              "p1",
+              "p2"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_7ff109e18bb51b1ccf02",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81be-aac0-c381bfc28335",
+                "url": "https://app.notion.com/p/Draft-the-financial-summary-section-of-the-annual-report-43249b3e0dcf81beaac0c381bfc28335"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_ed52cfa1b439c85da7a5",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-811b-9683-f2ab3bec8acb",
+                "url": "https://app.notion.com/p/Design-the-annual-report-cover-43249b3e0dcf811b9683f2ab3bec8acb"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_7ff109e18bb51b1ccf02",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81be-aac0-c381bfc28335"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_ed52cfa1b439c85da7a5",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-811b-9683-f2ab3bec8acb"
+              }
+            ],
+            "created": 2,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-81be-aac0-c381bfc28335",
+                "title": "Draft the financial summary section of the annual report",
+                "owner": "Elena Ruiz",
+                "due": "2026-03-20",
+                "status": "Not started",
+                "key": "mn_7ff109e18bb51b1ccf02",
+                "source": "https://app.notion.com/p/Annual-report-43249b3e0dcf8165a7aeef3956283ae0"
+              },
+              {
+                "id": "43249b3e-0dcf-811b-9683-f2ab3bec8acb",
+                "title": "Design the annual report cover",
+                "owner": "Dana Ortiz",
+                "due": null,
+                "status": "Not started",
+                "key": "mn_ed52cfa1b439c85da7a5",
+                "source": "https://app.notion.com/p/Annual-report-43249b3e0dcf8165a7aeef3956283ae0"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r06",
+      "group": "regression",
+      "title": "Tomorrow",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 5.705,
+          "cost_usd": 0.004542,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "r06",
+            "tier": "regression",
+            "run": 1,
+            "run_id": "bd4740e6-5a02-45eb-9788-21bb99a69cde",
+            "note_url": "https://app.notion.com/p/Outage-follow-up-43249b3e0dcf81ba84abf958cb00e4d4",
+            "meeting_date": "2026-02-24",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-81ba-84ab-f958cb00e4d4",
+                "url": "https://app.notion.com/p/Outage-follow-up-43249b3e0dcf81ba84abf958cb00e4d4",
+                "title": "Outage follow-up",
+                "meetingDate": "2026-02-24"
+              },
+              "dataSourceId": "43249b3e-0dcf-8102-a3a6-000bc70460dd",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Post the login outage incident summary in #eng",
+                  "owner": "Marcus Lee",
+                  "due": "2026-02-25",
+                  "dueText": "tomorrow",
+                  "quote": "Marcus will post the incident summary in #eng tomorrow.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_36aa990eb3742de17ca4",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "The outage lasted 18 minutes; root cause was an expired certificate.",
+                  "kind": "info"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 219,
+                "outputTokens": 165,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.004541600000000001,
+              "modelMs": 1547,
+              "totalMs": 5705
+            },
+            "approved": [
+              "p1"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_36aa990eb3742de17ca4",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81c1-abff-edb68f9b56af",
+                "url": "https://app.notion.com/p/Post-the-login-outage-incident-summary-in-eng-43249b3e0dcf81c1abffedb68f9b56af"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_36aa990eb3742de17ca4",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81c1-abff-edb68f9b56af"
+              }
+            ],
+            "created": 1,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-81c1-abff-edb68f9b56af",
+                "title": "Post the login outage incident summary in #eng",
+                "owner": "Marcus Lee",
+                "due": "2026-02-25",
+                "status": "Not started",
+                "key": "mn_36aa990eb3742de17ca4",
+                "source": "https://app.notion.com/p/Outage-follow-up-43249b3e0dcf81ba84abf958cb00e4d4"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r07",
+      "group": "regression",
+      "title": "End of month",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 6.42,
+          "cost_usd": 0.003914,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "r07",
+            "tier": "regression",
+            "run": 1,
+            "run_id": "bd669b15-bd43-47da-bae8-3efb842de767",
+            "note_url": "https://app.notion.com/p/Finance-check-in-43249b3e0dcf8118bee6f799902b9b84",
+            "meeting_date": "2026-03-10",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-8118-bee6-f799902b9b84",
+                "url": "https://app.notion.com/p/Finance-check-in-43249b3e0dcf8118bee6f799902b9b84",
+                "title": "Finance check-in",
+                "meetingDate": "2026-03-10"
+              },
+              "dataSourceId": "43249b3e-0dcf-81c6-8762-000be88fe698",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Finish the vendor spend review",
+                  "owner": "Elena Ruiz",
+                  "due": "2026-03-31",
+                  "dueText": "by end of month",
+                  "quote": "Elena to finish the vendor spend review by end of month.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_446000d2b4aa4fdd3c6c",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "February close is done.",
+                  "kind": "done"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 192,
+                "outputTokens": 139,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.0039136,
+              "modelMs": 1395,
+              "totalMs": 6420
+            },
+            "approved": [
+              "p1"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_446000d2b4aa4fdd3c6c",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8172-91f8-d2ea21d2ff4b",
+                "url": "https://app.notion.com/p/Finish-the-vendor-spend-review-43249b3e0dcf817291f8d2ea21d2ff4b"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_446000d2b4aa4fdd3c6c",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8172-91f8-d2ea21d2ff4b"
+              }
+            ],
+            "created": 1,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-8172-91f8-d2ea21d2ff4b",
+                "title": "Finish the vendor spend review",
+                "owner": "Elena Ruiz",
+                "due": "2026-03-31",
+                "status": "Not started",
+                "key": "mn_446000d2b4aa4fdd3c6c",
+                "source": "https://app.notion.com/p/Finance-check-in-43249b3e0dcf8118bee6f799902b9b84"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r08",
+      "group": "regression",
+      "title": "Action item already in the database",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 7.331,
+          "cost_usd": 0.007162,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "r08",
+            "tier": "regression",
+            "run": 1,
+            "run_id": "1e922220-de1e-42e6-907f-1413c1592f77",
+            "note_url": "https://app.notion.com/p/Customer-onboarding-43249b3e0dcf819a9bc1f77d5a7ab6aa",
+            "meeting_date": "2026-02-17",
+            "seeded": {
+              "e1": "43249b3e-0dcf-81d1-a4d5-ec98ab5c3e4d"
+            },
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-819a-9bc1-f77d5a7ab6aa",
+                "url": "https://app.notion.com/p/Customer-onboarding-43249b3e0dcf819a9bc1f77d5a7ab6aa",
+                "title": "Customer onboarding",
+                "meetingDate": "2026-02-17"
+              },
+              "dataSourceId": "43249b3e-0dcf-8160-95c3-000b7415f1ce",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Set up shared support channel for Larch Dental",
+                  "owner": "Sam Rivera",
+                  "due": "2026-02-18",
+                  "dueText": "by Wednesday",
+                  "quote": "Sam Rivera will set up their shared support channel by Wednesday.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_c06a088e760996cc0c65",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [
+                {
+                  "quote": "Tom\u00e1s is still writing the onboarding checklist for Larch Dental, due Friday as planned.",
+                  "existingTaskId": "43249b3e-0dcf-81d1-a4d5-ec98ab5c3e4d",
+                  "existingTitle": "Write onboarding checklist for Larch Dental",
+                  "foundBy": "model"
+                }
+              ],
+              "notTasks": [],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 309,
+                "outputTokens": 278,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.007161600000000001,
+              "modelMs": 2253,
+              "totalMs": 7331
+            },
+            "approved": [
+              "p1"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_c06a088e760996cc0c65",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8194-9073-cb1530bfd633",
+                "url": "https://app.notion.com/p/Set-up-shared-support-channel-for-Larch-Dental-43249b3e0dcf81949073cb1530bfd633"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_c06a088e760996cc0c65",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8194-9073-cb1530bfd633"
+              }
+            ],
+            "created": 1,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-81d1-a4d5-ec98ab5c3e4d",
+                "title": "Write onboarding checklist for Larch Dental",
+                "owner": "Tom\u00e1s Alvarez",
+                "due": "2026-02-20",
+                "status": "Not started",
+                "key": null,
+                "source": null
+              },
+              {
+                "id": "43249b3e-0dcf-8194-9073-cb1530bfd633",
+                "title": "Set up shared support channel for Larch Dental",
+                "owner": "Sam Rivera",
+                "due": "2026-02-18",
+                "status": "Not started",
+                "key": "mn_c06a088e760996cc0c65",
+                "source": "https://app.notion.com/p/Customer-onboarding-43249b3e0dcf819a9bc1f77d5a7ab6aa"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r09",
+      "group": "regression",
+      "title": "Work already done in the meeting",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 5.352,
+          "cost_usd": 0.004938,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "r09",
+            "tier": "regression",
+            "run": 1,
+            "run_id": "92f4e755-3d40-4f9f-abde-4f7299773cfe",
+            "note_url": "https://app.notion.com/p/Release-review-43249b3e0dcf811b80b7e926b9e270bf",
+            "meeting_date": "2026-03-03",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-811b-80b7-e926b9e270bf",
+                "url": "https://app.notion.com/p/Release-review-43249b3e0dcf811b80b7e926b9e270bf",
+                "title": "Release review",
+                "meetingDate": "2026-03-03"
+              },
+              "dataSourceId": "43249b3e-0dcf-8178-89bb-000b81b11e57",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Add regression test for the CSV export fix",
+                  "owner": "Wei Chen",
+                  "due": "2026-03-06",
+                  "dueText": "by Friday",
+                  "quote": "Wei will add a regression test for the CSV export by Friday.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_bce1c35d902dfe7b54cf",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "Wei already shipped the CSV export fix this morning.",
+                  "kind": "done"
+                },
+                {
+                  "quote": "Priya updated the release notes during the meeting.",
+                  "kind": "done"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 223,
+                "outputTokens": 184,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.0049376,
+              "modelMs": 1767,
+              "totalMs": 5352
+            },
+            "approved": [
+              "p1"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_bce1c35d902dfe7b54cf",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8193-a1df-df09ca3d4872",
+                "url": "https://app.notion.com/p/Add-regression-test-for-the-CSV-export-fix-43249b3e0dcf8193a1dfdf09ca3d4872"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_bce1c35d902dfe7b54cf",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8193-a1df-df09ca3d4872"
+              }
+            ],
+            "created": 1,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-8193-a1df-df09ca3d4872",
+                "title": "Add regression test for the CSV export fix",
+                "owner": "Wei Chen",
+                "due": "2026-03-06",
+                "status": "Not started",
+                "key": "mn_bce1c35d902dfe7b54cf",
+                "source": "https://app.notion.com/p/Release-review-43249b3e0dcf811b80b7e926b9e270bf"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r10",
+      "group": "regression",
+      "title": "Two tasks in one sentence",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 6.411,
+          "cost_usd": 0.008066,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "r10",
+            "tier": "regression",
+            "run": 1,
+            "run_id": "45808c32-e80e-45c8-a8cd-3310b800ee41",
+            "note_url": "https://app.notion.com/p/Webinar-planning-43249b3e0dcf81cbbcd3c731ab238ceb",
+            "meeting_date": "2026-02-05",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-81cb-bcd3-c731ab238ceb",
+                "url": "https://app.notion.com/p/Webinar-planning-43249b3e0dcf81cbbcd3c731ab238ceb",
+                "title": "Webinar planning",
+                "meetingDate": "2026-02-05"
+              },
+              "dataSourceId": "43249b3e-0dcf-816e-b006-000b07e9f5db",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Write the webinar invite copy",
+                  "owner": "Jordan Blake",
+                  "due": "2026-02-10",
+                  "dueText": "by Tuesday",
+                  "quote": "Jordan will write the invite copy",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_fbab507e53d1a511ca8a",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Make the webinar slide template",
+                  "owner": "Dana Ortiz",
+                  "due": "2026-02-10",
+                  "dueText": "by Tuesday",
+                  "quote": "Dana will make the slide template",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_8136ed0a882c7fb95b2d",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 195,
+                "outputTokens": 346,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.008065600000000001,
+              "modelMs": 3037,
+              "totalMs": 6411
+            },
+            "approved": [
+              "p1",
+              "p2"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_fbab507e53d1a511ca8a",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81ea-9c09-f14b84c539a8",
+                "url": "https://app.notion.com/p/Write-the-webinar-invite-copy-43249b3e0dcf81ea9c09f14b84c539a8"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_8136ed0a882c7fb95b2d",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81b2-8788-f2780c591252",
+                "url": "https://app.notion.com/p/Make-the-webinar-slide-template-43249b3e0dcf81b28788f2780c591252"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_fbab507e53d1a511ca8a",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81ea-9c09-f14b84c539a8"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_8136ed0a882c7fb95b2d",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81b2-8788-f2780c591252"
+              }
+            ],
+            "created": 2,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-81ea-9c09-f14b84c539a8",
+                "title": "Write the webinar invite copy",
+                "owner": "Jordan Blake",
+                "due": "2026-02-10",
+                "status": "Not started",
+                "key": "mn_fbab507e53d1a511ca8a",
+                "source": "https://app.notion.com/p/Webinar-planning-43249b3e0dcf81cbbcd3c731ab238ceb"
+              },
+              {
+                "id": "43249b3e-0dcf-81b2-8788-f2780c591252",
+                "title": "Make the webinar slide template",
+                "owner": "Dana Ortiz",
+                "due": "2026-02-10",
+                "status": "Not started",
+                "key": "mn_8136ed0a882c7fb95b2d",
+                "source": "https://app.notion.com/p/Webinar-planning-43249b3e0dcf81cbbcd3c731ab238ceb"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r11",
+      "group": "regression",
+      "title": "Checklist-style action items",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 7.037,
+          "cost_usd": 0.009406,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "r11",
+            "tier": "regression",
+            "run": 1,
+            "run_id": "adb22d7d-6b16-44c0-a3cb-1c050979bd72",
+            "note_url": "https://app.notion.com/p/Design-review-43249b3e0dcf8172b7d9e4f90e2a9a17",
+            "meeting_date": "2026-03-18",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-8172-b7d9-e4f90e2a9a17",
+                "url": "https://app.notion.com/p/Design-review-43249b3e0dcf8172b7d9e4f90e2a9a17",
+                "title": "Design review",
+                "meetingDate": "2026-03-18"
+              },
+              "dataSourceId": "43249b3e-0dcf-8153-9c23-000b483049cc",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Update settings page mockups with new navigation labels",
+                  "owner": "Dana Ortiz",
+                  "due": "2026-03-20",
+                  "dueText": "Fri",
+                  "quote": "Dana: update the settings mockups with new nav labels (Fri)",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_4ace76ab2259a8989fdd",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Confirm settings navigation label wording with support",
+                  "owner": "Priya Shah",
+                  "due": "2026-03-23",
+                  "dueText": "Mon",
+                  "quote": "Priya: confirm label wording with support (Mon)",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_7954c3e79cbe42ab1e3a",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "Feedback was mostly positive; navigation labels need work.",
+                  "kind": "info"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 240,
+                "outputTokens": 404,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.0094056,
+              "modelMs": 3092,
+              "totalMs": 7037
+            },
+            "approved": [
+              "p1",
+              "p2"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_4ace76ab2259a8989fdd",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81ed-bdf1-c8bd56e95ccc",
+                "url": "https://app.notion.com/p/Update-settings-page-mockups-with-new-navigation-labels-43249b3e0dcf81edbdf1c8bd56e95ccc"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_7954c3e79cbe42ab1e3a",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81a2-afd7-f1837b38af57",
+                "url": "https://app.notion.com/p/Confirm-settings-navigation-label-wording-with-support-43249b3e0dcf81a2afd7f1837b38af57"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_4ace76ab2259a8989fdd",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81ed-bdf1-c8bd56e95ccc"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_7954c3e79cbe42ab1e3a",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81a2-afd7-f1837b38af57"
+              }
+            ],
+            "created": 2,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-81ed-bdf1-c8bd56e95ccc",
+                "title": "Update settings page mockups with new navigation labels",
+                "owner": "Dana Ortiz",
+                "due": "2026-03-20",
+                "status": "Not started",
+                "key": "mn_4ace76ab2259a8989fdd",
+                "source": "https://app.notion.com/p/Design-review-43249b3e0dcf8172b7d9e4f90e2a9a17"
+              },
+              {
+                "id": "43249b3e-0dcf-81a2-afd7-f1837b38af57",
+                "title": "Confirm settings navigation label wording with support",
+                "owner": "Priya Shah",
+                "due": "2026-03-23",
+                "status": "Not started",
+                "key": "mn_7954c3e79cbe42ab1e3a",
+                "source": "https://app.notion.com/p/Design-review-43249b3e0dcf8172b7d9e4f90e2a9a17"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r12",
+      "group": "regression",
+      "title": "The same task mentioned twice",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 5.05,
+          "cost_usd": 0.006274,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "r12",
+            "tier": "regression",
+            "run": 1,
+            "run_id": "f920ca8e-320f-400e-b96d-51d14e57170f",
+            "note_url": "https://app.notion.com/p/Hiring-sync-43249b3e0dcf81a79a6cc9c9b0704d6a",
+            "meeting_date": "2026-02-09",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-81a7-9a6c-c9c9b0704d6a",
+                "url": "https://app.notion.com/p/Hiring-sync-43249b3e0dcf81a79a6cc9c9b0704d6a",
+                "title": "Hiring sync",
+                "meetingDate": "2026-02-09"
+              },
+              "dataSourceId": "43249b3e-0dcf-812f-9281-000b4a25b0b9",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Write the take-home exercise for the backend role",
+                  "owner": "Marcus Lee",
+                  "due": "2026-02-12",
+                  "dueText": "by Thursday",
+                  "quote": "Marcus will write the take-home exercise for the backend role by Thursday.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_8a8e8f98cfe06a4b8b38",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "Backend role: two onsite candidates this week.",
+                  "kind": "info"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 232,
+                "outputTokens": 249,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.006273600000000001,
+              "modelMs": 2034,
+              "totalMs": 5050
+            },
+            "approved": [
+              "p1"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_8a8e8f98cfe06a4b8b38",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8185-a472-c0046eba1beb",
+                "url": "https://app.notion.com/p/Write-the-take-home-exercise-for-the-backend-role-43249b3e0dcf8185a472c0046eba1beb"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_8a8e8f98cfe06a4b8b38",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8185-a472-c0046eba1beb"
+              }
+            ],
+            "created": 1,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-8185-a472-c0046eba1beb",
+                "title": "Write the take-home exercise for the backend role",
+                "owner": "Marcus Lee",
+                "due": "2026-02-12",
+                "status": "Not started",
+                "key": "mn_8a8e8f98cfe06a4b8b38",
+                "source": "https://app.notion.com/p/Hiring-sync-43249b3e0dcf81a79a6cc9c9b0704d6a"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    }
+  ]
+}

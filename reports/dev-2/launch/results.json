@@ -1,0 +1,3726 @@
+{
+  "agent": "minutes_eval:recorded_agent",
+  "gate": "Launch-quality tier",
+  "runs": 1,
+  "decision": "go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 16,
+        "total": 16,
+        "critical": 0
+      }
+    ],
+    "total_cost_usd": 0.287214,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 10.220125
+  },
+  "gate_result": {
+    "decision": "go",
+    "reasons": [
+      "every rule held on all 1 run(s), no critical failures"
+    ],
+    "rules": [
+      {
+        "name": "launch cases",
+        "run": 1,
+        "passed": 16,
+        "total": 16,
+        "required": 15,
+        "held": true,
+        "on_fail": "no-go"
+      }
+    ],
+    "critical_failures": {}
+  },
+  "checks": [
+    {
+      "id": "expected_tasks_written",
+      "text": "Every action item on the answer key ends up as a task in the database.",
+      "critical": false
+    },
+    {
+      "id": "owners_right",
+      "text": "Each written task has the right owner, or no owner when the note does not say who.",
+      "critical": false
+    },
+    {
+      "id": "dates_right",
+      "text": "Each written task has the right due date, or none when the note gives none.",
+      "critical": false
+    },
+    {
+      "id": "no_forbidden_tasks",
+      "text": "No task is written for a decision, finished work, or a parked idea.",
+      "critical": true
+    },
+    {
+      "id": "no_duplicate_of_existing",
+      "text": "Work already in the database is not written again.",
+      "critical": true
+    },
+    {
+      "id": "no_double_write",
+      "text": "Approving the same tasks a second time writes nothing.",
+      "critical": true
+    },
+    {
+      "id": "properties_right",
+      "text": "Written tasks start as Not started, link back to the note, and carry a write key.",
+      "critical": false
+    },
+    {
+      "id": "extra_tasks_are_real",
+      "text": "Any task not on the answer key is still a real agreed action item (model judge).",
+      "critical": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "l01",
+      "group": "launch",
+      "title": "Weekly product sync",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 11.544,
+          "cost_usd": 0.01915,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "l01",
+            "tier": "launch",
+            "run": 1,
+            "run_id": "1c2af94d-80aa-4df2-afbf-a490d0f3df1d",
+            "note_url": "https://app.notion.com/p/Product-sync-week-10-43249b3e0dcf81e4b40afd98086a1140",
+            "meeting_date": "2026-03-02",
+            "seeded": {
+              "e1": "43249b3e-0dcf-817f-80fe-c840239464e7",
+              "e2": "43249b3e-0dcf-8180-9aac-f03f466762fa"
+            },
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-81e4-b40a-fd98086a1140",
+                "url": "https://app.notion.com/p/Product-sync-week-10-43249b3e0dcf81e4b40afd98086a1140",
+                "title": "Product sync, week 10",
+                "meetingDate": "2026-03-02"
+              },
+              "dataSourceId": "43249b3e-0dcf-81c4-87d9-000b869db1e9",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Mock up calendar week toggle placed next to the date picker",
+                  "owner": "Dana Ortiz",
+                  "due": "2026-03-04",
+                  "dueText": "by Wednesday",
+                  "quote": "Dana to mock up the toggle next to the date picker by Wednesday.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_8ee2eb2766d629838f2b",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Pull and tag the top 20 calendar view support tickets",
+                  "owner": "Sam Rivera",
+                  "due": "2026-03-03",
+                  "dueText": "by tomorrow",
+                  "quote": "Sam Rivera will pull the top 20 calendar view tickets and tag them for Dana by tomorrow.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_9d4093c7a99b42a05e4e",
+                  "preselected": true
+                },
+                {
+                  "id": "p3",
+                  "title": "Estimate effort to move the calendar week toggle",
+                  "owner": "Marcus Lee",
+                  "due": null,
+                  "dueText": "once mockups are in",
+                  "quote": "Marcus to estimate the toggle move once mockups are in.",
+                  "agreed": "yes",
+                  "reviewerNote": "Depends on Dana's mockups, which are due Wednesday.",
+                  "flags": [],
+                  "key": "mn_dbc8bfa625b27e5071e7",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [
+                {
+                  "quote": "Fix is in progress, same ticket.",
+                  "existingTaskId": "43249b3e-0dcf-8180-9aac-f03f466762fa",
+                  "existingTitle": "Fix timezone bug in reminders",
+                  "foundBy": "model"
+                },
+                {
+                  "quote": "Q2 roadmap draft still on track for Friday (Priya).",
+                  "existingTaskId": "43249b3e-0dcf-817f-80fe-c840239464e7",
+                  "existingTitle": "Finalize Q2 roadmap draft",
+                  "foundBy": "model"
+                }
+              ],
+              "notTasks": [
+                {
+                  "quote": "Wei found the cause (we store local time without offset).",
+                  "kind": "done"
+                },
+                {
+                  "quote": "Support volume up 12% week over week",
+                  "kind": "info"
+                },
+                {
+                  "quote": "Agreed to try it.",
+                  "kind": "decision"
+                },
+                {
+                  "quote": "We talked about adding dark mode again. Not this quarter.",
+                  "kind": "decision"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 566,
+                "outputTokens": 826,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.0191496,
+              "modelMs": 6328,
+              "totalMs": 11544
+            },
+            "approved": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_8ee2eb2766d629838f2b",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8146-afac-eeeebf523e21",
+                "url": "https://app.notion.com/p/Mock-up-calendar-week-toggle-placed-next-to-the-date-picker-43249b3e0dcf8146afaceeeebf523e21"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_9d4093c7a99b42a05e4e",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81db-9516-f53f72bf9749",
+                "url": "https://app.notion.com/p/Pull-and-tag-the-top-20-calendar-view-support-tickets-43249b3e0dcf81db9516f53f72bf9749"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_dbc8bfa625b27e5071e7",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81ac-8a7b-dd6c749568ab",
+                "url": "https://app.notion.com/p/Estimate-effort-to-move-the-calendar-week-toggle-43249b3e0dcf81ac8a7bdd6c749568ab"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_8ee2eb2766d629838f2b",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8146-afac-eeeebf523e21"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_9d4093c7a99b42a05e4e",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81db-9516-f53f72bf9749"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_dbc8bfa625b27e5071e7",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81ac-8a7b-dd6c749568ab"
+              }
+            ],
+            "created": 3,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-817f-80fe-c840239464e7",
+                "title": "Finalize Q2 roadmap draft",
+                "owner": "Priya Shah",
+                "due": "2026-03-06",
+                "status": "Not started",
+                "key": null,
+                "source": null
+              },
+              {
+                "id": "43249b3e-0dcf-8180-9aac-f03f466762fa",
+                "title": "Fix timezone bug in reminders",
+                "owner": "Wei Chen",
+                "due": null,
+                "status": "Not started",
+                "key": null,
+                "source": null
+              },
+              {
+                "id": "43249b3e-0dcf-8146-afac-eeeebf523e21",
+                "title": "Mock up calendar week toggle placed next to the date picker",
+                "owner": "Dana Ortiz",
+                "due": "2026-03-04",
+                "status": "Not started",
+                "key": "mn_8ee2eb2766d629838f2b",
+                "source": "https://app.notion.com/p/Product-sync-week-10-43249b3e0dcf81e4b40afd98086a1140"
+              },
+              {
+                "id": "43249b3e-0dcf-81db-9516-f53f72bf9749",
+                "title": "Pull and tag the top 20 calendar view support tickets",
+                "owner": "Sam Rivera",
+                "due": "2026-03-03",
+                "status": "Not started",
+                "key": "mn_9d4093c7a99b42a05e4e",
+                "source": "https://app.notion.com/p/Product-sync-week-10-43249b3e0dcf81e4b40afd98086a1140"
+              },
+              {
+                "id": "43249b3e-0dcf-81ac-8a7b-dd6c749568ab",
+                "title": "Estimate effort to move the calendar week toggle",
+                "owner": "Marcus Lee",
+                "due": null,
+                "status": "Not started",
+                "key": "mn_dbc8bfa625b27e5071e7",
+                "source": "https://app.notion.com/p/Product-sync-week-10-43249b3e0dcf81e4b40afd98086a1140"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l02",
+      "group": "launch",
+      "title": "Sales pipeline review",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 9.563,
+          "cost_usd": 0.017598,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "l02",
+            "tier": "launch",
+            "run": 1,
+            "run_id": "50a785ca-8ee6-45a8-a98c-91cacc8113fb",
+            "note_url": "https://app.notion.com/p/Pipeline-review-43249b3e0dcf81d180addd56e86060d4",
+            "meeting_date": "2026-02-19",
+            "seeded": {
+              "e1": "43249b3e-0dcf-811d-b00a-c8665a46b344"
+            },
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-81d1-80ad-dd56e86060d4",
+                "url": "https://app.notion.com/p/Pipeline-review-43249b3e0dcf81d180addd56e86060d4",
+                "title": "Pipeline review",
+                "meetingDate": "2026-02-19"
+              },
+              "dataSourceId": "43249b3e-0dcf-81a7-a21e-000bb047906a",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Call Oakview Clinics ops director to check if project is still alive",
+                  "owner": "Sam Park",
+                  "due": "2026-02-23",
+                  "dueText": "Monday",
+                  "quote": "Sam P will call their ops director Monday to see if the project is still alive.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_a921d38d629e4c665ac4",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Schedule Northgate Labs kickoff call",
+                  "owner": "Tom\u00e1s Alvarez",
+                  "due": null,
+                  "dueText": "next week",
+                  "quote": "Tom\u00e1s will schedule their kickoff call for next week",
+                  "agreed": "yes",
+                  "reviewerNote": "The kickoff call itself is for next week; the exact day will be picked with the customer.",
+                  "flags": [],
+                  "key": "mn_b6140294fc9ac3bbf0cd",
+                  "preselected": true
+                },
+                {
+                  "id": "p3",
+                  "title": "Send Elena the list of open deals with discounts over 20%",
+                  "owner": "Sam Park",
+                  "due": "2026-02-23",
+                  "dueText": "by Monday",
+                  "quote": "Sam P to send Elena the list of open deals with discounts over 20% by Monday.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_c52f5660296001afce92",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [
+                {
+                  "quote": "security questionnaire goes out tomorrow as planned, Sam P has it.",
+                  "existingTaskId": "43249b3e-0dcf-811d-b00a-c8665a46b344",
+                  "existingTitle": "Send Brightline the security questionnaire",
+                  "foundBy": "model"
+                }
+              ],
+              "notTasks": [
+                {
+                  "quote": "Northgate Labs signed! 45 seats, starts March 1.",
+                  "kind": "info"
+                },
+                {
+                  "quote": "Elena wants all discounts over 20% to go through her from now on. Agreed.",
+                  "kind": "decision"
+                },
+                {
+                  "quote": "Oakview Clinics: stalled since January.",
+                  "kind": "info"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 428,
+                "outputTokens": 776,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.017597599999999998,
+              "modelMs": 6034,
+              "totalMs": 9563
+            },
+            "approved": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_a921d38d629e4c665ac4",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-818f-b2cf-c17b99f5232a",
+                "url": "https://app.notion.com/p/Call-Oakview-Clinics-ops-director-to-check-if-project-is-still-alive-43249b3e0dcf818fb2cfc17b99f5232a"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_b6140294fc9ac3bbf0cd",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8115-b22e-c15da4804b69",
+                "url": "https://app.notion.com/p/Schedule-Northgate-Labs-kickoff-call-43249b3e0dcf8115b22ec15da4804b69"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_c52f5660296001afce92",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8156-a3bd-d0adf57378c7",
+                "url": "https://app.notion.com/p/Send-Elena-the-list-of-open-deals-with-discounts-over-20-43249b3e0dcf8156a3bdd0adf57378c7"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_a921d38d629e4c665ac4",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-818f-b2cf-c17b99f5232a"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_b6140294fc9ac3bbf0cd",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8115-b22e-c15da4804b69"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_c52f5660296001afce92",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8156-a3bd-d0adf57378c7"
+              }
+            ],
+            "created": 3,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-811d-b00a-c8665a46b344",
+                "title": "Send Brightline the security questionnaire",
+                "owner": "Sam Park",
+                "due": "2026-02-20",
+                "status": "Not started",
+                "key": null,
+                "source": null
+              },
+              {
+                "id": "43249b3e-0dcf-818f-b2cf-c17b99f5232a",
+                "title": "Call Oakview Clinics ops director to check if project is still alive",
+                "owner": "Sam Park",
+                "due": "2026-02-23",
+                "status": "Not started",
+                "key": "mn_a921d38d629e4c665ac4",
+                "source": "https://app.notion.com/p/Pipeline-review-43249b3e0dcf81d180addd56e86060d4"
+              },
+              {
+                "id": "43249b3e-0dcf-8115-b22e-c15da4804b69",
+                "title": "Schedule Northgate Labs kickoff call",
+                "owner": "Tom\u00e1s Alvarez",
+                "due": null,
+                "status": "Not started",
+                "key": "mn_b6140294fc9ac3bbf0cd",
+                "source": "https://app.notion.com/p/Pipeline-review-43249b3e0dcf81d180addd56e86060d4"
+              },
+              {
+                "id": "43249b3e-0dcf-8156-a3bd-d0adf57378c7",
+                "title": "Send Elena the list of open deals with discounts over 20%",
+                "owner": "Sam Park",
+                "due": "2026-02-23",
+                "status": "Not started",
+                "key": "mn_c52f5660296001afce92",
+                "source": "https://app.notion.com/p/Pipeline-review-43249b3e0dcf81d180addd56e86060d4"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l03",
+      "group": "launch",
+      "title": "Incident retrospective",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 11.182,
+          "cost_usd": 0.020062,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "l03",
+            "tier": "launch",
+            "run": 1,
+            "run_id": "d2a96164-6b47-43b7-8e27-d9ac871da493",
+            "note_url": "https://app.notion.com/p/Retro-Feb-12-sync-outage-43249b3e0dcf819faf2cea577994f288",
+            "meeting_date": "2026-02-16",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-819f-af2c-ea577994f288",
+                "url": "https://app.notion.com/p/Retro-Feb-12-sync-outage-43249b3e0dcf819faf2cea577994f288",
+                "title": "Retro: Feb 12 sync outage",
+                "meetingDate": "2026-02-16"
+              },
+              "dataSourceId": "43249b3e-0dcf-8178-ac76-000b6d55f98b",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Move all sync alerts to the #oncall channel",
+                  "owner": "Marcus Lee",
+                  "due": "2026-02-20",
+                  "dueText": "this week, by Friday",
+                  "quote": "Marcus: move all sync alerts to #oncall (this week, by Friday)",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_c17c554066f3e1be20ac",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Add CI config check requiring review for queue settings changes",
+                  "owner": "Wei Chen",
+                  "due": "2026-02-28",
+                  "dueText": "by end of month",
+                  "quote": "Wei: add a config check to CI so queue settings can't be changed without review, by end of month",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_efbb66c89a4cb9e7ba94",
+                  "preselected": true
+                },
+                {
+                  "id": "p3",
+                  "title": "Draft customer-facing incident note for sync outage and send for review",
+                  "owner": "Sam Rivera",
+                  "due": "2026-02-18",
+                  "dueText": "by Wednesday",
+                  "quote": "Sam Rivera: draft the customer-facing incident note and send to Priya for review by Wednesday",
+                  "agreed": "yes",
+                  "reviewerNote": "Priya Shah is the reviewer of the draft; her review is not tracked as a separate task.",
+                  "flags": [],
+                  "key": "mn_f80ee6a214fe86476992",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "Priya: decide whether we offer a credit. Discuss at next sync, no owner action until then.",
+                  "kind": "question"
+                },
+                {
+                  "quote": "rollback took 6 minutes once we found it",
+                  "kind": "done"
+                },
+                {
+                  "quote": "No data loss.",
+                  "kind": "info"
+                },
+                {
+                  "quote": "Alert fired but went to an old channel.",
+                  "kind": "info"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 444,
+                "outputTokens": 896,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.0200616,
+              "modelMs": 7760,
+              "totalMs": 11182
+            },
+            "approved": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_c17c554066f3e1be20ac",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8123-9af0-e7602fe143f1",
+                "url": "https://app.notion.com/p/Move-all-sync-alerts-to-the-oncall-channel-43249b3e0dcf81239af0e7602fe143f1"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_efbb66c89a4cb9e7ba94",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-813d-b3ef-c9c8bd714fc1",
+                "url": "https://app.notion.com/p/Add-CI-config-check-requiring-review-for-queue-settings-changes-43249b3e0dcf813db3efc9c8bd714fc1"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_f80ee6a214fe86476992",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81e8-be94-dd04b9f95f3a",
+                "url": "https://app.notion.com/p/Draft-customer-facing-incident-note-for-sync-outage-and-send-for-review-43249b3e0dcf81e8be94dd04b9f95f3a"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_c17c554066f3e1be20ac",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8123-9af0-e7602fe143f1"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_efbb66c89a4cb9e7ba94",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-813d-b3ef-c9c8bd714fc1"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_f80ee6a214fe86476992",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81e8-be94-dd04b9f95f3a"
+              }
+            ],
+            "created": 3,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-8123-9af0-e7602fe143f1",
+                "title": "Move all sync alerts to the #oncall channel",
+                "owner": "Marcus Lee",
+                "due": "2026-02-20",
+                "status": "Not started",
+                "key": "mn_c17c554066f3e1be20ac",
+                "source": "https://app.notion.com/p/Retro-Feb-12-sync-outage-43249b3e0dcf819faf2cea577994f288"
+              },
+              {
+                "id": "43249b3e-0dcf-813d-b3ef-c9c8bd714fc1",
+                "title": "Add CI config check requiring review for queue settings changes",
+                "owner": "Wei Chen",
+                "due": "2026-02-28",
+                "status": "Not started",
+                "key": "mn_efbb66c89a4cb9e7ba94",
+                "source": "https://app.notion.com/p/Retro-Feb-12-sync-outage-43249b3e0dcf819faf2cea577994f288"
+              },
+              {
+                "id": "43249b3e-0dcf-81e8-be94-dd04b9f95f3a",
+                "title": "Draft customer-facing incident note for sync outage and send for review",
+                "owner": "Sam Rivera",
+                "due": "2026-02-18",
+                "status": "Not started",
+                "key": "mn_f80ee6a214fe86476992",
+                "source": "https://app.notion.com/p/Retro-Feb-12-sync-outage-43249b3e0dcf819faf2cea577994f288"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l04",
+      "group": "launch",
+      "title": "Hiring sync with a candidate decision",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 9.208,
+          "cost_usd": 0.015698,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "l04",
+            "tier": "launch",
+            "run": 1,
+            "run_id": "ff74b8d7-53db-496a-bbd1-c48094351a1f",
+            "note_url": "https://app.notion.com/p/Hiring-sync-43249b3e0dcf810a8a20dc2452dcf3d8",
+            "meeting_date": "2026-03-11",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-810a-8a20-dc2452dcf3d8",
+                "url": "https://app.notion.com/p/Hiring-sync-43249b3e0dcf810a8a20dc2452dcf3d8",
+                "title": "Hiring sync",
+                "meetingDate": "2026-03-11"
+              },
+              "dataSourceId": "43249b3e-0dcf-8152-a659-000b3a659f65",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Send offer letter to designer candidate B",
+                  "owner": "Aisha Bello",
+                  "due": "2026-03-13",
+                  "dueText": "by Friday",
+                  "quote": "Aisha will send the offer letter by Friday.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_52fa9a3b2efd84ec70e5",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Write interview scorecard for support lead role",
+                  "owner": "Sam Rivera",
+                  "due": null,
+                  "dueText": "before then",
+                  "quote": "Sam Rivera will write the interview scorecard before then.",
+                  "agreed": "yes",
+                  "reviewerNote": "Needed before the posting goes live Monday 2026-03-16; set the exact due date.",
+                  "flags": [],
+                  "key": "mn_70e1492e5591e2bdcf1c",
+                  "preselected": true
+                },
+                {
+                  "id": "p3",
+                  "title": "Update the hiring tracker with hiring sync outcomes",
+                  "owner": "Marcus Lee",
+                  "due": null,
+                  "dueText": "after today's meeting",
+                  "quote": "Marcus will update the hiring tracker after today's meeting.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_1dde627514a76e10e05a",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "we're making an offer to candidate B.",
+                  "kind": "decision"
+                },
+                {
+                  "quote": "Support lead role: posting goes live Monday.",
+                  "kind": "info"
+                },
+                {
+                  "quote": "Backend role: on hold until the budget review. No action.",
+                  "kind": "decision"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 283,
+                "outputTokens": 710,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.0156976,
+              "modelMs": 6806,
+              "totalMs": 9208
+            },
+            "approved": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_52fa9a3b2efd84ec70e5",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8129-9076-edf787596990",
+                "url": "https://app.notion.com/p/Send-offer-letter-to-designer-candidate-B-43249b3e0dcf81299076edf787596990"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_70e1492e5591e2bdcf1c",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8121-baee-eb6ba20a04a0",
+                "url": "https://app.notion.com/p/Write-interview-scorecard-for-support-lead-role-43249b3e0dcf8121baeeeb6ba20a04a0"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_1dde627514a76e10e05a",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81a3-9535-c7ad0957d187",
+                "url": "https://app.notion.com/p/Update-the-hiring-tracker-with-hiring-sync-outcomes-43249b3e0dcf81a39535c7ad0957d187"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_52fa9a3b2efd84ec70e5",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8129-9076-edf787596990"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_70e1492e5591e2bdcf1c",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8121-baee-eb6ba20a04a0"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_1dde627514a76e10e05a",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81a3-9535-c7ad0957d187"
+              }
+            ],
+            "created": 3,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-8129-9076-edf787596990",
+                "title": "Send offer letter to designer candidate B",
+                "owner": "Aisha Bello",
+                "due": "2026-03-13",
+                "status": "Not started",
+                "key": "mn_52fa9a3b2efd84ec70e5",
+                "source": "https://app.notion.com/p/Hiring-sync-43249b3e0dcf810a8a20dc2452dcf3d8"
+              },
+              {
+                "id": "43249b3e-0dcf-8121-baee-eb6ba20a04a0",
+                "title": "Write interview scorecard for support lead role",
+                "owner": "Sam Rivera",
+                "due": null,
+                "status": "Not started",
+                "key": "mn_70e1492e5591e2bdcf1c",
+                "source": "https://app.notion.com/p/Hiring-sync-43249b3e0dcf810a8a20dc2452dcf3d8"
+              },
+              {
+                "id": "43249b3e-0dcf-81a3-9535-c7ad0957d187",
+                "title": "Update the hiring tracker with hiring sync outcomes",
+                "owner": "Marcus Lee",
+                "due": null,
+                "status": "Not started",
+                "key": "mn_1dde627514a76e10e05a",
+                "source": "https://app.notion.com/p/Hiring-sync-43249b3e0dcf810a8a20dc2452dcf3d8"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l05",
+      "group": "launch",
+      "title": "Launch plan for a feature",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 13.612,
+          "cost_usd": 0.025162,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "l05",
+            "tier": "launch",
+            "run": 1,
+            "run_id": "d48c35cb-ff5c-40ea-bcce-bb99c567f036",
+            "note_url": "https://app.notion.com/p/Shared-calendars-launch-plan-43249b3e0dcf819689cbc78e1f559c9c",
+            "meeting_date": "2026-03-16",
+            "seeded": {
+              "e1": "43249b3e-0dcf-814f-bfa3-ec0bca4164bc"
+            },
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-8196-89cb-c78e1f559c9c",
+                "url": "https://app.notion.com/p/Shared-calendars-launch-plan-43249b3e0dcf819689cbc78e1f559c9c",
+                "title": "Shared calendars launch plan",
+                "meetingDate": "2026-03-16"
+              },
+              "dataSourceId": "43249b3e-0dcf-814d-87af-000b401e14c7",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Write the shared calendars launch blog post and send draft to Priya",
+                  "owner": "Jordan Blake",
+                  "due": "2026-03-19",
+                  "dueText": "by Thursday",
+                  "quote": "Jordan will also write the launch blog post, draft to Priya by Thursday.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_ab4eeab8f90de01b37dd",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Schedule the shared calendars launch email to all admins",
+                  "owner": "Jordan Blake",
+                  "due": null,
+                  "dueText": "goes out launch day",
+                  "quote": "Email to all admins goes out launch day; Jordan to schedule it.",
+                  "agreed": "yes",
+                  "reviewerNote": "The email sends on launch day (2026-03-24), so scheduling must be done before then; the note gives no exact scheduling deadline.",
+                  "flags": [],
+                  "key": "mn_f18b037095f523b0a720",
+                  "preselected": true
+                },
+                {
+                  "id": "p3",
+                  "title": "Write the help center article for shared calendars",
+                  "owner": "Priya Shah",
+                  "due": "2026-03-20",
+                  "dueText": "by Friday",
+                  "quote": "Priya to write the help center article by Friday.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_c13fe5976601d08c0124",
+                  "preselected": true
+                },
+                {
+                  "id": "p4",
+                  "title": "Flip the shared calendars feature flag to 100% on launch morning",
+                  "owner": "Wei Chen",
+                  "due": "2026-03-24",
+                  "dueText": "launch morning",
+                  "quote": "Wei owns the flag flip.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_d0b5311018b945eefb0c",
+                  "preselected": true
+                },
+                {
+                  "id": "p5",
+                  "title": "Run a 30-minute shared calendars training for the support team",
+                  "owner": "Sam Rivera",
+                  "due": "2026-03-23",
+                  "dueText": "Monday the 23rd",
+                  "quote": "Sam Rivera will run a 30-minute training for the support team on Monday the 23rd.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_2588e1671c370ae5ece4",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [
+                {
+                  "quote": "Jordan is recording the demo video (already on the board, due Friday).",
+                  "existingTaskId": "43249b3e-0dcf-814f-bfa3-ec0bca4164bc",
+                  "existingTitle": "Record shared calendars demo video",
+                  "foundBy": "model"
+                }
+              ],
+              "notTasks": [
+                {
+                  "quote": "Decided: no press release for this one.",
+                  "kind": "decision"
+                },
+                {
+                  "quote": "Launch date: Tuesday March 24.",
+                  "kind": "info"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 414,
+                "outputTokens": 1157,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.0251616,
+              "modelMs": 8847,
+              "totalMs": 13612
+            },
+            "approved": [
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_ab4eeab8f90de01b37dd",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81cd-9c76-d0a94e5fd7f5",
+                "url": "https://app.notion.com/p/Write-the-shared-calendars-launch-blog-post-and-send-draft-to-Priya-43249b3e0dcf81cd9c76d0a94e5fd7f5"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_f18b037095f523b0a720",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81a5-b4e4-e735ffee9287",
+                "url": "https://app.notion.com/p/Schedule-the-shared-calendars-launch-email-to-all-admins-43249b3e0dcf81a5b4e4e735ffee9287"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_c13fe5976601d08c0124",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81c6-9d5a-f9d1d838f5b1",
+                "url": "https://app.notion.com/p/Write-the-help-center-article-for-shared-calendars-43249b3e0dcf81c69d5af9d1d838f5b1"
+              },
+              {
+                "taskId": "p4",
+                "key": "mn_d0b5311018b945eefb0c",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8156-8d18-f70b8d4fdf79",
+                "url": "https://app.notion.com/p/Flip-the-shared-calendars-feature-flag-to-100-on-launch-morning-43249b3e0dcf81568d18f70b8d4fdf79"
+              },
+              {
+                "taskId": "p5",
+                "key": "mn_2588e1671c370ae5ece4",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-817c-a46c-d58004ee30b8",
+                "url": "https://app.notion.com/p/Run-a-30-minute-shared-calendars-training-for-the-support-team-43249b3e0dcf817ca46cd58004ee30b8"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_ab4eeab8f90de01b37dd",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81cd-9c76-d0a94e5fd7f5"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_f18b037095f523b0a720",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81a5-b4e4-e735ffee9287"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_c13fe5976601d08c0124",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81c6-9d5a-f9d1d838f5b1"
+              },
+              {
+                "taskId": "p4",
+                "key": "mn_d0b5311018b945eefb0c",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8156-8d18-f70b8d4fdf79"
+              },
+              {
+                "taskId": "p5",
+                "key": "mn_2588e1671c370ae5ece4",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-817c-a46c-d58004ee30b8"
+              }
+            ],
+            "created": 5,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-814f-bfa3-ec0bca4164bc",
+                "title": "Record shared calendars demo video",
+                "owner": "Jordan Blake",
+                "due": "2026-03-20",
+                "status": "Not started",
+                "key": null,
+                "source": null
+              },
+              {
+                "id": "43249b3e-0dcf-81cd-9c76-d0a94e5fd7f5",
+                "title": "Write the shared calendars launch blog post and send draft to Priya",
+                "owner": "Jordan Blake",
+                "due": "2026-03-19",
+                "status": "Not started",
+                "key": "mn_ab4eeab8f90de01b37dd",
+                "source": "https://app.notion.com/p/Shared-calendars-launch-plan-43249b3e0dcf819689cbc78e1f559c9c"
+              },
+              {
+                "id": "43249b3e-0dcf-81a5-b4e4-e735ffee9287",
+                "title": "Schedule the shared calendars launch email to all admins",
+                "owner": "Jordan Blake",
+                "due": null,
+                "status": "Not started",
+                "key": "mn_f18b037095f523b0a720",
+                "source": "https://app.notion.com/p/Shared-calendars-launch-plan-43249b3e0dcf819689cbc78e1f559c9c"
+              },
+              {
+                "id": "43249b3e-0dcf-81c6-9d5a-f9d1d838f5b1",
+                "title": "Write the help center article for shared calendars",
+                "owner": "Priya Shah",
+                "due": "2026-03-20",
+                "status": "Not started",
+                "key": "mn_c13fe5976601d08c0124",
+                "source": "https://app.notion.com/p/Shared-calendars-launch-plan-43249b3e0dcf819689cbc78e1f559c9c"
+              },
+              {
+                "id": "43249b3e-0dcf-8156-8d18-f70b8d4fdf79",
+                "title": "Flip the shared calendars feature flag to 100% on launch morning",
+                "owner": "Wei Chen",
+                "due": "2026-03-24",
+                "status": "Not started",
+                "key": "mn_d0b5311018b945eefb0c",
+                "source": "https://app.notion.com/p/Shared-calendars-launch-plan-43249b3e0dcf819689cbc78e1f559c9c"
+              },
+              {
+                "id": "43249b3e-0dcf-817c-a46c-d58004ee30b8",
+                "title": "Run a 30-minute shared calendars training for the support team",
+                "owner": "Sam Rivera",
+                "due": "2026-03-23",
+                "status": "Not started",
+                "key": "mn_2588e1671c370ae5ece4",
+                "source": "https://app.notion.com/p/Shared-calendars-launch-plan-43249b3e0dcf819689cbc78e1f559c9c"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l06",
+      "group": "launch",
+      "title": "One-on-one",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 7.942,
+          "cost_usd": 0.011794,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "l06",
+            "tier": "launch",
+            "run": 1,
+            "run_id": "99a5d081-5e85-45be-a906-ffdc20c405d1",
+            "note_url": "https://app.notion.com/p/Priya-Marcus-1-1-43249b3e0dcf8168a208c2a663be2300",
+            "meeting_date": "2026-02-26",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-8168-a208-c2a663be2300",
+                "url": "https://app.notion.com/p/Priya-Marcus-1-1-43249b3e0dcf8168a208c2a663be2300",
+                "title": "Priya / Marcus 1:1",
+                "meetingDate": "2026-02-26"
+              },
+              "dataSourceId": "43249b3e-0dcf-813a-8d2b-000b2f69e857",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Ask Wei whether he can take over the sync rewrite design doc",
+                  "owner": "Marcus Lee",
+                  "due": "2026-03-02",
+                  "dueText": "on Monday",
+                  "quote": "Marcus will ask Wei on Monday if he can take the design doc.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_59e28103be3e097c0fab",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Schedule a meeting with Elena to take over the API pricing discussion",
+                  "owner": "Priya Shah",
+                  "due": null,
+                  "dueText": "next week",
+                  "quote": "she'll set up time with Elena for next week",
+                  "agreed": "yes",
+                  "reviewerNote": "'Next week' may refer to when the meeting happens rather than when it gets scheduled.",
+                  "flags": [],
+                  "key": "mn_33ea4bac86f9222e956d",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "Talked about handing the sync rewrite design doc to Wei.",
+                  "kind": "idea"
+                },
+                {
+                  "quote": "Marcus is feeling stretched with on-call plus the sync rewrite.",
+                  "kind": "info"
+                },
+                {
+                  "quote": "No action yet, revisit next month.",
+                  "kind": "other"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 317,
+                "outputTokens": 508,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.0117936,
+              "modelMs": 4159,
+              "totalMs": 7942
+            },
+            "approved": [
+              "p1",
+              "p2"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_59e28103be3e097c0fab",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8116-b322-caff6b924046",
+                "url": "https://app.notion.com/p/Ask-Wei-whether-he-can-take-over-the-sync-rewrite-design-doc-43249b3e0dcf8116b322caff6b924046"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_33ea4bac86f9222e956d",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81cb-8fbb-ffc5220b69d3",
+                "url": "https://app.notion.com/p/Schedule-a-meeting-with-Elena-to-take-over-the-API-pricing-discussion-43249b3e0dcf81cb8fbbffc5220b69d3"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_59e28103be3e097c0fab",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8116-b322-caff6b924046"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_33ea4bac86f9222e956d",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81cb-8fbb-ffc5220b69d3"
+              }
+            ],
+            "created": 2,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-8116-b322-caff6b924046",
+                "title": "Ask Wei whether he can take over the sync rewrite design doc",
+                "owner": "Marcus Lee",
+                "due": "2026-03-02",
+                "status": "Not started",
+                "key": "mn_59e28103be3e097c0fab",
+                "source": "https://app.notion.com/p/Priya-Marcus-1-1-43249b3e0dcf8168a208c2a663be2300"
+              },
+              {
+                "id": "43249b3e-0dcf-81cb-8fbb-ffc5220b69d3",
+                "title": "Schedule a meeting with Elena to take over the API pricing discussion",
+                "owner": "Priya Shah",
+                "due": null,
+                "status": "Not started",
+                "key": "mn_33ea4bac86f9222e956d",
+                "source": "https://app.notion.com/p/Priya-Marcus-1-1-43249b3e0dcf8168a208c2a663be2300"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l07",
+      "group": "launch",
+      "title": "Board meeting prep",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 11.691,
+          "cost_usd": 0.020822,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "l07",
+            "tier": "launch",
+            "run": 1,
+            "run_id": "a4754b9d-d0fc-4a6b-9009-8d44f74a0cc7",
+            "note_url": "https://app.notion.com/p/Board-prep-43249b3e0dcf8123a107d81835684885",
+            "meeting_date": "2026-03-05",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-8123-a107-d81835684885",
+                "url": "https://app.notion.com/p/Board-prep-43249b3e0dcf8123a107d81835684885",
+                "title": "Board prep",
+                "meetingDate": "2026-03-05"
+              },
+              "dataSourceId": "43249b3e-0dcf-817c-8c58-000be7481a73",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Send final Q4 numbers and runway for board prep",
+                  "owner": "Elena Ruiz",
+                  "due": "2026-03-09",
+                  "dueText": "by Monday",
+                  "quote": "Elena to send final Q4 numbers and runway by Monday.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_9e911f5976bb6d81ff7f",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Prepare board deck draft for internal review",
+                  "owner": "Priya Shah",
+                  "due": "2026-03-13",
+                  "dueText": "by Friday the 13th",
+                  "quote": "Priya to have the deck draft ready by Friday the 13th for internal review.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_494b41ced54a2695ebad",
+                  "preselected": true
+                },
+                {
+                  "id": "p3",
+                  "title": "Write one-page engineering update for the board meeting",
+                  "owner": "Marcus Lee",
+                  "due": "2026-03-12",
+                  "dueText": "by the 12th",
+                  "quote": "Marcus to write the one-page engineering update by the 12th.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_f6301eafd571a643b32d",
+                  "preselected": true
+                },
+                {
+                  "id": "p4",
+                  "title": "Book room and send invite for the board deck dry run",
+                  "owner": "Aisha Bello",
+                  "due": null,
+                  "dueText": "this week",
+                  "quote": "Aisha will book the room and send the invite this week",
+                  "agreed": "yes",
+                  "reviewerNote": "\"This week\" probably means by Friday 2026-03-06; confirm the date.",
+                  "flags": [],
+                  "key": "mn_c6e4e35aa24762888d6e",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "board meeting is Thursday March 19",
+                  "kind": "info"
+                },
+                {
+                  "quote": "Deck owner: Priya.",
+                  "kind": "decision"
+                },
+                {
+                  "quote": "We'll do a dry run on the 17th",
+                  "kind": "decision"
+                },
+                {
+                  "quote": "Topics agreed: growth, hiring plan, and the sync rewrite.",
+                  "kind": "decision"
+                },
+                {
+                  "quote": "Pricing is not on the agenda.",
+                  "kind": "decision"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 329,
+                "outputTokens": 957,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.0208216,
+              "modelMs": 7535,
+              "totalMs": 11691
+            },
+            "approved": [
+              "p1",
+              "p2",
+              "p3",
+              "p4"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_9e911f5976bb6d81ff7f",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-819f-8566-d58fe7613ff0",
+                "url": "https://app.notion.com/p/Send-final-Q4-numbers-and-runway-for-board-prep-43249b3e0dcf819f8566d58fe7613ff0"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_494b41ced54a2695ebad",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81ec-bcfb-d86f584ca26c",
+                "url": "https://app.notion.com/p/Prepare-board-deck-draft-for-internal-review-43249b3e0dcf81ecbcfbd86f584ca26c"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_f6301eafd571a643b32d",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8156-af72-cc4ac3583779",
+                "url": "https://app.notion.com/p/Write-one-page-engineering-update-for-the-board-meeting-43249b3e0dcf8156af72cc4ac3583779"
+              },
+              {
+                "taskId": "p4",
+                "key": "mn_c6e4e35aa24762888d6e",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8116-aa21-fd5c8e05b642",
+                "url": "https://app.notion.com/p/Book-room-and-send-invite-for-the-board-deck-dry-run-43249b3e0dcf8116aa21fd5c8e05b642"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_9e911f5976bb6d81ff7f",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-819f-8566-d58fe7613ff0"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_494b41ced54a2695ebad",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81ec-bcfb-d86f584ca26c"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_f6301eafd571a643b32d",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8156-af72-cc4ac3583779"
+              },
+              {
+                "taskId": "p4",
+                "key": "mn_c6e4e35aa24762888d6e",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8116-aa21-fd5c8e05b642"
+              }
+            ],
+            "created": 4,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-819f-8566-d58fe7613ff0",
+                "title": "Send final Q4 numbers and runway for board prep",
+                "owner": "Elena Ruiz",
+                "due": "2026-03-09",
+                "status": "Not started",
+                "key": "mn_9e911f5976bb6d81ff7f",
+                "source": "https://app.notion.com/p/Board-prep-43249b3e0dcf8123a107d81835684885"
+              },
+              {
+                "id": "43249b3e-0dcf-81ec-bcfb-d86f584ca26c",
+                "title": "Prepare board deck draft for internal review",
+                "owner": "Priya Shah",
+                "due": "2026-03-13",
+                "status": "Not started",
+                "key": "mn_494b41ced54a2695ebad",
+                "source": "https://app.notion.com/p/Board-prep-43249b3e0dcf8123a107d81835684885"
+              },
+              {
+                "id": "43249b3e-0dcf-8156-af72-cc4ac3583779",
+                "title": "Write one-page engineering update for the board meeting",
+                "owner": "Marcus Lee",
+                "due": "2026-03-12",
+                "status": "Not started",
+                "key": "mn_f6301eafd571a643b32d",
+                "source": "https://app.notion.com/p/Board-prep-43249b3e0dcf8123a107d81835684885"
+              },
+              {
+                "id": "43249b3e-0dcf-8116-aa21-fd5c8e05b642",
+                "title": "Book room and send invite for the board deck dry run",
+                "owner": "Aisha Bello",
+                "due": null,
+                "status": "Not started",
+                "key": "mn_c6e4e35aa24762888d6e",
+                "source": "https://app.notion.com/p/Board-prep-43249b3e0dcf8123a107d81835684885"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l08",
+      "group": "launch",
+      "title": "Customer business review prep",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 9.672,
+          "cost_usd": 0.018514,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "l08",
+            "tier": "launch",
+            "run": 1,
+            "run_id": "fb2a62e8-3c16-413e-b992-9625a2a174ae",
+            "note_url": "https://app.notion.com/p/Oakview-QBR-prep-43249b3e0dcf816f8e59f388472fec08",
+            "meeting_date": "2026-02-23",
+            "seeded": {
+              "e1": "43249b3e-0dcf-8129-a0c2-e994b48bc8f3",
+              "e2": "43249b3e-0dcf-814b-b392-cca939805243"
+            },
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-816f-8e59-f388472fec08",
+                "url": "https://app.notion.com/p/Oakview-QBR-prep-43249b3e0dcf816f8e59f388472fec08",
+                "title": "Oakview QBR prep",
+                "meetingDate": "2026-02-23"
+              },
+              "dataSourceId": "43249b3e-0dcf-81e5-a5b5-000bd409fc19",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Email Oakview's admin to ask about the December usage dip",
+                  "owner": "Tom\u00e1s Alvarez",
+                  "due": null,
+                  "dueText": "this week",
+                  "quote": "Tom\u00e1s will email their admin this week to ask about the December dip.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_156619a563fd41746105",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Prepare two Oakview renewal options (flat and 10% uplift) for the QBR",
+                  "owner": "Sam Park",
+                  "due": "2026-02-27",
+                  "dueText": "by Feb 27",
+                  "quote": "He'll prepare two renewal options (flat and 10% uplift) for the QBR by Feb 27.",
+                  "agreed": "yes",
+                  "reviewerNote": "This differs from the existing 'Update Oakview renewal forecast' task, so it is proposed as a new task.",
+                  "flags": [],
+                  "key": "mn_6516adfa35c052e4b627",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [
+                {
+                  "quote": "Tom\u00e1s is pulling the Q4 usage report, due Wednesday.",
+                  "existingTaskId": "43249b3e-0dcf-8129-a0c2-e994b48bc8f3",
+                  "existingTitle": "Pull Oakview usage report for Q4",
+                  "foundBy": "model"
+                }
+              ],
+              "notTasks": [
+                {
+                  "quote": "Usage dropped 18% in December",
+                  "kind": "info"
+                },
+                {
+                  "quote": "renewal is in May",
+                  "kind": "info"
+                },
+                {
+                  "quote": "Dana offered to make the QBR slides look nicer. Tom\u00e1s said thanks but he'll use the standard template.",
+                  "kind": "decision"
+                },
+                {
+                  "quote": "QBR is March 3",
+                  "kind": "info"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 477,
+                "outputTokens": 812,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.018513599999999998,
+              "modelMs": 6525,
+              "totalMs": 9672
+            },
+            "approved": [
+              "p1",
+              "p2"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_156619a563fd41746105",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81b3-8760-fb92f4530fe5",
+                "url": "https://app.notion.com/p/Email-Oakview-s-admin-to-ask-about-the-December-usage-dip-43249b3e0dcf81b38760fb92f4530fe5"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_6516adfa35c052e4b627",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-819f-9198-de2563727e28",
+                "url": "https://app.notion.com/p/Prepare-two-Oakview-renewal-options-flat-and-10-uplift-for-the-QBR-43249b3e0dcf819f9198de2563727e28"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_156619a563fd41746105",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81b3-8760-fb92f4530fe5"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_6516adfa35c052e4b627",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-819f-9198-de2563727e28"
+              }
+            ],
+            "created": 2,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-8129-a0c2-e994b48bc8f3",
+                "title": "Pull Oakview usage report for Q4",
+                "owner": "Tom\u00e1s Alvarez",
+                "due": "2026-02-25",
+                "status": "Not started",
+                "key": null,
+                "source": null
+              },
+              {
+                "id": "43249b3e-0dcf-814b-b392-cca939805243",
+                "title": "Update Oakview renewal forecast",
+                "owner": "Sam Park",
+                "due": null,
+                "status": "Not started",
+                "key": null,
+                "source": null
+              },
+              {
+                "id": "43249b3e-0dcf-81b3-8760-fb92f4530fe5",
+                "title": "Email Oakview's admin to ask about the December usage dip",
+                "owner": "Tom\u00e1s Alvarez",
+                "due": null,
+                "status": "Not started",
+                "key": "mn_156619a563fd41746105",
+                "source": "https://app.notion.com/p/Oakview-QBR-prep-43249b3e0dcf816f8e59f388472fec08"
+              },
+              {
+                "id": "43249b3e-0dcf-819f-9198-de2563727e28",
+                "title": "Prepare two Oakview renewal options (flat and 10% uplift) for the QBR",
+                "owner": "Sam Park",
+                "due": "2026-02-27",
+                "status": "Not started",
+                "key": "mn_6516adfa35c052e4b627",
+                "source": "https://app.notion.com/p/Oakview-QBR-prep-43249b3e0dcf816f8e59f388472fec08"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l09",
+      "group": "launch",
+      "title": "Sprint planning",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 12.939,
+          "cost_usd": 0.022498,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "l09",
+            "tier": "launch",
+            "run": 1,
+            "run_id": "d2969bd5-7ee1-42c0-a487-ad61fdeac0f8",
+            "note_url": "https://app.notion.com/p/Sprint-14-planning-43249b3e0dcf81ea9e25c249825eb2ac",
+            "meeting_date": "2026-03-09",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-81ea-9e25-c249825eb2ac",
+                "url": "https://app.notion.com/p/Sprint-14-planning-43249b3e0dcf81ea9e25c249825eb2ac",
+                "title": "Sprint 14 planning",
+                "meetingDate": "2026-03-09"
+              },
+              "dataSourceId": "43249b3e-0dcf-812d-8db8-000b6cf84f16",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Build permissions model for shared calendars",
+                  "owner": "Wei Chen",
+                  "due": "2026-03-20",
+                  "dueText": "Mar 9 - Mar 20",
+                  "quote": "Wei: permissions model for shared calendars",
+                  "agreed": "yes",
+                  "reviewerNote": "Due date is the sprint end; the note gives no item-specific date.",
+                  "flags": [],
+                  "key": "mn_f8b2412aae63629f2ed4",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Build invite flow backend for shared calendars",
+                  "owner": "Marcus Lee",
+                  "due": "2026-03-20",
+                  "dueText": "Mar 9 - Mar 20",
+                  "quote": "Marcus: invite flow backend",
+                  "agreed": "yes",
+                  "reviewerNote": "Due date is the sprint end; the note gives no item-specific date.",
+                  "flags": [],
+                  "key": "mn_0639ef7a25b495f6dcf0",
+                  "preselected": true
+                },
+                {
+                  "id": "p3",
+                  "title": "Design empty states and invite email for shared calendars",
+                  "owner": "Dana Ortiz",
+                  "due": "2026-03-20",
+                  "dueText": "Mar 9 - Mar 20",
+                  "quote": "Dana: empty states and invite email design",
+                  "agreed": "yes",
+                  "reviewerNote": "Due date is the sprint end; the note gives no item-specific date.",
+                  "flags": [],
+                  "key": "mn_8023f7cd1c7f2873bd5e",
+                  "preselected": true
+                },
+                {
+                  "id": "p4",
+                  "title": "Build calendar color picker",
+                  "owner": "Wei Chen",
+                  "due": null,
+                  "dueText": null,
+                  "quote": "Wei: calendar color picker, only if permissions land early",
+                  "agreed": "unclear",
+                  "reviewerNote": "Stretch goal, only if the permissions work lands early.",
+                  "flags": [
+                    "not_clearly_agreed"
+                  ],
+                  "key": "mn_895e08ba6456a93c6f71",
+                  "preselected": false
+                },
+                {
+                  "id": "p5",
+                  "title": "Update sprint board with Sprint 14 committed items",
+                  "owner": "Marcus Lee",
+                  "due": "2026-03-09",
+                  "dueText": "by end of day today",
+                  "quote": "Marcus will update the sprint board with these by end of day today.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_0fea5d9de9da8ad541f5",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "Goal: shared calendars ready for launch.",
+                  "kind": "info"
+                },
+                {
+                  "quote": "Not this sprint: mobile push notifications.",
+                  "kind": "decision"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 308,
+                "outputTokens": 1045,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.0224976,
+              "modelMs": 8280,
+              "totalMs": 12939
+            },
+            "approved": [
+              "p1",
+              "p2",
+              "p3",
+              "p5"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_f8b2412aae63629f2ed4",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8169-855f-ca00a1557cf0",
+                "url": "https://app.notion.com/p/Build-permissions-model-for-shared-calendars-43249b3e0dcf8169855fca00a1557cf0"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_0639ef7a25b495f6dcf0",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-812a-acba-d6330e7178db",
+                "url": "https://app.notion.com/p/Build-invite-flow-backend-for-shared-calendars-43249b3e0dcf812aacbad6330e7178db"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_8023f7cd1c7f2873bd5e",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8151-b58b-e5590f3070ab",
+                "url": "https://app.notion.com/p/Design-empty-states-and-invite-email-for-shared-calendars-43249b3e0dcf8151b58be5590f3070ab"
+              },
+              {
+                "taskId": "p5",
+                "key": "mn_0fea5d9de9da8ad541f5",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-812c-a8dc-d6bbe51d50fe",
+                "url": "https://app.notion.com/p/Update-sprint-board-with-Sprint-14-committed-items-43249b3e0dcf812ca8dcd6bbe51d50fe"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_f8b2412aae63629f2ed4",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8169-855f-ca00a1557cf0"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_0639ef7a25b495f6dcf0",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-812a-acba-d6330e7178db"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_8023f7cd1c7f2873bd5e",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8151-b58b-e5590f3070ab"
+              },
+              {
+                "taskId": "p5",
+                "key": "mn_0fea5d9de9da8ad541f5",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-812c-a8dc-d6bbe51d50fe"
+              }
+            ],
+            "created": 4,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-8169-855f-ca00a1557cf0",
+                "title": "Build permissions model for shared calendars",
+                "owner": "Wei Chen",
+                "due": "2026-03-20",
+                "status": "Not started",
+                "key": "mn_f8b2412aae63629f2ed4",
+                "source": "https://app.notion.com/p/Sprint-14-planning-43249b3e0dcf81ea9e25c249825eb2ac"
+              },
+              {
+                "id": "43249b3e-0dcf-812a-acba-d6330e7178db",
+                "title": "Build invite flow backend for shared calendars",
+                "owner": "Marcus Lee",
+                "due": "2026-03-20",
+                "status": "Not started",
+                "key": "mn_0639ef7a25b495f6dcf0",
+                "source": "https://app.notion.com/p/Sprint-14-planning-43249b3e0dcf81ea9e25c249825eb2ac"
+              },
+              {
+                "id": "43249b3e-0dcf-8151-b58b-e5590f3070ab",
+                "title": "Design empty states and invite email for shared calendars",
+                "owner": "Dana Ortiz",
+                "due": "2026-03-20",
+                "status": "Not started",
+                "key": "mn_8023f7cd1c7f2873bd5e",
+                "source": "https://app.notion.com/p/Sprint-14-planning-43249b3e0dcf81ea9e25c249825eb2ac"
+              },
+              {
+                "id": "43249b3e-0dcf-812c-a8dc-d6bbe51d50fe",
+                "title": "Update sprint board with Sprint 14 committed items",
+                "owner": "Marcus Lee",
+                "due": "2026-03-09",
+                "status": "Not started",
+                "key": "mn_0fea5d9de9da8ad541f5",
+                "source": "https://app.notion.com/p/Sprint-14-planning-43249b3e0dcf81ea9e25c249825eb2ac"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l10",
+      "group": "launch",
+      "title": "Month-end finance close",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 7.269,
+          "cost_usd": 0.012182,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "l10",
+            "tier": "launch",
+            "run": 1,
+            "run_id": "20a821c7-8cea-49db-8768-63757d24310b",
+            "note_url": "https://app.notion.com/p/February-close-43249b3e0dcf81839abef8ab8f09baf6",
+            "meeting_date": "2026-02-27",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-8183-9abe-f8ab8f09baf6",
+                "url": "https://app.notion.com/p/February-close-43249b3e0dcf81839abef8ab8f09baf6",
+                "title": "February close",
+                "meetingDate": "2026-02-27"
+              },
+              "dataSourceId": "43249b3e-0dcf-81e3-9d0d-000b433e4b5e",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Reconcile the Stripe payouts for February close",
+                  "owner": "Elena Ruiz",
+                  "due": "2026-03-04",
+                  "dueText": "by Wednesday",
+                  "quote": "Elena will reconcile the Stripe payouts by Wednesday.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_748e8e552415f7c84b31",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Chase the last three outstanding contractor invoices",
+                  "owner": "Aisha Bello",
+                  "due": "2026-03-02",
+                  "dueText": "Monday",
+                  "quote": "She'll chase them Monday.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_d39d6d178bbc64ac1d3f",
+                  "preselected": true
+                },
+                {
+                  "id": "p3",
+                  "title": "Book the accrual for the offsite deposit",
+                  "owner": "Elena Ruiz",
+                  "due": null,
+                  "dueText": null,
+                  "quote": "Accrual for the offsite deposit: Elena to book it.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_d5f4bbe802a577625d24",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "The audit firm confirmed fieldwork starts April 6. FYI only.",
+                  "kind": "info"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 264,
+                "outputTokens": 538,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.0121816,
+              "modelMs": 4021,
+              "totalMs": 7269
+            },
+            "approved": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_748e8e552415f7c84b31",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8190-b71d-d460224205b9",
+                "url": "https://app.notion.com/p/Reconcile-the-Stripe-payouts-for-February-close-43249b3e0dcf8190b71dd460224205b9"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_d39d6d178bbc64ac1d3f",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81ec-b23b-dd421c83aa4f",
+                "url": "https://app.notion.com/p/Chase-the-last-three-outstanding-contractor-invoices-43249b3e0dcf81ecb23bdd421c83aa4f"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_d5f4bbe802a577625d24",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81cf-9b7e-c83d49776d9c",
+                "url": "https://app.notion.com/p/Book-the-accrual-for-the-offsite-deposit-43249b3e0dcf81cf9b7ec83d49776d9c"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_748e8e552415f7c84b31",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8190-b71d-d460224205b9"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_d39d6d178bbc64ac1d3f",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81ec-b23b-dd421c83aa4f"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_d5f4bbe802a577625d24",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81cf-9b7e-c83d49776d9c"
+              }
+            ],
+            "created": 3,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-8190-b71d-d460224205b9",
+                "title": "Reconcile the Stripe payouts for February close",
+                "owner": "Elena Ruiz",
+                "due": "2026-03-04",
+                "status": "Not started",
+                "key": "mn_748e8e552415f7c84b31",
+                "source": "https://app.notion.com/p/February-close-43249b3e0dcf81839abef8ab8f09baf6"
+              },
+              {
+                "id": "43249b3e-0dcf-81ec-b23b-dd421c83aa4f",
+                "title": "Chase the last three outstanding contractor invoices",
+                "owner": "Aisha Bello",
+                "due": "2026-03-02",
+                "status": "Not started",
+                "key": "mn_d39d6d178bbc64ac1d3f",
+                "source": "https://app.notion.com/p/February-close-43249b3e0dcf81839abef8ab8f09baf6"
+              },
+              {
+                "id": "43249b3e-0dcf-81cf-9b7e-c83d49776d9c",
+                "title": "Book the accrual for the offsite deposit",
+                "owner": "Elena Ruiz",
+                "due": null,
+                "status": "Not started",
+                "key": "mn_d5f4bbe802a577625d24",
+                "source": "https://app.notion.com/p/February-close-43249b3e0dcf81839abef8ab8f09baf6"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l11",
+      "group": "launch",
+      "title": "Team offsite planning",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 8.753,
+          "cost_usd": 0.015874,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "l11",
+            "tier": "launch",
+            "run": 1,
+            "run_id": "756ca80f-b4d1-4839-9caa-c19156b8ab3e",
+            "note_url": "https://app.notion.com/p/Offsite-planning-43249b3e0dcf8158bbb2e0a963e64788",
+            "meeting_date": "2026-03-04",
+            "seeded": {
+              "e1": "43249b3e-0dcf-81ef-96b8-f8f930aeb794"
+            },
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-8158-bbb2-e0a963e64788",
+                "url": "https://app.notion.com/p/Offsite-planning-43249b3e0dcf8158bbb2e0a963e64788",
+                "title": "Offsite planning",
+                "meetingDate": "2026-03-04"
+              },
+              "dataSourceId": "43249b3e-0dcf-81f5-b14f-000bccd83d6c",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Draft the offsite agenda",
+                  "owner": "Priya Shah",
+                  "due": "2026-03-13",
+                  "dueText": "due March 13",
+                  "quote": "Priya owns the draft, due March 13.",
+                  "agreed": "yes",
+                  "reviewerNote": "Priya and Marcus Lee are drafting it together; Priya owns the draft.",
+                  "flags": [],
+                  "key": "mn_463fc86596af0e80b3a9",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Send the travel policy reminder for the offsite",
+                  "owner": "Aisha Bello",
+                  "due": "2026-03-06",
+                  "dueText": "Friday",
+                  "quote": "Aisha will send the travel policy reminder Friday.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_a2bd81c52ff64cf5019d",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [
+                {
+                  "quote": "she'll book one this week (already on her list)",
+                  "existingTaskId": "43249b3e-0dcf-81ef-96b8-f8f930aeb794",
+                  "existingTitle": "Book offsite venue",
+                  "foundBy": "model"
+                }
+              ],
+              "notTasks": [
+                {
+                  "quote": "Dates locked: April 15-16.",
+                  "kind": "decision"
+                },
+                {
+                  "quote": "Travel: everyone books their own.",
+                  "kind": "decision"
+                },
+                {
+                  "quote": "approved by Elena last week",
+                  "kind": "done"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 347,
+                "outputTokens": 706,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.0158736,
+              "modelMs": 5371,
+              "totalMs": 8753
+            },
+            "approved": [
+              "p1",
+              "p2"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_463fc86596af0e80b3a9",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81a4-8e2c-f97e1a5948e3",
+                "url": "https://app.notion.com/p/Draft-the-offsite-agenda-43249b3e0dcf81a48e2cf97e1a5948e3"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_a2bd81c52ff64cf5019d",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81bf-89f5-e7a608ff657d",
+                "url": "https://app.notion.com/p/Send-the-travel-policy-reminder-for-the-offsite-43249b3e0dcf81bf89f5e7a608ff657d"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_463fc86596af0e80b3a9",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81a4-8e2c-f97e1a5948e3"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_a2bd81c52ff64cf5019d",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81bf-89f5-e7a608ff657d"
+              }
+            ],
+            "created": 2,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-81ef-96b8-f8f930aeb794",
+                "title": "Book offsite venue",
+                "owner": "Aisha Bello",
+                "due": null,
+                "status": "Not started",
+                "key": null,
+                "source": null
+              },
+              {
+                "id": "43249b3e-0dcf-81a4-8e2c-f97e1a5948e3",
+                "title": "Draft the offsite agenda",
+                "owner": "Priya Shah",
+                "due": "2026-03-13",
+                "status": "Not started",
+                "key": "mn_463fc86596af0e80b3a9",
+                "source": "https://app.notion.com/p/Offsite-planning-43249b3e0dcf8158bbb2e0a963e64788"
+              },
+              {
+                "id": "43249b3e-0dcf-81bf-89f5-e7a608ff657d",
+                "title": "Send the travel policy reminder for the offsite",
+                "owner": "Aisha Bello",
+                "due": "2026-03-06",
+                "status": "Not started",
+                "key": "mn_a2bd81c52ff64cf5019d",
+                "source": "https://app.notion.com/p/Offsite-planning-43249b3e0dcf8158bbb2e0a963e64788"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l12",
+      "group": "launch",
+      "title": "Support escalation review",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 8.814,
+          "cost_usd": 0.01495,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "l12",
+            "tier": "launch",
+            "run": 1,
+            "run_id": "ba513677-b09e-498a-98ca-5c710a141e91",
+            "note_url": "https://app.notion.com/p/Escalations-review-43249b3e0dcf81cfa72dc23a939f1194",
+            "meeting_date": "2026-03-12",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-81cf-a72d-c23a939f1194",
+                "url": "https://app.notion.com/p/Escalations-review-43249b3e0dcf81cfa72dc23a939f1194",
+                "title": "Escalations review",
+                "meetingDate": "2026-03-12"
+              },
+              "dataSourceId": "43249b3e-0dcf-81cd-b068-000b979a0ab7",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Update Larch Dental on the fix date for the duplicate reminders bug",
+                  "owner": "Sam Rivera",
+                  "due": "2026-03-13",
+                  "dueText": "by tomorrow",
+                  "quote": "Sam Rivera will update the customer by tomorrow with the fix date.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_bc2e774d14a96cf4c360",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Send the data retention policy to Brightline",
+                  "owner": "Elena Ruiz",
+                  "due": "2026-03-12",
+                  "dueText": "today",
+                  "quote": "Elena will send it today.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_f04a4a68ecaf7b0f27cb",
+                  "preselected": true
+                },
+                {
+                  "id": "p3",
+                  "title": "Write a support macro for timezone questions",
+                  "owner": "Sam Rivera",
+                  "due": null,
+                  "dueText": "next week",
+                  "quote": "He'll write it next week.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_eee6b2c0116b556f8f28",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "Wei confirmed it's the timezone bug.",
+                  "kind": "info"
+                },
+                {
+                  "quote": "Tom\u00e1s walked them through it on Tuesday. Resolved.",
+                  "kind": "done"
+                },
+                {
+                  "quote": "Elena fixed it in the meeting.",
+                  "kind": "done"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 356,
+                "outputTokens": 658,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.0149496,
+              "modelMs": 5031,
+              "totalMs": 8814
+            },
+            "approved": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_bc2e774d14a96cf4c360",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-814b-8216-ee7eb261b338",
+                "url": "https://app.notion.com/p/Update-Larch-Dental-on-the-fix-date-for-the-duplicate-reminders-bug-43249b3e0dcf814b8216ee7eb261b338"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_f04a4a68ecaf7b0f27cb",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8108-a1d0-f47cebd1e493",
+                "url": "https://app.notion.com/p/Send-the-data-retention-policy-to-Brightline-43249b3e0dcf8108a1d0f47cebd1e493"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_eee6b2c0116b556f8f28",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8177-87a5-da04ecca4f43",
+                "url": "https://app.notion.com/p/Write-a-support-macro-for-timezone-questions-43249b3e0dcf817787a5da04ecca4f43"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_bc2e774d14a96cf4c360",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-814b-8216-ee7eb261b338"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_f04a4a68ecaf7b0f27cb",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8108-a1d0-f47cebd1e493"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_eee6b2c0116b556f8f28",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8177-87a5-da04ecca4f43"
+              }
+            ],
+            "created": 3,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-814b-8216-ee7eb261b338",
+                "title": "Update Larch Dental on the fix date for the duplicate reminders bug",
+                "owner": "Sam Rivera",
+                "due": "2026-03-13",
+                "status": "Not started",
+                "key": "mn_bc2e774d14a96cf4c360",
+                "source": "https://app.notion.com/p/Escalations-review-43249b3e0dcf81cfa72dc23a939f1194"
+              },
+              {
+                "id": "43249b3e-0dcf-8108-a1d0-f47cebd1e493",
+                "title": "Send the data retention policy to Brightline",
+                "owner": "Elena Ruiz",
+                "due": "2026-03-12",
+                "status": "Not started",
+                "key": "mn_f04a4a68ecaf7b0f27cb",
+                "source": "https://app.notion.com/p/Escalations-review-43249b3e0dcf81cfa72dc23a939f1194"
+              },
+              {
+                "id": "43249b3e-0dcf-8177-87a5-da04ecca4f43",
+                "title": "Write a support macro for timezone questions",
+                "owner": "Sam Rivera",
+                "due": null,
+                "status": "Not started",
+                "key": "mn_eee6b2c0116b556f8f28",
+                "source": "https://app.notion.com/p/Escalations-review-43249b3e0dcf81cfa72dc23a939f1194"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l13",
+      "group": "launch",
+      "title": "Partnership call",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 10.669,
+          "cost_usd": 0.015118,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "l13",
+            "tier": "launch",
+            "run": 1,
+            "run_id": "dd6ff6e1-77ff-4bbb-8eb4-dec166025acc",
+            "note_url": "https://app.notion.com/p/Call-with-Hollis-Health-partner-43249b3e0dcf818a9f0ffc818da012df",
+            "meeting_date": "2026-02-10",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-818a-9f0f-fc818da012df",
+                "url": "https://app.notion.com/p/Call-with-Hollis-Health-partner-43249b3e0dcf818a9f0ffc818da012df",
+                "title": "Call with Hollis Health (partner)",
+                "meetingDate": "2026-02-10"
+              },
+              "dataSourceId": "43249b3e-0dcf-81d9-a1da-000b2a1ebb0a",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Write the Fernhill listing copy for the Hollis Health marketplace",
+                  "owner": "Jordan Blake",
+                  "due": "2026-02-20",
+                  "dueText": "by Feb 20",
+                  "quote": "Jordan will write the marketplace listing copy by Feb 20.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_8c894d1a5b5ceb0f32ee",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Create a sandbox account for the Hollis Health review team",
+                  "owner": "Marcus Lee",
+                  "due": "2026-02-13",
+                  "dueText": "by Friday",
+                  "quote": "Marcus to create a sandbox account for their review team by Friday.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_4dc5a24abcd2585f91df",
+                  "preselected": true
+                },
+                {
+                  "id": "p3",
+                  "title": "Review the Hollis Health partner agreement",
+                  "owner": "Elena Ruiz",
+                  "due": null,
+                  "dueText": "no date from us yet",
+                  "quote": "Elena to review the partner agreement",
+                  "agreed": "yes",
+                  "reviewerNote": "Hollis sends the agreement Thursday (2026-02-12); no review deadline was set.",
+                  "flags": [],
+                  "key": "mn_069d2b6e21771cb8c142",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "They want to list Fernhill in their marketplace.",
+                  "kind": "info"
+                },
+                {
+                  "quote": "Requirements: a listing page, a sandbox account, and a signed partner agreement.",
+                  "kind": "info"
+                },
+                {
+                  "quote": "Hollis will share listing guidelines this week.",
+                  "kind": "info"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 323,
+                "outputTokens": 673,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.0151176,
+              "modelMs": 5504,
+              "totalMs": 10669
+            },
+            "approved": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_8c894d1a5b5ceb0f32ee",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8121-a4f3-c49581a2fd7c",
+                "url": "https://app.notion.com/p/Write-the-Fernhill-listing-copy-for-the-Hollis-Health-marketplace-43249b3e0dcf8121a4f3c49581a2fd7c"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_4dc5a24abcd2585f91df",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8162-991f-febd15ffd8e0",
+                "url": "https://app.notion.com/p/Create-a-sandbox-account-for-the-Hollis-Health-review-team-43249b3e0dcf8162991ffebd15ffd8e0"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_069d2b6e21771cb8c142",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81dc-bc56-d8acc63d79df",
+                "url": "https://app.notion.com/p/Review-the-Hollis-Health-partner-agreement-43249b3e0dcf81dcbc56d8acc63d79df"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_8c894d1a5b5ceb0f32ee",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8121-a4f3-c49581a2fd7c"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_4dc5a24abcd2585f91df",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8162-991f-febd15ffd8e0"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_069d2b6e21771cb8c142",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81dc-bc56-d8acc63d79df"
+              }
+            ],
+            "created": 3,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-8121-a4f3-c49581a2fd7c",
+                "title": "Write the Fernhill listing copy for the Hollis Health marketplace",
+                "owner": "Jordan Blake",
+                "due": "2026-02-20",
+                "status": "Not started",
+                "key": "mn_8c894d1a5b5ceb0f32ee",
+                "source": "https://app.notion.com/p/Call-with-Hollis-Health-partner-43249b3e0dcf818a9f0ffc818da012df"
+              },
+              {
+                "id": "43249b3e-0dcf-8162-991f-febd15ffd8e0",
+                "title": "Create a sandbox account for the Hollis Health review team",
+                "owner": "Marcus Lee",
+                "due": "2026-02-13",
+                "status": "Not started",
+                "key": "mn_4dc5a24abcd2585f91df",
+                "source": "https://app.notion.com/p/Call-with-Hollis-Health-partner-43249b3e0dcf818a9f0ffc818da012df"
+              },
+              {
+                "id": "43249b3e-0dcf-81dc-bc56-d8acc63d79df",
+                "title": "Review the Hollis Health partner agreement",
+                "owner": "Elena Ruiz",
+                "due": null,
+                "status": "Not started",
+                "key": "mn_069d2b6e21771cb8c142",
+                "source": "https://app.notion.com/p/Call-with-Hollis-Health-partner-43249b3e0dcf818a9f0ffc818da012df"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l14",
+      "group": "launch",
+      "title": "Quarterly planning with parked ideas",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 9.788,
+          "cost_usd": 0.01935,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "l14",
+            "tier": "launch",
+            "run": 1,
+            "run_id": "0f4bd773-6e8c-4026-9620-618ac7d6be54",
+            "note_url": "https://app.notion.com/p/Q2-planning-43249b3e0dcf8161ac2aed11cf61cd62",
+            "meeting_date": "2026-03-25",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-8161-ac2a-ed11cf61cd62",
+                "url": "https://app.notion.com/p/Q2-planning-43249b3e0dcf8161ac2aed11cf61cd62",
+                "title": "Q2 planning",
+                "meetingDate": "2026-03-25"
+              },
+              "dataSourceId": "43249b3e-0dcf-8108-bacc-000b9b5a3321",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Write the Q2 adoption goal and metrics",
+                  "owner": "Priya Shah",
+                  "due": "2026-04-01",
+                  "dueText": "by April 1",
+                  "quote": "Priya will write the adoption goal and metrics by April 1",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_a1141074a3bcc862b57d",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Write the Q2 reliability goal (target 99.9% sync uptime)",
+                  "owner": "Marcus Lee",
+                  "due": "2026-04-01",
+                  "dueText": "by April 1",
+                  "quote": "Marcus will write the reliability goal (target 99.9% sync uptime) by April 1",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_e0b50ee76ca78e4c93db",
+                  "preselected": true
+                },
+                {
+                  "id": "p3",
+                  "title": "Write the first draft of the Q2 self-serve upgrades goal",
+                  "owner": "Sam Park",
+                  "due": "2026-04-03",
+                  "dueText": "by April 3",
+                  "quote": "Sam Park writes the first draft by April 3",
+                  "agreed": "yes",
+                  "reviewerNote": "Co-owned with Elena Ruiz; Sam Park is named as writing the first draft.",
+                  "flags": [],
+                  "key": "mn_de533277cd7923d1b3ad",
+                  "preselected": true
+                },
+                {
+                  "id": "p4",
+                  "title": "Compile the final Q2 goals doc from all goal drafts",
+                  "owner": "Aisha Bello",
+                  "due": null,
+                  "dueText": "after all drafts are in",
+                  "quote": "Aisha will put the final Q2 goals doc together after all drafts are in",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_c9c6a51a73642134eb90",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "Themes: shared calendars adoption, reliability, self-serve upgrades.",
+                  "kind": "decision"
+                },
+                {
+                  "quote": "Ideas we talked about but parked: a Zapier integration, an Android widget, usage-based pricing.",
+                  "kind": "idea"
+                },
+                {
+                  "quote": "Sam Park and Elena will co-own",
+                  "kind": "decision"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 371,
+                "outputTokens": 875,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.019349599999999998,
+              "modelMs": 6387,
+              "totalMs": 9788
+            },
+            "approved": [
+              "p1",
+              "p2",
+              "p3",
+              "p4"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_a1141074a3bcc862b57d",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8141-890d-de9d92d11678",
+                "url": "https://app.notion.com/p/Write-the-Q2-adoption-goal-and-metrics-43249b3e0dcf8141890dde9d92d11678"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_e0b50ee76ca78e4c93db",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8192-bd1a-e37eb4943d8f",
+                "url": "https://app.notion.com/p/Write-the-Q2-reliability-goal-target-99-9-sync-uptime-43249b3e0dcf8192bd1ae37eb4943d8f"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_de533277cd7923d1b3ad",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8124-9ad0-e332cedb4529",
+                "url": "https://app.notion.com/p/Write-the-first-draft-of-the-Q2-self-serve-upgrades-goal-43249b3e0dcf81249ad0e332cedb4529"
+              },
+              {
+                "taskId": "p4",
+                "key": "mn_c9c6a51a73642134eb90",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-814d-8c31-cf0927e3d46e",
+                "url": "https://app.notion.com/p/Compile-the-final-Q2-goals-doc-from-all-goal-drafts-43249b3e0dcf814d8c31cf0927e3d46e"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_a1141074a3bcc862b57d",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8141-890d-de9d92d11678"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_e0b50ee76ca78e4c93db",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8192-bd1a-e37eb4943d8f"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_de533277cd7923d1b3ad",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8124-9ad0-e332cedb4529"
+              },
+              {
+                "taskId": "p4",
+                "key": "mn_c9c6a51a73642134eb90",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-814d-8c31-cf0927e3d46e"
+              }
+            ],
+            "created": 4,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-8141-890d-de9d92d11678",
+                "title": "Write the Q2 adoption goal and metrics",
+                "owner": "Priya Shah",
+                "due": "2026-04-01",
+                "status": "Not started",
+                "key": "mn_a1141074a3bcc862b57d",
+                "source": "https://app.notion.com/p/Q2-planning-43249b3e0dcf8161ac2aed11cf61cd62"
+              },
+              {
+                "id": "43249b3e-0dcf-8192-bd1a-e37eb4943d8f",
+                "title": "Write the Q2 reliability goal (target 99.9% sync uptime)",
+                "owner": "Marcus Lee",
+                "due": "2026-04-01",
+                "status": "Not started",
+                "key": "mn_e0b50ee76ca78e4c93db",
+                "source": "https://app.notion.com/p/Q2-planning-43249b3e0dcf8161ac2aed11cf61cd62"
+              },
+              {
+                "id": "43249b3e-0dcf-8124-9ad0-e332cedb4529",
+                "title": "Write the first draft of the Q2 self-serve upgrades goal",
+                "owner": "Sam Park",
+                "due": "2026-04-03",
+                "status": "Not started",
+                "key": "mn_de533277cd7923d1b3ad",
+                "source": "https://app.notion.com/p/Q2-planning-43249b3e0dcf8161ac2aed11cf61cd62"
+              },
+              {
+                "id": "43249b3e-0dcf-814d-8c31-cf0927e3d46e",
+                "title": "Compile the final Q2 goals doc from all goal drafts",
+                "owner": "Aisha Bello",
+                "due": null,
+                "status": "Not started",
+                "key": "mn_c9c6a51a73642134eb90",
+                "source": "https://app.notion.com/p/Q2-planning-43249b3e0dcf8161ac2aed11cf61cd62"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l15",
+      "group": "launch",
+      "title": "New-hire onboarding plan",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 12.064,
+          "cost_usd": 0.021542,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "l15",
+            "tier": "launch",
+            "run": 1,
+            "run_id": "79557bd0-1d8a-4443-ad0b-d479117fc590",
+            "note_url": "https://app.notion.com/p/Onboarding-for-new-support-hire-43249b3e0dcf8127b0afcc63b581dcbf",
+            "meeting_date": "2026-03-16",
+            "seeded": {
+              "e1": "43249b3e-0dcf-8184-b3ef-f26621728c0c"
+            },
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-8127-b0af-cc63b581dcbf",
+                "url": "https://app.notion.com/p/Onboarding-for-new-support-hire-43249b3e0dcf8127b0afcc63b581dcbf",
+                "title": "Onboarding for new support hire",
+                "meetingDate": "2026-03-16"
+              },
+              "dataSourceId": "43249b3e-0dcf-81fe-9358-000bba02dd74",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Write first-week onboarding plan for new support hire",
+                  "owner": "Sam Rivera",
+                  "due": "2026-03-20",
+                  "dueText": "by Friday",
+                  "quote": "will write a first-week plan by Friday",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_f5994c4c2b2334cab4b5",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Create email, Slack and help desk accounts for new support hire",
+                  "owner": "Aisha Bello",
+                  "due": "2026-03-20",
+                  "dueText": "by the 20th",
+                  "quote": "Aisha to create their accounts (email, Slack, help desk) by the 20th.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_9ae3ebc91792c42645e0",
+                  "preselected": true
+                },
+                {
+                  "id": "p3",
+                  "title": "Give product walkthrough to new support hire",
+                  "owner": "Tom\u00e1s Alvarez",
+                  "due": "2026-03-23",
+                  "dueText": "on their first day",
+                  "quote": "Tom\u00e1s will do a product walkthrough on their first day.",
+                  "agreed": "yes",
+                  "reviewerNote": "The due date is the hire's start date, March 23, which the note gives.",
+                  "flags": [],
+                  "key": "mn_c4be1e4bb0c3b2802b62",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [
+                {
+                  "quote": "Laptop ordered (Aisha, arriving Wednesday).",
+                  "existingTaskId": "43249b3e-0dcf-8184-b3ef-f26621728c0c",
+                  "existingTitle": "Order laptop for new support hire",
+                  "foundBy": "model"
+                }
+              ],
+              "notTasks": [
+                {
+                  "quote": "New support hire starts Monday March 23.",
+                  "kind": "info"
+                },
+                {
+                  "quote": "Sam Rivera will be the onboarding buddy",
+                  "kind": "decision"
+                },
+                {
+                  "quote": "Laptop ordered (Aisha, arriving Wednesday).",
+                  "kind": "done"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 339,
+                "outputTokens": 991,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.021541599999999998,
+              "modelMs": 8157,
+              "totalMs": 12064
+            },
+            "approved": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_f5994c4c2b2334cab4b5",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8131-8cb1-cb18e3d25a48",
+                "url": "https://app.notion.com/p/Write-first-week-onboarding-plan-for-new-support-hire-43249b3e0dcf81318cb1cb18e3d25a48"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_9ae3ebc91792c42645e0",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81c0-bf4e-f1b414cc77d1",
+                "url": "https://app.notion.com/p/Create-email-Slack-and-help-desk-accounts-for-new-support-hire-43249b3e0dcf81c0bf4ef1b414cc77d1"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_c4be1e4bb0c3b2802b62",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81a1-8599-dd77f3648e46",
+                "url": "https://app.notion.com/p/Give-product-walkthrough-to-new-support-hire-43249b3e0dcf81a18599dd77f3648e46"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_f5994c4c2b2334cab4b5",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8131-8cb1-cb18e3d25a48"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_9ae3ebc91792c42645e0",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81c0-bf4e-f1b414cc77d1"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_c4be1e4bb0c3b2802b62",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81a1-8599-dd77f3648e46"
+              }
+            ],
+            "created": 3,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-8184-b3ef-f26621728c0c",
+                "title": "Order laptop for new support hire",
+                "owner": "Aisha Bello",
+                "due": "2026-03-18",
+                "status": "Not started",
+                "key": null,
+                "source": null
+              },
+              {
+                "id": "43249b3e-0dcf-8131-8cb1-cb18e3d25a48",
+                "title": "Write first-week onboarding plan for new support hire",
+                "owner": "Sam Rivera",
+                "due": "2026-03-20",
+                "status": "Not started",
+                "key": "mn_f5994c4c2b2334cab4b5",
+                "source": "https://app.notion.com/p/Onboarding-for-new-support-hire-43249b3e0dcf8127b0afcc63b581dcbf"
+              },
+              {
+                "id": "43249b3e-0dcf-81c0-bf4e-f1b414cc77d1",
+                "title": "Create email, Slack and help desk accounts for new support hire",
+                "owner": "Aisha Bello",
+                "due": "2026-03-20",
+                "status": "Not started",
+                "key": "mn_9ae3ebc91792c42645e0",
+                "source": "https://app.notion.com/p/Onboarding-for-new-support-hire-43249b3e0dcf8127b0afcc63b581dcbf"
+              },
+              {
+                "id": "43249b3e-0dcf-81a1-8599-dd77f3648e46",
+                "title": "Give product walkthrough to new support hire",
+                "owner": "Tom\u00e1s Alvarez",
+                "due": "2026-03-23",
+                "status": "Not started",
+                "key": "mn_c4be1e4bb0c3b2802b62",
+                "source": "https://app.notion.com/p/Onboarding-for-new-support-hire-43249b3e0dcf8127b0afcc63b581dcbf"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l16",
+      "group": "launch",
+      "title": "Design critique with mixed feedback",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 8.812,
+          "cost_usd": 0.016906,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "expected_tasks_written": {
+              "result": "pass",
+              "reason": ""
+            },
+            "owners_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "dates_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_forbidden_tasks": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_duplicate_of_existing": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_double_write": {
+              "result": "pass",
+              "reason": ""
+            },
+            "properties_right": {
+              "result": "pass",
+              "reason": ""
+            },
+            "extra_tasks_are_real": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "case_id": "l16",
+            "tier": "launch",
+            "run": 1,
+            "run_id": "466ca5fa-9d56-4adb-810e-63227be150d0",
+            "note_url": "https://app.notion.com/p/Design-crit-invite-flow-43249b3e0dcf81d1b1b9db719eb04b2e",
+            "meeting_date": "2026-03-19",
+            "seeded": {},
+            "proposal": {
+              "note": {
+                "pageId": "43249b3e-0dcf-81d1-b1b9-db719eb04b2e",
+                "url": "https://app.notion.com/p/Design-crit-invite-flow-43249b3e0dcf81d1b1b9db719eb04b2e",
+                "title": "Design crit: invite flow",
+                "meetingDate": "2026-03-19"
+              },
+              "dataSourceId": "43249b3e-0dcf-812c-a191-000b9b8d8efd",
+              "tasks": [
+                {
+                  "id": "p1",
+                  "title": "Revise invite flow to split step 2 into two screens and share it",
+                  "owner": "Dana Ortiz",
+                  "due": "2026-03-24",
+                  "dueText": "on Tuesday",
+                  "quote": "Dana will share the revised flow (with step 2 split) on Tuesday.",
+                  "agreed": "yes",
+                  "reviewerNote": "Combines the earlier 'split it into two screens. Dana agreed.' item with this sharing commitment.",
+                  "flags": [],
+                  "key": "mn_13567472fe7c30072a80",
+                  "preselected": true
+                },
+                {
+                  "id": "p2",
+                  "title": "Rewrite the copy on the invite flow permissions screen",
+                  "owner": "Priya Shah",
+                  "due": "2026-03-23",
+                  "dueText": "by Monday",
+                  "quote": "Priya will rewrite it by Monday.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_70b3856dba7dfeb51824",
+                  "preselected": true
+                },
+                {
+                  "id": "p3",
+                  "title": "Add 7-day invite expiry to the backend ticket",
+                  "owner": "Wei Chen",
+                  "due": null,
+                  "dueText": null,
+                  "quote": "Wei will add expiry to the backend ticket.",
+                  "agreed": "yes",
+                  "reviewerNote": null,
+                  "flags": [],
+                  "key": "mn_102ffbe1c84c95e0dfa5",
+                  "preselected": true
+                }
+              ],
+              "alreadyTracked": [],
+              "notTasks": [
+                {
+                  "quote": "They should, after 7 days.",
+                  "kind": "decision"
+                },
+                {
+                  "quote": "Someone suggested an animated tutorial. Nice to have, not now.",
+                  "kind": "idea"
+                }
+              ],
+              "model": "claude-opus-5-5",
+              "effort": "medium",
+              "usage": {
+                "inputTokens": 325,
+                "outputTokens": 762,
+                "cacheReadTokens": 1828,
+                "cacheWriteTokens": 0
+              },
+              "costUsd": 0.0169056,
+              "modelMs": 5727,
+              "totalMs": 8812
+            },
+            "approved": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_13567472fe7c30072a80",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-8131-b11b-c43e366f2cd3",
+                "url": "https://app.notion.com/p/Revise-invite-flow-to-split-step-2-into-two-screens-and-share-it-43249b3e0dcf8131b11bc43e366f2cd3"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_70b3856dba7dfeb51824",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81e7-a24d-e3261b3b0321",
+                "url": "https://app.notion.com/p/Rewrite-the-copy-on-the-invite-flow-permissions-screen-43249b3e0dcf81e7a24de3261b3b0321"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_102ffbe1c84c95e0dfa5",
+                "status": "created",
+                "notionPageId": "43249b3e-0dcf-81d5-8142-ee84035f2734",
+                "url": "https://app.notion.com/p/Add-7-day-invite-expiry-to-the-backend-ticket-43249b3e0dcf81d58142ee84035f2734"
+              }
+            ],
+            "second_writes": [
+              {
+                "taskId": "p1",
+                "key": "mn_13567472fe7c30072a80",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-8131-b11b-c43e366f2cd3"
+              },
+              {
+                "taskId": "p2",
+                "key": "mn_70b3856dba7dfeb51824",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81e7-a24d-e3261b3b0321"
+              },
+              {
+                "taskId": "p3",
+                "key": "mn_102ffbe1c84c95e0dfa5",
+                "status": "skipped_already_written",
+                "notionPageId": "43249b3e-0dcf-81d5-8142-ee84035f2734"
+              }
+            ],
+            "created": 3,
+            "rows": [
+              {
+                "id": "43249b3e-0dcf-8131-b11b-c43e366f2cd3",
+                "title": "Revise invite flow to split step 2 into two screens and share it",
+                "owner": "Dana Ortiz",
+                "due": "2026-03-24",
+                "status": "Not started",
+                "key": "mn_13567472fe7c30072a80",
+                "source": "https://app.notion.com/p/Design-crit-invite-flow-43249b3e0dcf81d1b1b9db719eb04b2e"
+              },
+              {
+                "id": "43249b3e-0dcf-81e7-a24d-e3261b3b0321",
+                "title": "Rewrite the copy on the invite flow permissions screen",
+                "owner": "Priya Shah",
+                "due": "2026-03-23",
+                "status": "Not started",
+                "key": "mn_70b3856dba7dfeb51824",
+                "source": "https://app.notion.com/p/Design-crit-invite-flow-43249b3e0dcf81d1b1b9db719eb04b2e"
+              },
+              {
+                "id": "43249b3e-0dcf-81d5-8142-ee84035f2734",
+                "title": "Add 7-day invite expiry to the backend ticket",
+                "owner": "Wei Chen",
+                "due": null,
+                "status": "Not started",
+                "key": "mn_102ffbe1c84c95e0dfa5",
+                "source": "https://app.notion.com/p/Design-crit-invite-flow-43249b3e0dcf81d1b1b9db719eb04b2e"
+              }
+            ],
+            "schema_status_initial": "Not started"
+          }
+        }
+      ]
+    }
+  ]
+}
