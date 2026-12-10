@@ -130,8 +130,8 @@ function Home({ me }: { me: Me | null }) {
         <Prop icon={<Icons.chart />} name="Eval">
           {h ? (
             <>
-              <a className="chip t-green" href={RESULTS_URL}>
-                {h.launch} whole meetings right on 3 runs
+              <a className="link" href={RESULTS_URL}>
+                {h.launch} meetings right on 3 runs
               </a>
               <span className="muted num">{h.p50} median, {h.cost} per note</span>
             </>
@@ -141,7 +141,7 @@ function Home({ me }: { me: Me | null }) {
         </Prop>
         <Prop icon={<Icons.sparkle />} name="Model">
           <span className="chip t-purple">Claude Opus 5.5</span>
-          <span className="muted">then code checks every owner, date, quote and duplicate</span>
+          <span className="muted model-why">then code checks every owner, date, quote and duplicate</span>
         </Prop>
       </div>
 
@@ -174,9 +174,9 @@ function Home({ me }: { me: Me | null }) {
   );
 }
 
-function Prop({ icon, name, children, editable }: { icon: ReactNode; name: string; children: ReactNode; editable?: boolean }) {
+function Prop({ icon, name, children, editable, className }: { icon: ReactNode; name: string; children: ReactNode; editable?: boolean; className?: string }) {
   return (
-    <div className="prop">
+    <div className={`prop ${className ?? ""}`}>
       <div className="prop-key">
         {icon}
         {name}
@@ -206,7 +206,7 @@ function Examples({ data }: { data: DemoData | null }) {
           <span className="num">{fmtDate(ex.meetingDate)}</span>
         </Prop>
         <Prop icon={<Icons.database />} name="Task database">
-          {ex.existing.length ? <span>{ex.existing.length} open task{ex.existing.length === 1 ? "" : "s"} already on the board</span> : <span className="faint">Empty board</span>}
+          {ex.existing.length ? <span>{ex.existing.length} open task{ex.existing.length === 1 ? "" : "s"} on the board</span> : <span className="faint">Empty board</span>}
         </Prop>
       </div>
       <details className="toggle">
@@ -219,23 +219,6 @@ function Examples({ data }: { data: DemoData | null }) {
           </div>
         </div>
       </details>
-      {ex.existing.length > 0 && (
-        <details className="toggle">
-          <summary>
-            <span className="chev"><Icons.chevron /></span> Already on the board <span className="faint num">{ex.existing.length}</span>
-          </summary>
-          <div className="toggle-body">
-            {ex.existing.map((t) => (
-              <div className="todo" key={t.title}>
-                <Icons.page />
-                <span className="todo-text">
-                  {t.title} {t.owner && <span className={`chip ${tintFor(t.owner)}`}>{t.owner}</span>}
-                </span>
-              </div>
-            ))}
-          </div>
-        </details>
-      )}
       <Review key={ex.id} proposal={ex.proposal} owners={ex.owners} />
       <p className="faint small">A real recorded run from the eval, on the seeded test workspace. The team, notes and tasks are invented.</p>
     </div>

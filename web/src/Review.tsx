@@ -69,11 +69,24 @@ export function Review(props: {
 
   return (
     <section aria-label="Proposed tasks">
-      <div className="views" role="tablist" aria-label="Views">
-        <span className="view" role="tab" aria-selected="true">
+      <div className="views views-bar">
+        <span className="view" aria-current="true">
           <Icons.table /> Proposed tasks
           <span className="faint num">{proposal.tasks.length}</span>
         </span>
+        {!locked && proposal.tasks.length > 0 && (
+          <span className="views-action">
+            {props.onWrite ? (
+              <button className="btn btn-primary btn-sm" disabled={checked.length === 0 || props.writing} onClick={() => props.onWrite!(approvals())}>
+                {props.writing ? "Writing…" : `Write ${checked.length} task${checked.length === 1 ? "" : "s"}${props.databaseName ? ` to ${props.databaseName}` : ""}`}
+              </button>
+            ) : (
+              <a className="btn btn-primary btn-sm" href={props.connectHref ?? "/oauth/start"}>
+                <Icons.plug /> Connect Notion to write
+              </a>
+            )}
+          </span>
+        )}
       </div>
 
       {proposal.tasks.length === 0 ? (
@@ -108,7 +121,7 @@ export function Review(props: {
                 <th><span className="th"><Icons.title /> Task</span></th>
                 <th><span className="th"><Icons.person /> Owner</span></th>
                 <th><span className="th"><Icons.calendar /> Due</span></th>
-                <th><span className="th"><Icons.flag /> Check</span></th>
+                <th><span className="th"><Icons.flag /> Flags</span></th>
               </tr>
             </thead>
             <tbody>
@@ -125,17 +138,11 @@ export function Review(props: {
       )}
 
       {!locked && proposal.tasks.length > 0 && (
-        <div className="write-row">
-          {props.onWrite ? (
-            <button className="btn btn-primary" disabled={checked.length === 0 || props.writing} onClick={() => props.onWrite!(approvals())}>
-              {props.writing ? "Writing…" : `Write ${checked.length} task${checked.length === 1 ? "" : "s"}${props.databaseName ? ` to ${props.databaseName}` : ""}`}
-            </button>
-          ) : (
-            <a className="btn btn-primary" href={props.connectHref ?? "/oauth/start"}>
-              <Icons.plug /> Connect Notion to write tasks
-            </a>
-          )}
-          <span className="muted">Nothing is written until you press this. Tasks with a doubt start unchecked.</span>
+        <div className="callout write-note">
+          <Icons.shield />
+          <p>
+            Nothing is written until you {props.onWrite ? "press Write" : "connect Notion and press Write"}. Tasks with a doubt start unchecked; their flags say what to check.
+          </p>
         </div>
       )}
       {locked && (
@@ -218,7 +225,7 @@ function Row(props: { task: ProposedTask; draft: Draft; owners: string[]; locked
       </td>
       <td className="c-owner">
         <div className="cell cell-edit">
-          {draft.owner ? <span className={`chip ${tintFor(draft.owner)}`}>{draft.owner}</span> : <span className="chip empty">Empty</span>}
+          {draft.owner ? <span className={`chip ${tintFor(draft.owner)}`}>{draft.owner}</span> : <span className="chip empty empty-ph">Empty</span>}
           {owners.length > 0 ? (
             <select className="overlay-select" value={draft.owner ?? ""} disabled={locked} aria-label="Owner" onChange={(e) => props.onChange({ owner: e.target.value || null })}>
               <option value="">No owner</option>
@@ -233,7 +240,7 @@ function Row(props: { task: ProposedTask; draft: Draft; owners: string[]; locked
       </td>
       <td className="c-due">
         <div className="cell cell-edit">
-          {draft.due ? <span className="num">{fmtDate(draft.due)}</span> : <span className="faint">Empty</span>}
+          {draft.due ? <span className="num">{fmtDate(draft.due)}</span> : <span className="faint empty-ph">Empty</span>}
           <input type="date" className="overlay-select" value={draft.due ?? ""} disabled={locked} aria-label="Due date" onChange={(e) => props.onChange({ due: e.target.value || null })} />
           {task.dueText && <div className="why">“{task.dueText}”</div>}
         </div>

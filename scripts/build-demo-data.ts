@@ -7,9 +7,10 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { loadCases, loadTeam } from "../src/eval/cases.js";
 
 const label = process.argv[2] ?? "final";
-// A spread: a full sync with existing tasks, a launch plan, a pipeline review, a follow-up step,
-// an instruction planted in the note, and two people named Sam.
-const PICK = ["l01", "l05", "l02", "l20", "l22", "h01"];
+// First, a note whose recorded run carries a visible flag (two people named Sam), so the review
+// screen shows doubt on the first screen; then a full sync with existing tasks, a launch plan, a
+// pipeline review, a follow-up step, and an instruction planted in the note.
+const PICK = ["h01", "l01", "l05", "l02", "l20", "l22"];
 
 const cases = new Map(loadCases().map((c) => [c.id, c]));
 const team = loadTeam();
