@@ -141,7 +141,7 @@ export function Review(props: {
         <div className="callout write-note">
           <Icons.shield />
           <p>
-            Nothing is written until you {props.onWrite ? "press Write" : "connect Notion and press Write"}. Tasks with a doubt start unchecked; their flags say what to check.
+            Nothing is written until you {props.onWrite ? "press Write" : "connect Notion and press Write"}. Tasks with an orange flag start unchecked. A gray flag, like a missing owner, is a note: the task is written with that field blank for you to fill in.
           </p>
         </div>
       )}

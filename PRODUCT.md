@@ -50,5 +50,5 @@ Review before any write, never a duplicate: the agent proposes, code checks ever
 
 1. Nothing is written without the person's approval, and the screen makes the approval obvious.
 2. Show why: every proposed task carries the quote from the note it came from.
-3. Doubt is visible, not hidden: flags explain what to check; uncertain tasks start unchecked.
+3. Doubt is visible, not hidden: flags explain what to check. Doubts about the task itself (may not be agreed, nobody took it on, quote not in the note, owner not in the database, date before the meeting) are orange and start unchecked. Gaps (no owner, a name that fits two people, a copy made for each person) are gray notes: the task is still written, with that field blank for the reviewer to fill in, because dropping a real task is worse than writing it without an owner.
 4. Feel native to Notion; get out of the way.
