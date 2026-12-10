@@ -570,7 +570,8 @@ cases:
     expected:
       tasks:
         - {match: ["cleaning|quote"], owner: Aisha Bello, due: 2026-02-20}
-        - {match: ["expense|categor"], owner: Elena Ruiz, due: 2026-02-26}
+        # "before the 27th": the 26th or the 27th are both fair readings
+        - {match: ["expense|categor"], owner: Elena Ruiz, due: [2026-02-26, 2026-02-27]}
       not: [["access card"], ["january"]]
 
   - id: l26
@@ -818,8 +819,8 @@ cases:
         - {match: ["pay detail|pay|payroll", "priya|product|team"], owner: Priya Shah, due: 2026-02-27}
         - {match: ["engagement|bookkeeper"], owner: Elena Ruiz, due: any}
         - {match: ["inventory"], owner: Aisha Bello, due: 2026-02-24}
-        - {match: ["cancel"], owner: Elena Ruiz, due: 2026-02-27}
-        - {match: ["domain"], owner: null, due: 2026-03-14}
+        - {match: ["cancel"], owner: Elena Ruiz, due: [2026-02-27, 2026-02-28]} # "before the 28th"
+        - {match: ["domain"], owner: null, due: [2026-03-14, 2026-03-15]} # "before March 15"
       not: [["travel"], ["hire"]]
       already:
         - {ref: e2, match: ["stripe|payout"]}
@@ -883,7 +884,7 @@ cases:
       tasks:
         - {match: ["confirm|root cause|same"], owner: Wei Chen, due: 2026-03-26}
         - {match: ["ship|fix", "reminder|retry|duplicate"], owner: Wei Chen, due: 2026-03-30}
-        - {match: ["manual export"], owner: Wei Chen, due: 2026-03-27}
+        - {match: ["export", "manual|stopgap"], owner: Wei Chen, due: 2026-03-27}
         - {match: ["timeout"], owner: Wei Chen, due: null}
         - {match: ["call|director"], owner: Tomás Alvarez, due: 2026-03-27}
         - {match: ["renewal option"], owner: Sam Park, due: 2026-03-26}

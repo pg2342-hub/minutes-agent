@@ -21,6 +21,10 @@ from pathlib import Path
 from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parent.parent
+# Set when the hosted app is live, so the page never links to something that is down.
+APP_URL = os.environ.get("MINUTES_APP_URL", "")
+APP_LINK = f'<a class="pill" href="{APP_URL}">Try the app</a> ' if APP_URL else ""
+
 TIERS = [
     ("regression", "Regression", "Plain notes. Must pass on every run, one miss allowed for model randomness."),
     ("launch", "Launch quality", "Whole meetings: the release bar for the full journey."),
@@ -276,7 +280,7 @@ def build(label: str) -> str:
 <div class="head">
 <h1>Minutes</h1>
 <p class="lead">Minutes reads a meeting note in Notion and drafts the follow-up tasks for a team's task database, each with an owner, a due date and a link back to the note. A person checks the list before anything is written. This page grades the whole journey, from the note to the rows in the database, on {n_cases} meetings in a seeded test workspace.</p>
-<p class="cta"><a class="pill" href="https://minutes-agent.replit.app">Try the app</a> <a href="https://github.com/pg2342-hub/minutes-agent">Code on GitHub</a></p>
+<p class="cta">{APP_LINK}<a href="https://github.com/pg2342-hub/minutes-agent">Code on GitHub</a></p>
 </div>
 
 <section class="verdict" aria-labelledby="verdict-h">

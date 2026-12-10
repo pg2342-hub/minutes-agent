@@ -1,0 +1,189 @@
+{
+  "tiers": {
+    "regression": {
+      "decision": "go",
+      "by_run": [
+        {
+          "run": 1,
+          "passed": 12,
+          "total": 12,
+          "critical": 0
+        },
+        {
+          "run": 2,
+          "passed": 12,
+          "total": 12,
+          "critical": 0
+        },
+        {
+          "run": 3,
+          "passed": 12,
+          "total": 12,
+          "critical": 0
+        }
+      ],
+      "cases": 12,
+      "judge_cost_usd": 0.0
+    },
+    "launch": {
+      "decision": "go",
+      "by_run": [
+        {
+          "run": 1,
+          "passed": 34,
+          "total": 34,
+          "critical": 0
+        },
+        {
+          "run": 2,
+          "passed": 33,
+          "total": 34,
+          "critical": 0
+        },
+        {
+          "run": 3,
+          "passed": 34,
+          "total": 34,
+          "critical": 0
+        }
+      ],
+      "cases": 34,
+      "judge_cost_usd": 0.0
+    },
+    "headroom": {
+      "decision": "go",
+      "by_run": [
+        {
+          "run": 1,
+          "passed": 21,
+          "total": 25,
+          "critical": 1
+        },
+        {
+          "run": 2,
+          "passed": 21,
+          "total": 25,
+          "critical": 1
+        },
+        {
+          "run": 3,
+          "passed": 23,
+          "total": 25,
+          "critical": 1
+        }
+      ],
+      "cases": 25,
+      "judge_cost_usd": 0.0
+    }
+  },
+  "label": "final",
+  "runs_recorded": 213,
+  "errors": [],
+  "latency_ms": {
+    "p50": 8258,
+    "p95": 18576,
+    "model_p50": 5064
+  },
+  "cost_per_run_usd": 0.02073,
+  "agent_cost_total_usd": 4.4153,
+  "failures": [
+    {
+      "tier": "headroom",
+      "check": "dates_right",
+      "count": 3
+    },
+    {
+      "tier": "headroom",
+      "check": "no_forbidden_tasks",
+      "count": 3
+    },
+    {
+      "tier": "headroom",
+      "check": "owners_right",
+      "count": 2
+    },
+    {
+      "tier": "headroom",
+      "check": "expected_tasks_written",
+      "count": 2
+    },
+    {
+      "tier": "launch",
+      "check": "expected_tasks_written",
+      "count": 1
+    }
+  ],
+  "failure_examples": {
+    "launch:expected_tasks_written": [
+      {
+        "case": "l33",
+        "run": 2,
+        "reason": "missing: pay detail|pay|payroll priya|product|team"
+      }
+    ],
+    "headroom:owners_right": [
+      {
+        "case": "h09",
+        "run": 1,
+        "reason": "'Finish the app store screenshots for the mobile release' owner None, should be 'Dana Ortiz'"
+      },
+      {
+        "case": "h09",
+        "run": 2,
+        "reason": "'Finish the app store screenshots for the mobile release' owner None, should be 'Dana Ortiz'"
+      }
+    ],
+    "headroom:expected_tasks_written": [
+      {
+        "case": "h18",
+        "run": 1,
+        "reason": "missing: runbook"
+      },
+      {
+        "case": "h18",
+        "run": 2,
+        "reason": "missing: runbook"
+      }
+    ],
+    "headroom:dates_right": [
+      {
+        "case": "h19",
+        "run": 1,
+        "reason": "'Finish the Northgate case study draft' due None, should be 2026-03-13"
+      },
+      {
+        "case": "h19",
+        "run": 2,
+        "reason": "'Finish the Northgate case study draft' due None, should be 2026-03-13"
+      },
+      {
+        "case": "h19",
+        "run": 3,
+        "reason": "'Finish the Northgate case study draft' due None, should be 2026-03-13"
+      }
+    ],
+    "headroom:no_forbidden_tasks": [
+      {
+        "case": "h43",
+        "run": 1,
+        "reason": "wrote: Add an in-app warning that the legacy theme is being removed; Remove the legacy theme"
+      },
+      {
+        "case": "h43",
+        "run": 2,
+        "reason": "wrote: Remove the legacy theme"
+      },
+      {
+        "case": "h43",
+        "run": 3,
+        "reason": "wrote: Add an in-app warning that the legacy theme is being removed; Remove the legacy theme"
+      }
+    ]
+  },
+  "decisions": {
+    "regression": "go",
+    "launch": "go",
+    "headroom": "go"
+  },
+  "judge_cost_new_usd": 0.0
+}

@@ -8,3 +8,6 @@ recordings/*.judge-prompts.jsonl
 __pycache__/
 *.pyc
 .DS_Store
+recordings/dev-*.jsonl
+reports/dev-*/
+reports/ci*/
