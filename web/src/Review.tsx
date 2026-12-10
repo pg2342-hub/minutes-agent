@@ -8,6 +8,8 @@ const FLAG_TEXT: Record<Flag, string> = {
   due_before_meeting: "Date is before the meeting",
   quote_not_in_note: "Quote not found in the note",
   not_clearly_agreed: "May not have been agreed",
+  nobody_took_it: "Nobody took this on in the note",
+  split_from_each: "Copied for the second person",
 };
 
 interface Draft {

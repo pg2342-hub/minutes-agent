@@ -3,6 +3,7 @@
 
 import { createHash } from "node:crypto";
 import type { RawProposal } from "./agent.js";
+import { resolveConventionalDate } from "./dates.js";
 import type { AlreadyTracked, Assignee, ExistingTask, Flag, NotATask, ProposedTask } from "./types.js";
 
 export interface GuardResult {
@@ -58,11 +59,16 @@ export function guard(
 
     let due = r.due_date?.trim() || null;
     if (due && !isIsoDate(due)) due = null;
+    // "End of next week", "EOM" and the like have a conventional meaning: code fills them in.
+    if (!due) due = resolveConventionalDate(r.due_text, ctx.meetingDate);
     if (due && due < ctx.meetingDate) flags.push("due_before_meeting");
 
     const quoteFound = noteText.includes(normalize(r.quote)) || fuzzyContains(noteText, normalize(r.quote));
     if (!quoteFound) flags.push("quote_not_in_note");
     if (r.agreed === "unclear") flags.push("not_clearly_agreed");
+    // An ownerless task whose quote holds no commitment and no stated need is usually a decision
+    // ("we remove the legacy theme in April"): keep it for the reviewer, unchecked.
+    if (!owner && !r.owner?.trim() && !COMMITMENT.test(r.quote) && !NAME_TO.test(r.quote)) flags.push("nobody_took_it");
 
     tasks.push({
       id: `p${tasks.length + 1}`,
@@ -77,11 +83,47 @@ export function guard(
       key,
       // Start unchecked only when the task itself is in doubt. A missing owner or date is not doubt
       // about the task: it is written without one, and the review screen shows the gap.
-      preselected: !flags.some((f) => f === "owner_unknown" || f === "quote_not_in_note" || f === "due_before_meeting" || f === "not_clearly_agreed"),
+      preselected: !flags.some((f) => UNCHECK.has(f)),
     });
   });
 
+  splitEach(tasks, ctx);
+
   return { tasks, alreadyTracked, notTasks: raw.not_tasks.slice(0, 8) };
+}
+
+const UNCHECK = new Set<Flag>(["owner_unknown", "quote_not_in_note", "due_before_meeting", "not_clearly_agreed", "nobody_took_it"]);
+
+/** Words that show someone committed, was asked, or that a need was stated. */
+const COMMITMENT =
+  /\b(will|shall|needs?|has to|have to|must|someone|somebody|anyone|tbd|owns?|assigned|action items?|to-?do|can you|could you|please|i can|let me|going to|gonna|agreed|volunteered|offered)\b|['’]ll\b|^\s*[-*]?\s*\[ \]/i;
+
+/** "Marcus to book the venue": a name followed by "to" and a verb assigns the work. */
+const NAME_TO = /\b[A-Z][\p{L}]+(?: [A-Z][\p{L}]+)? to [a-z]/u;
+
+/**
+ * "Marcus and Priya will each confirm their teams": one task per person. When the model wrote
+ * it once, copy it for the second named person, so neither is lost.
+ */
+function splitEach(tasks: ProposedTask[], ctx: { notePageId: string; assignees: Assignee[] }): void {
+  const EACH = /([A-Z][\p{L}]+)(?: [A-Z][\p{L}]+)?,? and ([A-Z][\p{L}]+)(?: [A-Z][\p{L}]+)? (?:will |to |should |can )?each\b/u;
+  for (const t of [...tasks]) {
+    const m = EACH.exec(t.quote);
+    if (!m || !t.owner) continue;
+    const people = [matchAssignee(m[1], ctx.assignees), matchAssignee(m[2], ctx.assignees)];
+    if (people.some((p) => !p)) continue;
+    const other = people.find((p) => p!.name !== t.owner);
+    if (!other || people.every((p) => p!.name !== t.owner)) continue;
+    if (tasks.some((x) => x.owner === other.name && (x.quote === t.quote || sameWork(x.title, t.title)))) continue;
+    tasks.push({
+      ...t,
+      id: `p${tasks.length + 1}`,
+      owner: other.name,
+      key: writeKey(ctx.notePageId, `${t.title}|${other.name}`),
+      flags: [...t.flags.filter((f) => f !== "no_owner"), "split_from_each"],
+      reviewerNote: `Copied for ${other.name}: the note says each of them does this.`,
+    });
+  }
 }
 
 /** Same action item from the same note => same key, so re-running a note never writes it twice. */

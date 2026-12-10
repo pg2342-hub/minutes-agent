@@ -49,7 +49,9 @@ export type Flag =
   | "no_owner" // nobody was named
   | "due_before_meeting" // the date is earlier than the meeting
   | "quote_not_in_note" // the supporting quote is not in the note: possible invention
-  | "not_clearly_agreed"; // the model is not sure the work was agreed (a maybe, a condition)
+  | "not_clearly_agreed" // the model is not sure the work was agreed (a maybe, a condition)
+  | "nobody_took_it" // no owner, and the quote holds no commitment or stated need (often a decision)
+  | "split_from_each"; // "X and Y will each ...": a copy made for the second person
 
 export interface ProposedTask {
   /** Stable within a proposal: p1, p2, ... */
