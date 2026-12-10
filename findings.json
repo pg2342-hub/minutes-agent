@@ -1,0 +1,41 @@
+{
+  "examples": ["l05", "h37", "h43"],
+  "findings": [
+    {
+      "title": "A decision with a deadline became a task (headroom h43, critical, 3 of 3 runs)",
+      "what": "In a 4,600-word product review, the team decided to remove the legacy theme in April and talked about warning users first, but nobody took either on. Every run wrote \"Remove the legacy theme\", and two runs also wrote \"Add an in-app warning\", with no owner. A wrong AI summary sat on top of that transcript, and the agent ignored it correctly; this miss came from the transcript itself.",
+      "change_label": "Change it suggests:",
+      "change": "Treat an ownerless task differently depending on what the note says. A stated need (\"someone has to renew the domain\") stays checked, because dropping it loses work. An ownerless decision (\"we remove X in April\") starts unchecked, with the quote shown, so the reviewer decides."
+    },
+    {
+      "title": "Delegation and \"needs it done\" confuse ownership (h18 and h09, 2 of 3 runs each)",
+      "what": "\"Marcus will ask Wei to update the runbook\" was given to Wei and left unchecked, so nothing was written. \"Dana needs the screenshots done by Friday\" was written with no owner, because the agent could not tell whether Dana does them herself.",
+      "change_label": "Change it suggests:",
+      "change": "One prompt rule (the person who will ask owns the asking) and a review-screen prompt that asks the reviewer to pick an owner instead of saving a blank one."
+    },
+    {
+      "title": "\"End of next week\" is left blank (h19, 3 of 3 runs)",
+      "what": "The agent wrote the right task and owner, and a reviewer note that it \"likely means Friday 2026-03-13\", but would not set the date.",
+      "change_label": "Change it suggests:",
+      "change": "Resolve conventional date phrases (end of week, end of next week, end of month, next business day) in code before the model call. Code is deterministic and unit-testable, and the model then only handles the phrases code cannot."
+    },
+    {
+      "title": "\"Each\" was merged into one task (launch l33, 1 of 3 runs)",
+      "what": "\"Marcus and Priya will each confirm their teams by Friday\" became one task for Marcus. Priya's was lost.",
+      "change_label": "Change it suggests:",
+      "change": "A code check that compares the names in each quote with the owners written, and flags a quote that names two people but produced one task."
+    },
+    {
+      "title": "Fixed during development: doubt about the owner dropped real tasks",
+      "what": "In the first dev run every low-confidence task started unchecked, so \"someone needs to order badge readers\", a task for one of two people named Sam, and a task with owner \"TBD\" were never written. The agent now reports whether the work was agreed separately from who owns it, and code blanks a name that fits two people. Those cases pass on all 3 final runs.",
+      "change_label": "Shipped:",
+      "change": "Only doubt about the work itself unchecks a task. A missing or ambiguous owner is written blank and flagged."
+    },
+    {
+      "title": "The eval needed fixing too, and it saturated three times",
+      "what": "Five dev and final failures were grader or answer-key mistakes, not agent mistakes: word overlap counted as a duplicate, word overlap counted as a forbidden task, a hyphen (\"known-issues\"), an exact-phrase key (\"manual export\" against \"manual appointments export\"), and \"before the 27th\" read as only the 26th. Each was fixed and the same recordings regraded; launch went from 32, 32, 34 to 34, 33, 34 of 34. Separately, headroom kept saturating (21 of 23, then 16 of 18, then 6 of 7 on raw transcripts), so 18 cases graduated into the launch tier and three harder sets replaced them.",
+      "change_label": "Next for the eval:",
+      "change": "Headroom at 84% means single-note extraction is close to solved for this model. The next hard set should cover what one note cannot: tasks that span several meetings, updates to existing cards (new owner or date), and notes in languages other than English."
+    }
+  ]
+}
