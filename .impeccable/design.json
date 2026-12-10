@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T00:00:00Z",
+  "title": "Design System: Minutes",
+  "extensions": {
+    "colorMeta": {
+      "action-blue": {
+        "role": "primary",
+        "displayName": "Action Blue",
+        "canonical": "oklch(60.6% 0.167 253)",
+        "dark": "#2383e2",
+        "tonalRamp": [
+          "oklch(15% 0.061 253)",
+          "oklch(25% 0.084 253)",
+          "oklch(35% 0.107 253)",
+          "oklch(45% 0.131 253)",
+          "oklch(58% 0.161 253)",
+          "oklch(70% 0.145 253)",
+          "oklch(82% 0.117 253)",
+          "oklch(95% 0.087 253)"
+        ]
+      },
+      "action-blue-hover": {
+        "role": "primary",
+        "displayName": "Action Blue, Pressed",
+        "dark": "#0077d4"
+      },
+      "action-blue-wash": {
+        "role": "primary",
+        "displayName": "Blue Selection Wash",
+        "dark": "rgba(35, 131, 226, 0.22)"
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "dark": "#191919"
+      },
+      "sidebar": {
+        "role": "neutral",
+        "displayName": "Sidebar Stone",
+        "canonical": "oklch(97.6% 0.003 106)",
+        "dark": "#202020",
+        "tonalRamp": [
+          "oklch(15% 0.003 106)",
+          "oklch(25% 0.003 106)",
+          "oklch(35% 0.003 106)",
+          "oklch(45% 0.003 106)",
+          "oklch(58% 0.003 106)",
+          "oklch(70% 0.003 106)",
+          "oklch(82% 0.003 106)",
+          "oklch(95% 0.003 106)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Warm Ink",
+        "canonical": "oklch(32.9% 0.011 92)",
+        "dark": "rgba(255, 255, 255, 0.81)",
+        "tonalRamp": [
+          "oklch(15% 0.011 92)",
+          "oklch(25% 0.011 92)",
+          "oklch(35% 0.011 92)",
+          "oklch(45% 0.011 92)",
+          "oklch(58% 0.011 92)",
+          "oklch(70% 0.011 92)",
+          "oklch(82% 0.011 92)",
+          "oklch(95% 0.011 92)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "dark": "rgba(255, 255, 255, 0.55)"
+      },
+      "ink-tertiary": {
+        "role": "neutral",
+        "displayName": "Tertiary Ink",
+        "dark": "rgba(255, 255, 255, 0.4)"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "dark": "rgba(255, 255, 255, 0.07)"
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "dark": "rgba(255, 255, 255, 0.13)"
+      },
+      "hover-wash": {
+        "role": "neutral",
+        "displayName": "Hover Wash",
+        "dark": "rgba(255, 255, 255, 0.055)"
+      },
+      "hover-wash-soft": {
+        "role": "neutral",
+        "displayName": "Soft Hover Wash",
+        "dark": "rgba(255, 255, 255, 0.03)"
+      },
+      "press-wash": {
+        "role": "neutral",
+        "displayName": "Press Wash",
+        "dark": "rgba(255, 255, 255, 0.1)"
+      },
+      "block-ground": {
+        "role": "neutral",
+        "displayName": "Block Ground",
+        "dark": "rgba(255, 255, 255, 0.04)"
+      },
+      "code-ground": {
+        "role": "neutral",
+        "displayName": "Code Ground",
+        "dark": "rgba(255, 255, 255, 0.04)"
+      },
+      "error-red": {
+        "role": "status",
+        "displayName": "Error Red",
+        "canonical": "oklch(65.3% 0.183 24)",
+        "tonalRamp": [
+          "oklch(15% 0.054 24)",
+          "oklch(25% 0.08 24)",
+          "oklch(35% 0.106 24)",
+          "oklch(45% 0.131 24)",
+          "oklch(58% 0.165 24)",
+          "oklch(70% 0.172 24)",
+          "oklch(82% 0.141 24)",
+          "oklch(95% 0.107 24)"
+        ]
+      },
+      "error-red-ink": {
+        "role": "status",
+        "displayName": "Error Red Ink",
+        "dark": "rgb(255, 115, 105)"
+      },
+      "success-green-ink": {
+        "role": "status",
+        "displayName": "Success Green Ink",
+        "canonical": "oklch(55.8% 0.085 158)",
+        "dark": "rgb(82, 158, 114)",
+        "tonalRamp": [
+          "oklch(15% 0.036 158)",
+          "oklch(25% 0.048 158)",
+          "oklch(35% 0.06 158)",
+          "oklch(45% 0.072 158)",
+          "oklch(58% 0.082 158)",
+          "oklch(70% 0.068 158)",
+          "oklch(82% 0.054 158)",
+          "oklch(95% 0.038 158)"
+        ]
+      },
+      "chip-ink": {
+        "role": "tertiary",
+        "displayName": "Chip Ink",
+        "dark": "rgba(255, 255, 255, 0.81)"
+      },
+      "chip-gray": {
+        "role": "tertiary",
+        "displayName": "Gray Select",
+        "dark": "rgba(255, 255, 255, 0.094)"
+      },
+      "chip-brown": {
+        "role": "tertiary",
+        "displayName": "Brown Select",
+        "dark": "rgb(68, 42, 30)"
+      },
+      "chip-orange": {
+        "role": "tertiary",
+        "displayName": "Orange Select (doubt)",
+        "canonical": "oklch(91.8% 0.042 59)",
+        "dark": "rgb(92, 59, 35)",
+        "tonalRamp": [
+          "oklch(15% 0.006 59)",
+          "oklch(25% 0.006 59)",
+          "oklch(35% 0.009 59)",
+          "oklch(45% 0.014 59)",
+          "oklch(58% 0.022 59)",
+          "oklch(70% 0.029 59)",
+          "oklch(82% 0.036 59)",
+          "oklch(95% 0.04 59)"
+        ]
+      },
+      "chip-yellow": {
+        "role": "tertiary",
+        "displayName": "Yellow Select",
+        "canonical": "oklch(94.8% 0.050 86)",
+        "dark": "rgb(86, 67, 40)",
+        "tonalRamp": [
+          "oklch(15% 0.008 86)",
+          "oklch(25% 0.008 86)",
+          "oklch(35% 0.008 86)",
+          "oklch(45% 0.015 86)",
+          "oklch(58% 0.024 86)",
+          "oklch(70% 0.033 86)",
+          "oklch(82% 0.041 86)",
+          "oklch(95% 0.05 86)"
+        ]
+      },
+      "chip-green": {
+        "role": "tertiary",
+        "displayName": "Green Select",
+        "dark": "rgb(36, 61, 48)"
+      },
+      "chip-blue": {
+        "role": "tertiary",
+        "displayName": "Blue Select",
+        "dark": "rgb(20, 58, 78)"
+      },
+      "chip-purple": {
+        "role": "tertiary",
+        "displayName": "Purple Select",
+        "canonical": "oklch(91.3% 0.024 313)",
+        "dark": "rgb(60, 45, 73)",
+        "tonalRamp": [
+          "oklch(15% 0.004 313)",
+          "oklch(25% 0.004 313)",
+          "oklch(35% 0.005 313)",
+          "oklch(45% 0.008 313)",
+          "oklch(58% 0.013 313)",
+          "oklch(70% 0.017 313)",
+          "oklch(82% 0.021 313)",
+          "oklch(95% 0.023 313)"
+        ]
+      },
+      "chip-pink": {
+        "role": "tertiary",
+        "displayName": "Pink Select",
+        "dark": "rgb(78, 44, 60)"
+      },
+      "chip-red": {
+        "role": "tertiary",
+        "displayName": "Red Select",
+        "dark": "rgb(82, 46, 42)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Page Title",
+        "purpose": "Page titles only; 28px at 860px and below."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "In-page section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sub-section headings."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Description under a page title, max 64ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All UI and content text, including table cells, chips and buttons."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Source quote under each task title, secondary ink."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sidebar section labels, footers, meta lines, sentence case."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code blocks and inline code."
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu",
+        "value": "rgba(15,15,15,0.05) 0 0 0 1px, rgba(15,15,15,0.1) 0 3px 6px, rgba(15,15,15,0.2) 0 9px 24px",
+        "dark": "rgba(15,15,15,0.1) 0 0 0 1px, rgba(15,15,15,0.2) 0 3px 6px, rgba(15,15,15,0.4) 0 9px 24px",
+        "purpose": "Floating layers only: toast, open mobile drawer."
+      },
+      {
+        "name": "primary-edge",
+        "value": "inset 0 0 0 1px rgba(15,15,15,0.1), 0 1px 2px rgba(15,15,15,0.1)",
+        "purpose": "Crisp edge on the blue primary button."
+      },
+      {
+        "name": "inset-outline",
+        "value": "inset 0 0 0 1px rgba(55,53,47,0.16)",
+        "purpose": "Borders drawn as inset shadows: outline button, picker frame, focused textarea."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid rgba(35,131,226,0.57); outline-offset: 1px",
+        "purpose": "Global :focus-visible ring."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Expo-out for toggles, the drawer and the toast."
+      },
+      {
+        "name": "hover",
+        "value": "120ms ease",
+        "purpose": "Button background and empty-placeholder fades."
+      },
+      {
+        "name": "toggle",
+        "value": "160ms var(--ease)",
+        "purpose": "Toggle chevron rotation to 90deg."
+      },
+      {
+        "name": "drawer",
+        "value": "200ms var(--ease)",
+        "purpose": "Mobile sidebar slide-in."
+      },
+      {
+        "name": "toast-in",
+        "value": "220ms var(--ease)",
+        "purpose": "Toast rises 8px and fades in."
+      },
+      {
+        "name": "skeleton",
+        "value": "1.4s ease-in-out infinite",
+        "purpose": "Loading shimmer; off under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "860px",
+        "purpose": "Sidebar becomes a drawer, table becomes a list."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one blue action per view, such as the table's write button.",
+      "html": "<button class=\"ds-btn-primary\">Write 2 tasks</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:0;border-radius:6px;background:#2383e2;color:#fff;font:500 14px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;box-shadow:inset 0 0 0 1px rgba(15,15,15,.1),0 1px 2px rgba(15,15,15,.1);cursor:pointer;transition:background 120ms ease}.ds-btn-primary:hover{background:#0077d4}.ds-btn-primary:focus-visible{outline:2px solid rgba(35,131,226,.57);outline-offset:1px}.ds-btn-primary:disabled{opacity:.4;cursor:not-allowed}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Top-bar links and copy actions.",
+      "html": "<button class=\"ds-btn-ghost\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M3 13V8M8 13V3M13 13V6\"/></svg>Eval results</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:rgba(55,53,47,.65);font:500 14px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;cursor:pointer;transition:background 120ms ease}.ds-btn-ghost:hover{background:rgba(55,53,47,.06);color:rgb(55,53,47)}.ds-btn-ghost:focus-visible{outline:2px solid rgba(35,131,226,.57);outline-offset:1px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary commitment, such as Connect Notion in the top bar.",
+      "html": "<button class=\"ds-btn-outline\">Connect Notion</button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;height:28px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:rgb(55,53,47);font:500 14px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;box-shadow:inset 0 0 0 1px rgba(55,53,47,.16);cursor:pointer;transition:background 120ms ease}.ds-btn-outline:hover{background:rgba(55,53,47,.06)}.ds-btn-outline:focus-visible{outline:2px solid rgba(35,131,226,.57);outline-offset:1px}"
+    },
+    {
+      "name": "Select Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Owner and flag values in Notion's select tints; orange marks doubt.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chip\" style=\"background:rgb(253,236,200)\">Tomás Alvarez</span><span class=\"ds-chip\" style=\"background:rgb(232,222,238)\">Claude Opus 5.5</span><span class=\"ds-chip\" style=\"background:rgb(250,222,201)\">Name fits two people</span><span class=\"ds-chip\">No owner</span></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:4px}.ds-chip{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:3px;background:rgba(227,226,224,.5);color:rgb(50,48,44);font:400 14px/1 ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;white-space:nowrap}"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Notion-style sidebar items; current page is washed and inked.",
+      "html": "<nav class=\"ds-side\"><a class=\"ds-nav\" aria-current=\"page\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M8 2v12M2 8h12\"/></svg>Try it</a><a class=\"ds-nav\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><circle cx=\"8\" cy=\"8\" r=\"2.5\"/><circle cx=\"8\" cy=\"8\" r=\"5.5\"/></svg>Setup</a><div class=\"ds-side-label\">About</div><a class=\"ds-nav\" href=\"#\">Eval results</a></nav>",
+      "css": ".ds-side{width:240px;padding:6px 4px;background:#f7f7f5;display:flex;flex-direction:column;gap:1px;font:14px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}.ds-nav{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;border-radius:6px;color:rgba(55,53,47,.65);font-weight:500;text-decoration:none}.ds-nav svg{color:rgba(55,53,47,.5)}.ds-nav:hover{background:rgba(55,53,47,.06)}.ds-nav[aria-current=page]{background:rgba(55,53,47,.06);color:rgb(55,53,47)}.ds-nav:focus-visible{outline:2px solid rgba(35,131,226,.57);outline-offset:1px}.ds-side-label{font-size:12px;font-weight:500;color:rgba(55,53,47,.5);padding:14px 10px 4px}"
+    },
+    {
+      "name": "Callout",
+      "kind": "card",
+      "refersTo": "callout",
+      "description": "Notion callout block; tinted variants carry state.",
+      "html": "<div class=\"ds-callout\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\"><path d=\"M8 1.8l5 2v4c0 3-2.2 5.2-5 6.4-2.8-1.2-5-3.4-5-6.4v-4z\"/></svg><p>Nothing is written until you connect Notion and press Write.</p></div>",
+      "css": ".ds-callout{display:flex;gap:10px;padding:14px 16px 14px 12px;border-radius:4px;background:rgba(242,241,238,.6);color:rgb(55,53,47);font:14px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}.ds-callout svg{flex:none;margin-top:2px;color:rgba(55,53,47,.65)}.ds-callout p{margin:0}"
+    },
+    {
+      "name": "Property Row",
+      "kind": "input",
+      "refersTo": "property-row",
+      "description": "Key and editable value under a page title; value washes on hover.",
+      "html": "<div class=\"ds-prop\"><div class=\"ds-prop-key\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><rect x=\"2.2\" y=\"3.2\" width=\"11.6\" height=\"10.6\" rx=\"2\"/><path d=\"M2.2 6.6h11.6\"/></svg>Meeting date</div><div class=\"ds-prop-val\" tabindex=\"0\">Mar 4, 2026</div></div>",
+      "css": ".ds-prop{display:grid;grid-template-columns:160px 1fr;min-height:34px;font:14px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:rgb(55,53,47)}.ds-prop-key{display:flex;align-items:center;gap:6px;height:34px;padding:0 6px;color:rgba(55,53,47,.65)}.ds-prop-key svg{color:rgba(55,53,47,.5)}.ds-prop-val{display:flex;align-items:center;padding:4px 8px;border-radius:4px;font-variant-numeric:tabular-nums;cursor:pointer}.ds-prop-val:hover{background:rgba(55,53,47,.06)}.ds-prop-val:focus-visible{outline:2px solid rgba(35,131,226,.57);outline-offset:1px}"
+    },
+    {
+      "name": "Task Table Row",
+      "kind": "custom",
+      "refersTo": "table-cell",
+      "description": "Signature: a database row with checkbox, editable title, source quote, owner chip and due date.",
+      "html": "<table class=\"ds-tv\"><thead><tr><th style=\"width:40px\"></th><th>Task</th><th style=\"width:150px\">Owner</th><th style=\"width:130px\">Due</th></tr></thead><tbody><tr><td><input type=\"checkbox\" class=\"ds-box\" checked aria-label=\"Write\"></td><td><div class=\"ds-title\">Send Larch Dental their usage summary</div><p class=\"ds-quote\">Tomás will send Larch their usage summary first, by Thursday.</p></td><td><span class=\"ds-chip\">Tomás Alvarez</span></td><td>Mar 5, 2026</td></tr></tbody></table>",
+      "css": ".ds-tv{width:100%;border-collapse:collapse;table-layout:fixed;font:14px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:rgb(55,53,47)}.ds-tv th{height:34px;text-align:left;font-weight:400;color:rgba(55,53,47,.65);padding:0 8px;border-bottom:1px solid rgba(55,53,47,.09)}.ds-tv td{vertical-align:top;padding:7px 8px;border-bottom:1px solid rgba(55,53,47,.09);font-variant-numeric:tabular-nums}.ds-tv th+th,.ds-tv td+td{border-left:1px solid rgba(55,53,47,.09)}.ds-tv tbody tr:hover td{background:rgba(55,53,47,.03)}.ds-title{font-weight:500}.ds-quote{margin:3px 0 0;padding-left:10px;box-shadow:inset 2px 0 0 rgba(55,53,47,.16);color:rgba(55,53,47,.65);font-size:13px;line-height:1.45}.ds-chip{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:3px;background:rgb(253,236,200);color:rgb(50,48,44);line-height:1}.ds-box{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:2px 0 0;border-radius:3px;box-shadow:inset 0 0 0 1.5px rgba(55,53,47,.65);display:grid;place-items:center;cursor:pointer}.ds-box:checked{background:#2383e2;box-shadow:none}.ds-box:checked::after{content:'';width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}.ds-box:focus-visible{outline:2px solid rgba(35,131,226,.57);outline-offset:1px}"
+    },
+    {
+      "name": "View Tabs",
+      "kind": "nav",
+      "refersTo": "view-tab",
+      "description": "Database view tabs; selected tab gets a 2px ink underline on the bar hairline.",
+      "html": "<div class=\"ds-views\" role=\"tablist\"><button class=\"ds-view\" role=\"tab\" aria-selected=\"true\">Recorded examples</button><button class=\"ds-view\" role=\"tab\" aria-selected=\"false\">Paste a note</button></div>",
+      "css": ".ds-views{display:flex;gap:2px;border-bottom:1px solid rgba(55,53,47,.09)}.ds-view{position:relative;height:34px;padding:0 8px;border:0;border-radius:4px 4px 0 0;background:transparent;color:rgba(55,53,47,.65);font:500 14px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;cursor:pointer}.ds-view:hover{background:rgba(55,53,47,.03);color:rgb(55,53,47)}.ds-view[aria-selected=true]{color:rgb(55,53,47)}.ds-view[aria-selected=true]::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:rgb(55,53,47)}.ds-view:focus-visible{outline:2px solid rgba(35,131,226,.57);outline-offset:1px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Page Next Door",
+    "overview": "Minutes is a Notion page that happens to live on another server. The user pinned the world: mirror Notion's design language almost exactly, because the product sits beside Notion and should feel native there, while never using Notion's logo or wordmark or implying Notion made it. Every surface is a page: a 240px warm-gray sidebar, a breadcrumb top bar, an emoji page icon, a 40px bold title, a property block, view tabs, and a database table view. Proposed tasks are rows in that table, each with its source quote under the title, and every cell edits in place the way Notion's do.\n\nDensity is Notion's: 14px text, 30 to 36px rows, hairline separators instead of boxes, washes instead of fills on hover. Color comes almost entirely from select-chip tints (owners and flags) and from one blue that only ever means \"the primary action\" or a checked box. Depth is nearly absent; the page is flat, and the few shadows belong to buttons and floating layers.\n\nThe system rejects the generic SaaS dashboard: no cards, no hero, no gradients, no marketing sections. Everything a visitor sees is a block Notion users already know.",
+    "keyCharacteristics": [
+      "Notion page anatomy: sidebar, breadcrumbs, emoji page icon, bold title, properties, view tabs, table view.",
+      "Warm ink rgb(55, 53, 47) and its alpha steps do all text, lines and washes.",
+      "Select-chip tints carry owner identity and flag severity; nothing else is colored.",
+      "Notion blue is reserved for the primary action and checked checkboxes.",
+      "Flat surfaces; hover is a 6% ink wash, not a lift.",
+      "Light and dark themes follow the operating system, with Notion's dark grounds."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Action Blue appears only on the primary action and checked checkboxes. One blue button per view; links are warm ink with an underline, never blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tint Is Identity Rule",
+        "body": "Chip tints encode a person or a flag severity. A chip's color is never decoration and never chosen per screen.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Count Rule",
+        "body": "Every count, date, duration and cost uses tabular numerals (`font-variant-numeric: tabular-nums`).",
+        "section": "typography"
+      },
+      {
+        "name": "The Wash Not Lift Rule",
+        "body": "Hover never moves or shadows an element; it lays a 3 to 6% ink wash under it.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do build every new surface as a Notion page: sidebar, breadcrumb top bar, emoji page icon (56px; 36px at 860px and below), 40px bold title, lede, property block, then blocks.",
+      "Do keep Action Blue to the primary action and checked checkboxes; one blue button per view.",
+      "Do color people and flags with the chip tints, hashing owners to a stable tint and using orange for doubt.",
+      "Do draw UI and property icons from the one 16px set (1.4 stroke, round caps, currentColor), tertiary ink in keys and headers.",
+      "Do separate with 1px hairlines between rows and sections, and show hover as an ink wash.",
+      "Do define every theme value as a token with a dark-mode counterpart that follows `prefers-color-scheme`.",
+      "Do use tabular numerals for every count, date and cost."
+    ],
+    "donts": [
+      "Don't use Notion's logo, wordmark or any mark that implies Notion made Minutes; the brand mark is the drawn ink tile.",
+      "Don't add cards, a hero, gradients or marketing sections; the screen is a page, not a landing page.",
+      "Don't color links blue; links are ink with a strong-hairline underline that darkens on hover.",
+      "Don't introduce a second typeface or a display face; hierarchy is size and weight in the system stack.",
+      "Don't lift elements on hover or add shadows outside floating layers and the primary button's edge.",
+      "Don't use emoji anywhere but the page icon; every other icon is drawn."
+    ]
+  }
+}
