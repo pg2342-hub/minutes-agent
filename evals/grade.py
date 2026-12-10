@@ -34,7 +34,7 @@ PRICE_IN, PRICE_OUT = 4.00, 20.00  # $/M tokens; batch requests bill at half
 def golive(tier: str, label: str, out: Path, judge_mode: str) -> int:
     env = {**os.environ, "MINUTES_LABEL": label, "MINUTES_JUDGE": judge_mode, "PYTHONPATH": str(HERE)}
     cmd = [sys.executable, "-m", "golive_gate.cli", "run", str(HERE / f"golive.{tier}.yml"), "--out", str(out)]
-    return subprocess.run(cmd, env=env, cwd=HERE, capture_output=judge_mode == "collect").returncode
+    return subprocess.run(cmd, check=False, env=env, cwd=HERE, capture_output=judge_mode == "collect").returncode
 
 
 def judge_with_batch(prompts: list[str]) -> float:
@@ -113,7 +113,9 @@ def summarize(label: str, out_root: Path) -> dict:
                     if verdict["result"] == "fail":
                         failures[(tier, check)] += 1
                         if len(examples[f"{tier}:{check}"]) < 6:
-                            examples[f"{tier}:{check}"].append({"case": case["id"], "run": cr["run"], "reason": verdict["reason"]})
+                            examples[f"{tier}:{check}"].append(
+                                {"case": case["id"], "run": cr["run"], "reason": verdict["reason"]}
+                            )
     return {
         "tiers": tiers,
         "label": label,
@@ -138,7 +140,11 @@ def main() -> None:
 
     for tier in TIERS:
         golive(tier, args.label, out_root / "collect" / tier, "collect")
-    prompts = list(dict.fromkeys(json.loads(x)["prompt"] for x in collected.read_text().splitlines() if x.strip())) if collected.exists() else []
+    prompts = (
+        list(dict.fromkeys(json.loads(x)["prompt"] for x in collected.read_text().splitlines() if x.strip()))
+        if collected.exists()
+        else []
+    )
     tape = ROOT / "recordings" / "judge.jsonl"
     have = {json.loads(x)["prompt"] for x in tape.read_text().splitlines() if x.strip()} if tape.exists() else set()
     todo = [p for p in prompts if p not in have]

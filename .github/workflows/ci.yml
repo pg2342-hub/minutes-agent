@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx tsc -p web/tsconfig.json
+      - run: npm test
+      - run: npm run build
+
+  gate-recorded:
+    # Grades the last recorded final run (no keys needed): regression and launch must be GO.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "golive-gate==0.2.0" pyyaml ruff
+      - run: ruff check evals && ruff format --check evals
+      - name: Regression and launch tiers on the recorded final run
+        if: hashFiles('recordings/final.jsonl') != ''
+        working-directory: evals
+        env:
+          MINUTES_LABEL: final
+          PYTHONPATH: .
+        run: |
+          golive run golive.regression.yml --out ../reports/ci/regression
+          golive run golive.launch.yml --out ../reports/ci/launch
+          golive run golive.headroom.yml --out ../reports/ci/headroom
+          cat ../reports/ci/*/report.md >> "$GITHUB_STEP_SUMMARY"

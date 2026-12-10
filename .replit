@@ -1,0 +1,17 @@
+# Minutes on Replit. Stateless server (runs and write logs live in Postgres), so Autoscale is fine.
+modules = ["nodejs-22", "web"]
+run = "npm run build && npm start"
+
+[nix]
+channel = "stable-25_05"
+
+# Deployments ship GitHub's main branch, whatever state this workspace is in: the build fetches
+# main, installs the locked packages and builds. A push to GitHub plus a publish is a deploy.
+[deployment]
+deploymentTarget = "autoscale"
+build = ["bash", "-c", "git init -q && git fetch -q --depth=1 https://github.com/pg2342-hub/minutes-agent.git main && git reset -q --hard FETCH_HEAD && git rev-parse --short HEAD > .minutes-version && npm ci && npm run build"]
+run = ["npm", "start"]
+
+[[ports]]
+localPort = 8799
+externalPort = 80

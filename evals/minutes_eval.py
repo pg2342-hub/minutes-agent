@@ -259,7 +259,9 @@ def _judge_tape() -> dict[str, JudgeReply]:
     return _tape
 
 
-@checks.check("extra_tasks_are_real", text="Any task not on the answer key is still a real agreed action item (model judge).", critical=True)
+@checks.check(
+    "extra_tasks_are_real", text="Any task not on the answer key is still a real agreed action item (model judge).", critical=True
+)
 def extra_tasks_are_real(case, out):
     _, extra = assign(case, out)
     banned = case.expected.get("not") or []

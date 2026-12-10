@@ -1,0 +1,41 @@
+name: Regression tier (live)
+
+# On every push that changes the agent, its prompt or the regression cases: run the
+# regression tier for real (Notion sandbox + Claude Opus 5.5) once, and fail on NO-GO.
+on:
+  push:
+    branches: [main]
+    paths: ["src/core/**", "evals/cases/regression.yml", "evals/minutes_eval.py"]
+  workflow_dispatch:
+
+concurrency: regression-live
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      NOTION_EVAL_TOKEN: ${{ secrets.NOTION_EVAL_TOKEN }}
+      MINUTES_SANDBOX_PAGE: ${{ secrets.MINUTES_SANDBOX_PAGE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: pip install "golive-gate[claude]==0.2.0" pyyaml
+      - name: Run the regression tier once against the sandbox
+        run: npm run eval -- --label ci --tiers regression --runs 1
+      - name: Grade (judge runs live here, only for tasks not on the answer key)
+        working-directory: evals
+        env:
+          MINUTES_LABEL: ci
+          MINUTES_JUDGE: live
+          PYTHONPATH: .
+        run: |
+          golive run golive.regression.yml --runs 1 --out ../reports/ci-live/regression
+          cat ../reports/ci-live/regression/report.md >> "$GITHUB_STEP_SUMMARY"
