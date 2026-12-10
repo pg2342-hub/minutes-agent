@@ -25,7 +25,7 @@ function raw(tasks: Partial<RawProposal["tasks"][number]>[], already: RawProposa
       due_date: null,
       due_text: null,
       quote: "",
-      confidence: "high",
+      agreed: "yes",
       reviewer_note: null,
       ...t,
     })),
@@ -78,6 +78,19 @@ describe("guard", () => {
     expect(g.alreadyTracked).toHaveLength(0);
   });
 
+  it("keeps a task with no owner checked, and unchecks one that may not have been agreed", () => {
+    const g = guard(
+      raw([
+        { title: "Book the offsite caterer", owner: null, quote: "Marcus to book" },
+        { title: "Send pricing page to legal", owner: "Priya", quote: "Priya will send", agreed: "unclear" },
+      ]),
+      ctx,
+    );
+    expect(g.tasks[0].flags).toEqual(["no_owner"]);
+    expect(g.tasks[0].preselected).toBe(true);
+    expect(g.tasks[1].preselected).toBe(false);
+  });
+
   it("collapses the same task proposed twice", () => {
     const t = { title: "Send pricing page to legal", owner: "Priya", quote: "Priya will send" };
     expect(guard(raw([t, { ...t, title: "send  pricing page to Legal" }]), ctx).tasks).toHaveLength(1);
@@ -99,5 +112,8 @@ describe("helpers", () => {
     expect(sameWork("Draft Q3 hiring plan", "Draft the Q3 hiring plan")).toBe(true);
     expect(sameWork("Draft Q3 hiring plan", "Review Q3 budget")).toBe(false);
     expect(sameWork("Email Acme", "Email Acme about renewal pricing and contract terms")).toBe(false);
+    // the next step on a task is new work, even with the same nouns
+    expect(sameWork("Send security questionnaire to Brightline IT team", "Draft security questionnaire for Brightline")).toBe(false);
+    expect(sameWork("Write the Q3 hiring plan", "Draft Q3 hiring plan")).toBe(true);
   });
 });

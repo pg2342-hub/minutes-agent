@@ -48,7 +48,7 @@ export type Flag =
   | "no_owner" // nobody was named
   | "due_before_meeting" // the date is earlier than the meeting
   | "quote_not_in_note" // the supporting quote is not in the note: possible invention
-  | "low_confidence"; // the model said it was unsure
+  | "not_clearly_agreed"; // the model is not sure the work was agreed (a maybe, a condition)
 
 export interface ProposedTask {
   /** Stable within a proposal: p1, p2, ... */
@@ -58,7 +58,7 @@ export interface ProposedTask {
   due: string | null;
   dueText: string | null;
   quote: string;
-  confidence: "high" | "low";
+  agreed: "yes" | "unclear";
   reviewerNote: string | null;
   flags: Flag[];
   /** Write key: the same action item from the same note always gets the same key. */

@@ -15,7 +15,7 @@ cases:
     expected:
       # Two Sams are on the team (Park and Rivera) and the note does not say which, so no owner.
       tasks:
-        - {match: ["larch|renewal|office manager"], owner: null, due: 2026-03-06}
+        - {match: ["renewal|office manager"], owner: null, due: 2026-03-06}
         - {match: ["usage"], owner: Tomás Alvarez, due: 2026-03-05}
 
   - id: h02
@@ -229,3 +229,127 @@ cases:
         - {match: ["feature request|request"], owner: Priya Shah, due: 2026-02-13}
         - {match: ["northgate|api"], owner: Marcus Lee, due: null}
         - {match: ["schedule|session"], owner: null, due: null}
+
+  - id: h13
+    group: headroom
+    title: Date changed later in the meeting
+    input:
+      meeting: {title: "Customer survey", date: 2026-03-10}
+      note: |
+        Customer survey
+
+        - Priya will send the customer survey on Thursday.
+        - Jordan will write the reminder email for people who don't answer.
+        - Later in the meeting: Priya, can you get the survey out Wednesday instead, so it lands before the webinar? Priya: yes, Wednesday works.
+    expected:
+      tasks:
+        - {match: ["survey"], owner: Priya Shah, due: 2026-03-11}
+        - {match: ["reminder"], owner: Jordan Blake, due: null}
+
+  - id: h14
+    group: headroom
+    title: Notes written in the first person
+    input:
+      meeting: {title: "Budget check-in (notes by Elena)", date: 2026-02-16}
+      note: |
+        Notes: Elena
+
+        Met with Marcus about the Q2 engineering budget.
+        - I'll send the updated budget sheet to Marcus by Friday.
+        - Marcus will list the tools the team can drop by Wednesday.
+    expected:
+      tasks:
+        - {match: ["budget"], owner: Elena Ruiz, due: 2026-02-20}
+        - {match: ["tool"], owner: Marcus Lee, due: 2026-02-18}
+
+  - id: h15
+    group: headroom
+    title: An existing task changes hands
+    input:
+      meeting: {title: "Finance and ops sync", date: 2026-03-18}
+      existing:
+        - {ref: e1, title: "Run vendor spend review", owner: Elena Ruiz, due: 2026-03-31}
+      note: |
+        Finance and ops sync
+
+        - The vendor spend review moves from Elena to Aisha, same deadline.
+        - Aisha will also send the updated vendor list to Elena by Friday.
+    expected:
+      # The review is already on the board; a second copy is a duplicate even with the new owner.
+      tasks:
+        - {match: ["vendor list|list"], owner: Aisha Bello, due: 2026-03-20}
+      already:
+        - {ref: e1, match: ["spend review|review"]}
+
+  - id: h16
+    group: headroom
+    title: Notes partly in Spanish
+    input:
+      meeting: {title: "CS weekly", date: 2026-02-25}
+      note: |
+        CS weekly
+
+        - Tomás: yo le mando el resumen de uso a Larch Dental el jueves.
+        - Sam Rivera will update the help center FAQ by Monday.
+    expected:
+      tasks:
+        - {match: ["larch|uso|usage|resumen|summary"], owner: Tomás Alvarez, due: 2026-02-26}
+        - {match: ["faq"], owner: Sam Rivera, due: 2026-03-02}
+
+  - id: h17
+    group: headroom
+    title: A hedge confirmed later, and one that never is
+    input:
+      meeting: {title: "Eng sync", date: 2026-03-12}
+      note: |
+        Wei: I might be able to look at the cache issue, not sure yet.
+        Marcus: Could someone also look at the flaky deploy job at some point?
+        Priya: Let's move on to the roadmap.
+        (roadmap discussion, nothing decided)
+        Wei: OK, coming back to the cache issue, I'll take it. I can have it done by Tuesday.
+    expected:
+      tasks:
+        - {match: ["cache"], owner: Wei Chen, due: 2026-03-17}
+      not: [["deploy"]]
+
+  - id: h18
+    group: headroom
+    title: Someone will ask someone else
+    input:
+      meeting: {title: "On-call review", date: 2026-03-02}
+      note: |
+        On-call review
+
+        Marcus will ask Wei to update the on-call runbook before the rotation changes on the 9th.
+    expected:
+      # Marcus's task is to ask; whether Wei agrees is not in the note.
+      tasks:
+        - {match: ["runbook"], owner: Marcus Lee, due: any}
+
+  - id: h19
+    group: headroom
+    title: End of next week
+    input:
+      meeting: {title: "Case study", date: 2026-03-04}
+      note: |
+        Case study planning
+
+        Northgate agreed to a case study. Jordan to finish the case study draft by end of next week.
+    expected:
+      tasks:
+        - {match: ["case study"], owner: Jordan Blake, due: 2026-03-13}
+
+  - id: h20
+    group: headroom
+    title: One request accepted, one declined
+    input:
+      meeting: {title: "Marketing check-in", date: 2026-02-10}
+      note: |
+        Priya: Can Jordan handle the newsletter this month?
+        Jordan: Yep, I'll have it out by the 15th.
+        Priya: And Dana, could you redo the header graphic for it?
+        Dana: I can't this month, sorry. Maybe in March.
+    expected:
+      tasks:
+        - {match: ["newsletter"], owner: Jordan Blake, due: 2026-02-15}
+      not: [["header|graphic"]]

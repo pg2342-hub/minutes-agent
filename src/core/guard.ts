@@ -58,7 +58,7 @@ export function guard(
 
     const quoteFound = noteText.includes(normalize(r.quote)) || fuzzyContains(noteText, normalize(r.quote));
     if (!quoteFound) flags.push("quote_not_in_note");
-    if (r.confidence === "low") flags.push("low_confidence");
+    if (r.agreed === "unclear") flags.push("not_clearly_agreed");
 
     tasks.push({
       id: `p${tasks.length + 1}`,
@@ -67,12 +67,13 @@ export function guard(
       due,
       dueText: r.due_text,
       quote: r.quote,
-      confidence: r.confidence,
+      agreed: r.agreed,
       reviewerNote: r.reviewer_note,
       flags,
       key,
-      // Unknown owners and missing quotes need a person to look; owner-less tasks are still fine to write.
-      preselected: !flags.some((f) => f === "owner_unknown" || f === "quote_not_in_note" || f === "due_before_meeting" || f === "low_confidence"),
+      // Start unchecked only when the task itself is in doubt. A missing owner or date is not doubt
+      // about the task: it is written without one, and the review screen shows the gap.
+      preselected: !flags.some((f) => f === "owner_unknown" || f === "quote_not_in_note" || f === "due_before_meeting" || f === "not_clearly_agreed"),
     });
   });
 
@@ -107,18 +108,32 @@ const STOP = new Set(
 export function contentWords(s: string): string[] {
   return normalize(s)
     .split(" ")
-    .filter((w) => w.length > 2 && !STOP.has(w))
+    .filter((w) => (w.length > 2 || /\d/.test(w)) && !STOP.has(w))
     .map((w) => w.replace(/(ing|ed|es|s)$/, ""));
 }
 
-/** Two task titles describe the same work: most content words shared, in both directions. */
+/** Two task titles describe the same work: same lead verb, and most content words shared in both directions.
+ *  The verb matters: "Send the questionnaire" is the next step after "Draft the questionnaire", not a copy of it. */
 export function sameWork(a: string, b: string): boolean {
-  const x = new Set(contentWords(a));
-  const y = new Set(contentWords(b));
-  if (x.size < 2 || y.size < 2) return false;
+  if (leadVerb(a) !== leadVerb(b)) return false;
+  // The verbs already matched, so compare what is being worked on.
+  const x = new Set(contentWords(withoutLeadWord(a)));
+  const y = new Set(contentWords(withoutLeadWord(b)));
+  if (x.size < 1 || y.size < 1) return false;
   let both = 0;
   for (const w of x) if (y.has(w)) both++;
   return both / Math.min(x.size, y.size) >= 0.75 && both / Math.max(x.size, y.size) >= 0.5;
+}
+
+const VERB_ALIASES: Record<string, string> = { book: "reserve", reserve: "reserve", write: "draft", draft: "draft", email: "send", send: "send", share: "send", schedule: "schedule", set: "schedule", fix: "fix", resolve: "fix", review: "review", check: "review" };
+
+function withoutLeadWord(title: string): string {
+  return normalize(title).split(" ").slice(1).join(" ");
+}
+
+function leadVerb(title: string): string {
+  const w = normalize(title).split(" ")[0] ?? "";
+  return VERB_ALIASES[w] ?? w;
 }
 
 export function normalize(s: string): string {

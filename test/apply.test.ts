@@ -16,8 +16,8 @@ function proposal(): Proposal {
     note: { pageId: "n1", url: "https://notion.so/n1", title: "Sync", meetingDate: "2026-03-04" },
     dataSourceId: "ds",
     tasks: [
-      { id: "p1", title: "Send deck", owner: "Priya Shah", due: "2026-03-06", dueText: "Friday", quote: "send the deck", confidence: "high", reviewerNote: null, flags: [], key: "mn_a", preselected: true },
-      { id: "p2", title: "Book room", owner: null, due: null, dueText: null, quote: "book a room", confidence: "high", reviewerNote: null, flags: ["no_owner"], key: "mn_b", preselected: true },
+      { id: "p1", title: "Send deck", owner: "Priya Shah", due: "2026-03-06", dueText: "Friday", quote: "send the deck", agreed: "yes", reviewerNote: null, flags: [], key: "mn_a", preselected: true },
+      { id: "p2", title: "Book room", owner: null, due: null, dueText: null, quote: "book a room", agreed: "yes", reviewerNote: null, flags: ["no_owner"], key: "mn_b", preselected: true },
     ],
     alreadyTracked: [],
     notTasks: [],

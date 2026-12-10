@@ -6,7 +6,7 @@ const FLAG_TEXT: Record<Flag, string> = {
   no_owner: "No owner named",
   due_before_meeting: "Date is before the meeting",
   quote_not_in_note: "Quote not found in the note",
-  low_confidence: "Agent was unsure",
+  not_clearly_agreed: "May not have been agreed",
 };
 
 interface Draft {

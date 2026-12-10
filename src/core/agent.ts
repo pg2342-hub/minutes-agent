@@ -19,7 +19,7 @@ export const RawProposal = z.object({
       due_date: z.string().nullable(),
       due_text: z.string().nullable(),
       quote: z.string(),
-      confidence: z.enum(["high", "low"]),
+      agreed: z.enum(["yes", "unclear"]),
       reviewer_note: z.string().nullable(),
     }),
   ),

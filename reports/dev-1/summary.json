@@ -1,0 +1,121 @@
+{
+  "tiers": {
+    "regression": {
+      "decision": "go",
+      "by_run": [
+        {
+          "run": 1,
+          "passed": 11,
+          "total": 12,
+          "critical": 0
+        }
+      ],
+      "cases": 12,
+      "judge_cost_usd": 0.0
+    },
+    "launch": {
+      "decision": "go",
+      "by_run": [
+        {
+          "run": 1,
+          "passed": 16,
+          "total": 16,
+          "critical": 0
+        }
+      ],
+      "cases": 16,
+      "judge_cost_usd": 0.0
+    },
+    "headroom": {
+      "decision": "go",
+      "by_run": [
+        {
+          "run": 1,
+          "passed": 9,
+          "total": 12,
+          "critical": 0
+        }
+      ],
+      "cases": 12,
+      "judge_cost_usd": 0.0
+    }
+  },
+  "label": "dev-1",
+  "runs_recorded": 40,
+  "errors": [],
+  "latency_ms": {
+    "p50": 8816,
+    "p95": 12664,
+    "model_p50": 4429
+  },
+  "cost_per_run_usd": 0.01289,
+  "agent_cost_total_usd": 0.5157,
+  "failures": [
+    {
+      "tier": "headroom",
+      "check": "expected_tasks_written",
+      "count": 3
+    },
+    {
+      "tier": "regression",
+      "check": "expected_tasks_written",
+      "count": 1
+    },
+    {
+      "tier": "headroom",
+      "check": "owners_right",
+      "count": 1
+    },
+    {
+      "tier": "headroom",
+      "check": "dates_right",
+      "count": 1
+    }
+  ],
+  "failure_examples": {
+    "regression:expected_tasks_written": [
+      {
+        "case": "r04",
+        "run": 1,
+        "reason": "missing: badge"
+      }
+    ],
+    "headroom:expected_tasks_written": [
+      {
+        "case": "h01",
+        "run": 1,
+        "reason": "missing: usage"
+      },
+      {
+        "case": "h09",
+        "run": 1,
+        "reason": "missing: screenshot"
+      },
+      {
+        "case": "h12",
+        "run": 1,
+        "reason": "missing: schedule|session"
+      }
+    ],
+    "headroom:owners_right": [
+      {
+        "case": "h01",
+        "run": 1,
+        "reason": "'Send Larch Dental their usage summary' owner 'Tom\u00e1s Alvarez', should be None"
+      }
+    ],
+    "headroom:dates_right": [
+      {
+        "case": "h01",
+        "run": 1,
+        "reason": "'Send Larch Dental their usage summary' due 2026-03-05, should be 2026-03-06"
+      }
+    ]
+  },
+  "decisions": {
+    "regression": "go",
+    "launch": "go",
+    "headroom": "go"
+  },
+  "judge_cost_new_usd": 0.0
+}

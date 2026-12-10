@@ -14,7 +14,7 @@ Writing each task
 - due_date: a date in YYYY-MM-DD, worked out from the meeting date. A weekday name ("Friday", "by Thursday") means the next such day after the meeting date. "End of week" means the Friday of the meeting's week (the meeting day itself if it is a Friday). "End of month" means the last day of that month. "Tomorrow" means the day after the meeting. If the note gives no day, or only something vague ("next week", "soon", "after the launch" with no launch date in the note), use null and copy the phrase into due_text. Never guess a date.
 - due_text: the words in the note that set the date, or null.
 - quote: the shortest exact span from the note, copied character for character, that shows the task was agreed. Do not paraphrase or join separate lines.
-- confidence: "low" if you had to guess who owns it or whether it was really agreed; otherwise "high".
+- agreed: "yes" if the note shows someone committed to or was given this work; "unclear" if it is a maybe, conditional, or you are not sure it was agreed at all. Do not use "unclear" just because the owner or date is missing: leave those fields null and the reviewer fills them in.
 - reviewer_note: one short sentence for the reviewer when something is uncertain, otherwise null.
 
 Tasks that already exist

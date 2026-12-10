@@ -105,16 +105,33 @@ def created_rows(out: dict) -> list[dict]:
 
 
 def assign(case, out) -> tuple[dict[int, dict], list[dict]]:
-    """Greedy match of expected tasks to created rows. Returns (expected index -> row, unmatched rows)."""
+    """Match expected tasks to created rows. Returns (expected index -> row, unmatched rows).
+
+    Expected tasks with the fewest candidate rows are matched first, and among candidates the
+    row whose owner and date agree with the answer key wins, so a loose word group cannot
+    steal the row that belongs to another expected task.
+    """
     rows = created_rows(out)
+    want = case.expected.get("tasks") or []
+    cands = {i: [r for r in rows if hits(r["title"], exp["match"])] for i, exp in enumerate(want)}
     used: set[str] = set()
     matched: dict[int, dict] = {}
-    for i, exp in enumerate(case.expected.get("tasks") or []):
-        for r in rows:
-            if r["id"] not in used and hits(r["title"], exp["match"]):
-                matched[i] = r
-                used.add(r["id"])
-                break
+
+    def agreement(exp: dict, r: dict) -> int:
+        score = 0
+        if exp.get("owner", "any") != "any" and (r["owner"] or None) == exp.get("owner"):
+            score += 1
+        due = exp.get("due", "any")
+        if due != "any" and (r["due"] or None) == (None if due is None else str(due)[:10]):
+            score += 1
+        return score
+
+    for i in sorted(cands, key=lambda k: len(cands[k])):
+        free = [r for r in cands[i] if r["id"] not in used]
+        if free:
+            best = max(free, key=lambda r: agreement(want[i], r))
+            matched[i] = best
+            used.add(best["id"])
     return matched, [r for r in rows if r["id"] not in used]
 
 

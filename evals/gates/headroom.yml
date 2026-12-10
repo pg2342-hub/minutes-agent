@@ -6,4 +6,4 @@ gate:
   rules:
     - name: headroom cases (report only)
       group: headroom
-      min_pass: 0
+      min_pass_rate: 0.0

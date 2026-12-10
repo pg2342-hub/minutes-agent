@@ -31,9 +31,11 @@ JUDGE_MODEL = "claude-opus-5-5"
 PRICE_IN, PRICE_OUT = 4.00, 20.00  # $/M tokens; batch requests bill at half
 
 
-def golive(tier: str, label: str, out: Path, judge_mode: str) -> int:
+def golive(tier: str, label: str, out: Path, judge_mode: str, runs: int | None = None) -> int:
     env = {**os.environ, "MINUTES_LABEL": label, "MINUTES_JUDGE": judge_mode, "PYTHONPATH": str(HERE)}
-    cmd = [sys.executable, "-m", "golive_gate.cli", "run", str(HERE / f"golive.{tier}.yml"), "--out", str(out)]
+    cmd = [sys.executable, "-m", "golive_gate.cli", "run", str(HERE / f"golive.{tier}.yml"), "--out", str(out)] + (
+        ["--runs", str(runs)] if runs else []
+    )
     return subprocess.run(cmd, check=False, env=env, cwd=HERE, capture_output=judge_mode == "collect").returncode
 
 
@@ -133,13 +135,14 @@ def summarize(label: str, out_root: Path) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", default="final")
+    ap.add_argument("--runs", type=int, default=None, help="override runs (dev recordings have 1)")
     args = ap.parse_args()
     out_root = ROOT / "reports" / args.label
     collected = ROOT / "recordings" / f"{args.label}.judge-prompts.jsonl"
     collected.unlink(missing_ok=True)
 
     for tier in TIERS:
-        golive(tier, args.label, out_root / "collect" / tier, "collect")
+        golive(tier, args.label, out_root / "collect" / tier, "collect", args.runs)
     prompts = (
         list(dict.fromkeys(json.loads(x)["prompt"] for x in collected.read_text().splitlines() if x.strip()))
         if collected.exists()
@@ -153,7 +156,7 @@ def main() -> None:
     collected.unlink(missing_ok=True)
 
     for tier in TIERS:
-        code = golive(tier, args.label, out_root / tier, "replay")
+        code = golive(tier, args.label, out_root / tier, "replay", args.runs)
         print(f"{tier}: exit {code}")
     summary = summarize(args.label, out_root)
     summary["judge_cost_new_usd"] = round(judge_cost, 4)
