@@ -306,10 +306,21 @@ function Workspace({ me }: { me: Me | null }) {
   const [results, setResults] = useState<WriteResult[] | null>(null);
   const [busy, setBusy] = useState<"" | "propose" | "write">("");
   const [error, setError] = useState<string | null>(null);
+  const [starter, setStarter] = useState<{ noteTitle: string; databaseTitle: string } | null>(null);
 
   useEffect(() => {
     if (!me?.connected) return;
     api<{ databases: { id: string; title: string }[] }>("/api/databases").then((r) => setDbs(r.databases)).catch((e) => setError(e.message));
+    // If Notion copied the starter page during sign-in, select its note and task database.
+    api<{ starter: { noteId: string; noteTitle: string; dataSourceId: string; databaseTitle: string } | null }>("/api/starter")
+      .then((r) => {
+        if (!r.starter) return;
+        setStarter(r.starter);
+        setNoteId(r.starter.noteId);
+        setDbId(r.starter.dataSourceId);
+        setDbs((d) => (d.some((x) => x.id === r.starter!.dataSourceId) ? d : [{ id: r.starter!.dataSourceId, title: r.starter!.databaseTitle }, ...d]));
+      })
+      .catch(() => {});
   }, [me?.connected]);
   useEffect(() => {
     if (!me?.connected) return;
@@ -328,6 +339,10 @@ function Workspace({ me }: { me: Me | null }) {
         <div className="page-icon" aria-hidden="true">🔌</div>
         <h1 className="page-title">Connect Notion</h1>
         <p className="page-lede">Minutes needs access to a meeting note and the task database to fill. You choose exactly which pages to share on Notion's screen.</p>
+        <div className="callout gray">
+          <Icons.info />
+          <p>No note or task database to try it on? On Notion's screen, choose <b>Use a template provided by the developer</b>. Minutes copies a sample meeting note and task database into your workspace and selects them for you.</p>
+        </div>
         {me.oauth ? (
           <a className="btn btn-primary" href="/oauth/start"><Icons.plug /> Connect Notion</a>
         ) : (
@@ -372,6 +387,12 @@ function Workspace({ me }: { me: Me | null }) {
       <div className="page-icon" aria-hidden="true">🗂️</div>
       <h1 className="page-title">{me.workspace || "Your workspace"}</h1>
       <p className="page-lede">Pick a meeting note and the task database to fill. Only pages you shared with Minutes show up here.</p>
+      {starter && (
+        <div className="callout gray">
+          <Icons.info />
+          <p>The sample <b>{starter.noteTitle}</b> note and <b>{starter.databaseTitle}</b> database are now in your workspace, and selected below. Press <b>Draft tasks</b> to see what Minutes proposes.</p>
+        </div>
+      )}
 
       <div className="props">
         <Prop icon={<Icons.database />} name="Task database" editable>
@@ -395,7 +416,7 @@ function Workspace({ me }: { me: Me | null }) {
         <ul className="picker-list" role="listbox" aria-label="Meeting notes">
           {notes === null && <li className="picker-empty">Loading pages…</li>}
           {notes?.length === 0 && (
-            <li className="picker-empty">No pages yet. In Notion, open a meeting note, then ••• → Connections → Minutes.</li>
+            <li className="picker-empty">No pages yet. In Notion, open a meeting note, then ••• → Connections → Minutes. Sharing a page also shares the pages and databases inside it.</li>
           )}
           {notes?.map((n) => (
             <li key={n.id}>

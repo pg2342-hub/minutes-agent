@@ -111,6 +111,14 @@ app.get("/oauth/callback", async (c) => {
     token: tok.access_token,
     refreshToken: tok.refresh_token,
   });
+  // When the user picked the starter template on Notion's screen, Notion copied it into their
+  // workspace; remember that page so the app can preselect its note and task database.
+  const tpl = (tok as { duplicated_template_id?: string | null }).duplicated_template_id;
+  if (tpl) {
+    await setSignedCookie(c, "mn_tpl", tpl, SECRET, { httpOnly: true, secure, sameSite: "Lax", maxAge: 60 * 60 * 24 * 30, path: "/" });
+  } else {
+    deleteCookie(c, "mn_tpl", { path: "/" });
+  }
   await setSignedCookie(c, "mn_ws", tok.workspace_id, SECRET, {
     httpOnly: true,
     secure,
@@ -141,12 +149,59 @@ app.get("/api/notes", async (c) => {
       page_size: 25,
     }),
   );
-  const pages = res.results.filter(isFullPage).map((p) => ({
-    id: p.id,
-    title: Object.values(p.properties).find((v) => v.type === "title")?.title.map((t) => t.plain_text).join("") || "Untitled",
-    edited: p.last_edited_time,
-  }));
+  // Rows of a database are tasks, not meeting notes.
+  const pages = res.results
+    .filter(isFullPage)
+    .filter((p) => p.parent.type !== "data_source_id" && p.parent.type !== "database_id")
+    .map((p) => ({
+      id: p.id,
+      title: Object.values(p.properties).find((v) => v.type === "title")?.title.map((t) => t.plain_text).join("") || "Untitled",
+      edited: p.last_edited_time,
+    }));
+  if (!c.req.query("q")) {
+    const tpl = await getSignedCookie(c, SECRET, "mn_tpl");
+    if (tpl) {
+      const inside = await childrenOf(g.notion, tpl).catch(() => null);
+      for (const n of [...(inside?.pages ?? [])].reverse()) {
+        if (!pages.some((p) => sameId(p.id, n.id))) pages.unshift({ ...n, edited: new Date().toISOString() });
+      }
+    }
+  }
   return c.json({ pages });
+});
+
+/** Child pages and databases directly inside a page (Notion search can lag right after sharing). */
+async function childrenOf(notion: NotionGateway, pageId: string) {
+  const res = await notion.call((cl) => cl.blocks.children.list({ block_id: pageId, page_size: 100 }));
+  const pages: { id: string; title: string }[] = [];
+  const databases: { id: string; title: string }[] = [];
+  for (const b of res.results) {
+    if (!("type" in b)) continue;
+    if (b.type === "child_page") pages.push({ id: b.id, title: b.child_page.title || "Untitled" });
+    if (b.type === "child_database") {
+      const db = await notion.call((cl) => cl.databases.retrieve({ database_id: b.id })).catch(() => null);
+      const ds = db && "data_sources" in db ? db.data_sources[0] : undefined;
+      if (ds) databases.push({ id: ds.id, title: ds.name || b.child_database.title || "Untitled" });
+    }
+  }
+  return { pages, databases };
+}
+
+function sameId(a: string, b: string): boolean {
+  return a.replace(/-/g, "") === b.replace(/-/g, "");
+}
+
+/** The starter template copied during sign-in, if any: its note and task database, for preselection. */
+app.get("/api/starter", async (c) => {
+  const g = await gatewayFor(c);
+  if (!g) return c.json({ error: "not connected" }, 401);
+  const tpl = await getSignedCookie(c, SECRET, "mn_tpl");
+  if (!tpl) return c.json({ starter: null });
+  const inside = await childrenOf(g.notion, tpl).catch(() => null);
+  const note = inside?.pages[0];
+  const db = inside?.databases[0];
+  if (!note || !db) return c.json({ starter: null });
+  return c.json({ starter: { noteId: note.id, noteTitle: note.title, dataSourceId: db.id, databaseTitle: db.title } });
 });
 
 /** Databases the user shared with Minutes (candidates for the task database). */
@@ -160,6 +215,18 @@ app.get("/api/databases", async (c) => {
     id: d.id,
     title: d.title.map((t) => t.plain_text).join("") || "Untitled",
   }));
+  // Notion search can take a while to list a database right after it is shared, so also look
+  // inside the starter page and the most recent shared pages that are not database rows.
+  const tpl = await getSignedCookie(c, SECRET, "mn_tpl");
+  const recent = await g.notion
+    .call((cl) => cl.search({ filter: { property: "object", value: "page" }, sort: { direction: "descending", timestamp: "last_edited_time" }, page_size: 10 }))
+    .then((r) => r.results.filter(isFullPage).filter((p) => p.parent.type !== "data_source_id" && p.parent.type !== "database_id").map((p) => p.id))
+    .catch(() => [] as string[]);
+  const roots = [...(tpl ? [tpl] : []), ...recent.filter((id) => !tpl || !sameId(id, tpl))].slice(0, 4);
+  for (const root of roots) {
+    const inside = await childrenOf(g.notion, root).catch(() => null);
+    for (const d of inside?.databases ?? []) if (!sources.some((s) => sameId(s.id, d.id))) sources.push(d);
+  }
   return c.json({ databases: sources });
 });
 
