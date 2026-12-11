@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/pg2342-hub/minutes-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/pg2342-hub/minutes-agent/actions/workflows/ci.yml)
 
+Live app: https://minutes-notion-agent.replit.app (sign in with Notion, or try the demo without signing in)
 Eval results: https://pranavgudise.dev/minutes-agent/
 
 Minutes reads a meeting note in Notion and drafts the follow-up tasks for a team's task database, each with an owner, a due date and a link back to the note. You check the list before anything is written, and work already on the board is not added twice. It runs on the public Notion API and Claude Opus 5.5.

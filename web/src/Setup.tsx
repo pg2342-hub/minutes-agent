@@ -9,13 +9,13 @@ interface Status {
 }
 
 const SITE = "https://pranavgudise.dev/minutes-agent";
-const PROD_REDIRECT = "https://minutes-agent.replit.app/oauth/callback";
+const PROD_REDIRECT = "https://minutes-notion-agent.replit.app/oauth/callback";
 const LOCAL_REDIRECT = "http://localhost:8799/oauth/callback";
 const SECRETS: [string, string][] = [
   ["NOTION_OAUTH_CLIENT_ID", "The OAuth client ID from step 1"],
   ["NOTION_OAUTH_CLIENT_SECRET", "The OAuth client secret from step 1"],
   ["ANTHROPIC_API_KEY", "An Anthropic API key (console.anthropic.com, API keys)"],
-  ["BASE_URL", "The app's public address: https://minutes-agent.replit.app"],
+  ["BASE_URL", "The app's public address: https://minutes-notion-agent.replit.app"],
   ["MINUTES_SECRET", "32+ random characters; use the one generated below"],
 ];
 
