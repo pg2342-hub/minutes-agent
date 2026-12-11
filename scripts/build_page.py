@@ -243,7 +243,54 @@ def pct(xs, p):
     return xs[lo] + (xs[hi] - xs[lo]) * (k - lo)
 
 
-def build(label: str) -> str:
+def compare_section(label: str, compare: str, findings: dict) -> str:
+    """Before and after: the same 71 cases, v1 (compare) against v2 (label), per tier and per changed case."""
+
+    def load_runs(lab):
+        out, tiers = {}, {}
+        for t, _name, _ in TIERS:
+            r = json.loads((ROOT / "reports" / lab / t / "results.json").read_text())
+            for c in r["cases"]:
+                out[c["id"]] = [x["passed"] for x in c["runs"]]
+            tiers[t] = {
+                "all": sum(all(x["passed"] for x in c["runs"]) for c in r["cases"]),
+                "n": len(r["cases"]),
+                "crit": sum(x["critical"] for x in r["summary"]["by_run"]),
+                "per": [x["passed"] for x in r["summary"]["by_run"]],
+            }
+        s = json.loads((ROOT / "reports" / lab / "summary.json").read_text())
+        return out, tiers, s
+
+    a, ta, sa = load_runs(compare)
+    b, tb, sb = load_runs(label)
+    rows = "".join(
+        f"<tr><td>{name}</td><td class='n'>{ta[t]['all']} of {ta[t]['n']}</td><td class='n'>{tb[t]['all']} of {tb[t]['n']}</td>"
+        f"<td class='n'>{ta[t]['crit']} &rarr; {tb[t]['crit']}</td></tr>"
+        for t, name, _ in TIERS
+    )
+    rows += (
+        f"<tr><td>Note to review list, p50</td><td class='n'>{sa['latency_ms']['p50'] / 1000:.1f} s</td><td class='n'>{sb['latency_ms']['p50'] / 1000:.1f} s</td><td></td></tr>"
+        f"<tr><td>Model cost per note</td><td class='n'>${sa['cost_per_run_usd']:.3f}</td><td class='n'>${sb['cost_per_run_usd']:.3f}</td><td></td></tr>"
+    )
+    marks = lambda xs: "".join("<i class='m ok'>&#10003;</i>" if x else "<i class='m bad'>&#10007;</i>" for x in xs)  # noqa: E731
+    changes = "".join(
+        f"<li><b class='n'>{c['case']}</b> <span class='flip'>{marks(a[c['case']])} &rarr; {marks(b[c['case']])}</span><p>{escape(c['what'])}</p><p class='muted'><b>Change:</b> {escape(c['fix'])}</p></li>"
+        for c in findings.get("changes", [])
+    )
+    flipped_down = [k for k in a if all(a[k]) and not all(b[k])]
+    down = "".join(
+        f"<li><b class='n'>{k}</b> <span class='flip'>{marks(a[k])} &rarr; {marks(b[k])}</span><p>Passed every v1 run, failed in v2. See the first finding below.</p></li>"
+        for k in flipped_down
+    )
+    return f"""<h2 id="v2">Before and after the fixes</h2>
+  <p class="point">The first final run (v1) found four failures worth fixing. Each fix went in, and all 71 cases ran 3 more times (v2). The fixes were written from those failures, so the gain on those cases is expected; the real test is what else moved.</p>
+  <div class="scroll"><table class="t cmp"><thead><tr><th></th><th>v1, all 3 runs</th><th>v2, all 3 runs</th><th>Critical, v1 &rarr; v2</th></tr></thead><tbody>{rows}</tbody></table></div>
+  <h3 class="h3s">Fixed</h3><ul class="flips">{changes}</ul>
+  {f'<h3 class="h3s">Broke</h3><ul class="flips">{down}</ul>' if down else ""}
+"""
+
+
+def build(label: str, compare: str | None = None) -> str:
     me, results, summary, recs, cases, findings = load(label)
     runs = results["regression"]["runs"]
     n_cases = sum(len(results[t]["cases"]) for t, _, _ in TIERS)
@@ -301,6 +348,8 @@ def build(label: str) -> str:
   <p class="point">Each case is a real run: Minutes reads the note and a fresh task database through the Notion API, Claude drafts the list, code checks it, the review step approves what it shows checked, and the tasks are written. Then the same tasks are approved a second time, and the database is read back. A case passes only if <b>every</b> action item on the answer key is in the database with the right owner and date, nothing else was written, nothing on the board was added twice, and the second approval wrote nothing.</p>
   <p class="note">Code checks run first. The one model check, a Claude judge reading any written task that is not on the answer key, only runs when such a task exists, and it runs through the Batches API at half price.</p>
 
+  {compare_section(label, compare, findings) if compare else ""}
+
   <h2 id="outcomes">Where every action item ended up</h2>
   {outcome_chart(me, cases, recs, runs)}
 
@@ -319,7 +368,7 @@ def build(label: str) -> str:
 </div>
 
 <aside class="side" aria-label="About this build">
-  <nav aria-label="On this page"><a href="#why">What a pass means</a><a href="#outcomes">Where action items ended up</a><a href="#findings">Findings</a><a href="#examples">What it wrote</a><a href="#cases">Every case</a></nav>
+  <nav aria-label="On this page"><a href="#why">What a pass means</a>{'<a href="#v2">Before and after the fixes</a>' if compare else ""}<a href="#outcomes">Where action items ended up</a><a href="#findings">Findings</a><a href="#examples">What it wrote</a><a href="#cases">Every case</a></nav>
   <div><h3>Data</h3><p>Every meeting note, person and task is invented for this eval, about a made-up 40-person software company. The notes were written into a Notion test workspace and read back through the public Notion API. Nothing here is real company data.</p></div>
   <div><h3>How it is built</h3><p>TypeScript and Node, the official Notion SDK, Claude Opus 5.5 with structured output, Postgres run logs, a React review screen. Graded with <a href="https://pypi.org/project/golive-gate/">golive-gate</a>.</p></div>
   <div><h3>Run it yourself</h3><p>Needs a Notion connection token, a sandbox page and an Anthropic key.</p><pre>npm run eval -- --label final --runs 3
@@ -348,8 +397,9 @@ document.querySelectorAll('.cell').forEach(c=>c.addEventListener('click',()=>{{
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", default="final")
+    ap.add_argument("--compare", default=None, help="an earlier label to show before and after against")
     args = ap.parse_args()
-    page = build(args.label)
+    page = build(args.label, args.compare)
     (ROOT / "docs" / "index.html").write_text(page, encoding="utf-8")
     subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "demo_chrome.py"), str(ROOT / "docs" / "index.html"), "--repo", "minutes-agent"],

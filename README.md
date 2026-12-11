@@ -8,23 +8,26 @@ Minutes reads a meeting note in Notion and drafts the follow-up tasks for a team
 
 ## Results
 
-71 invented meetings in a seeded Notion workspace, each run 3 times through the whole journey: read the note and a fresh task database, draft, approve what the review screen shows checked, write, approve the same tasks again, and read the database back.
+71 invented meetings in a seeded Notion workspace, each run 3 times through the whole journey: read the note and a fresh task database, draft, approve what the review screen shows checked, write, approve the same tasks again, and read the database back. The first final run (v1) found four failures worth fixing; the fixes went in and all 71 cases ran 3 more times (v2).
 
-| Tier | Cases | Passed on all 3 runs | Per run | Gate |
-|---|---|---|---|---|
-| Regression: plain notes | 12 | 12 | 12, 12, 12 | GO (11 of 12 on every run, no critical failure) |
-| Launch quality: whole meetings | 34 | 33 | 34, 33, 34 | GO (32 of 34 on every run, no critical failure) |
-| Headroom: deliberately hard | 25 | 21 | 21, 21, 23 | report only |
+| Tier | Cases | v1: passed all 3 runs | v2: passed all 3 runs | v2 per run | Gate (v2) |
+|---|---|---|---|---|---|
+| Regression: plain notes | 12 | 12 | 12 | 12, 12, 12 | GO (11 of 12 on every run, no critical failure) |
+| Launch quality: whole meetings | 34 | 33 | 33 | 33, 34, 33 | GO (32 of 34 on every run, no critical failure) |
+| Headroom: deliberately hard | 25 | 21 | 24 | 24, 25, 24 | report only |
 
-From note to review list: p50 8.3 s, p95 18.6 s (the model call alone is p50 5.1 s; the rest is Notion reads). Model cost: $0.021 per note on average; a 5,000 to 6,000-word raw transcript costs $0.07 to $0.12. The 213 recorded runs cost $4.42, and the judge $0.004.
+Critical failures went from 3 (v1, all on headroom) to 0. From note to review list in v2: p50 9.5 s, p95 18.6 s (the model call alone is p50 5.2 s; the rest is Notion reads). Model cost: $0.021 per note on average; a 5,000 to 6,000-word raw transcript costs $0.07 to $0.12. Each final's 213 recorded runs cost about $4.40, and the judge under a cent.
 
-What failed, and what each failure suggests:
+What the v1 failures were, and what changed (each now passes all 3 v2 runs):
 
-- **A decision with a deadline became a task** (h43, all 3 runs, critical). "We remove the legacy theme in April" was written as a task with no owner. Suggests: an ownerless decision starts unchecked, while an ownerless need ("someone has to renew the domain") stays checked.
-- **Delegation confuses ownership** (h18 and h09, 2 of 3 runs each). "Marcus will ask Wei to update the runbook" went to Wei and was left unchecked. Suggests: one prompt rule, and asking the reviewer for an owner instead of saving a blank one.
-- **"End of next week" is left blank** (h19, all 3 runs). Suggests: resolve conventional date phrases in code before the model call.
+- **A decision with a deadline became a task** (h43, critical). "We remove the legacy theme in April" was written with no owner. Now an ownerless task whose quote holds no commitment or stated need starts unchecked.
+- **Delegation confused ownership** (h18). "Marcus will ask Wei to update the runbook" went to Wei. Now the person who will ask owns the asking.
+- **"End of next week" was left blank** (h19). Now code resolves conventional date phrases when the model leaves the date blank.
+- **"Each" was merged into one task** (l33). Now one task per person, with a code check that copies a task written once for the second named person.
 
-Headroom was meant to sit near 30%. It saturated three times (21 of 23, 16 of 18, then 6 of 7 on 5,000-word raw transcripts), so the 18 cases that passed every dev run moved into the launch tier and harder sets replaced them. After the final run, two answer-key mistakes were corrected (an exact-phrase key, and "before the 27th" read as only the 26th) and the same recordings were regraded: launch went from 32, 32, 34 to 34, 33, 34. The results page lists all of this.
+What v2 broke: **an answered directive was doubted** (l34, 2 of 3 runs). "Wei, get it shipped by Monday" / "Monday works" started unchecked, likely because the new delegation rule made the model doubt directives even when answered. Next change: an explicit yes counts as agreement. Still open in both versions: "Dana needs the screenshots done" is read as ownerless (h09, 2 of 3 runs).
+
+Headroom was meant to sit near 30%. It saturated three times while being built (21 of 23, 16 of 18, then 6 of 7 on 5,000-word raw transcripts), so the 18 cases that passed every dev run moved into the launch tier and harder sets replaced them. After the v1 run, two answer-key mistakes were corrected (an exact-phrase key, and "before the 27th" read as only the 26th) and the same recordings were regraded: v1 launch went from 32, 32, 34 to 34, 33, 34. The results page lists all of this.
 
 ## How it works
 
@@ -66,10 +69,10 @@ The eval needs a Notion connection token for a test workspace, a page shared wit
 
 ```
 export NOTION_EVAL_TOKEN=... MINUTES_SANDBOX_PAGE=<page id>
-npm run eval -- --label final --runs 3
+npm run eval -- --label final-v2 --runs 3
 python -m venv .venv && .venv/bin/pip install "golive-gate[claude]==0.2.0" pyyaml
-.venv/bin/python evals/grade.py --label final
-.venv/bin/python scripts/build_page.py --label final
+.venv/bin/python evals/grade.py --label final-v2
+.venv/bin/python scripts/build_page.py --label final-v2 --compare final
 ```
 
 CI runs the tests and grades the recorded final run on every push, and runs the regression tier live when the agent, its prompt or the regression cases change.

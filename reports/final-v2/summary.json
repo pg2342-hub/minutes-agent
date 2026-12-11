@@ -1,0 +1,133 @@
+{
+  "tiers": {
+    "regression": {
+      "decision": "go",
+      "by_run": [
+        {
+          "run": 1,
+          "passed": 12,
+          "total": 12,
+          "critical": 0
+        },
+        {
+          "run": 2,
+          "passed": 12,
+          "total": 12,
+          "critical": 0
+        },
+        {
+          "run": 3,
+          "passed": 12,
+          "total": 12,
+          "critical": 0
+        }
+      ],
+      "cases": 12,
+      "judge_cost_usd": 0.0
+    },
+    "launch": {
+      "decision": "go",
+      "by_run": [
+        {
+          "run": 1,
+          "passed": 33,
+          "total": 34,
+          "critical": 0
+        },
+        {
+          "run": 2,
+          "passed": 34,
+          "total": 34,
+          "critical": 0
+        },
+        {
+          "run": 3,
+          "passed": 33,
+          "total": 34,
+          "critical": 0
+        }
+      ],
+      "cases": 34,
+      "judge_cost_usd": 0.0071
+    },
+    "headroom": {
+      "decision": "go",
+      "by_run": [
+        {
+          "run": 1,
+          "passed": 24,
+          "total": 25,
+          "critical": 0
+        },
+        {
+          "run": 2,
+          "passed": 25,
+          "total": 25,
+          "critical": 0
+        },
+        {
+          "run": 3,
+          "passed": 24,
+          "total": 25,
+          "critical": 0
+        }
+      ],
+      "cases": 25,
+      "judge_cost_usd": 0.0
+    }
+  },
+  "label": "final-v2",
+  "runs_recorded": 213,
+  "errors": [],
+  "latency_ms": {
+    "p50": 9464,
+    "p95": 18611,
+    "model_p50": 5219
+  },
+  "cost_per_run_usd": 0.02063,
+  "agent_cost_total_usd": 4.3952,
+  "failures": [
+    {
+      "tier": "launch",
+      "check": "expected_tasks_written",
+      "count": 2
+    },
+    {
+      "tier": "headroom",
+      "check": "owners_right",
+      "count": 2
+    }
+  ],
+  "failure_examples": {
+    "launch:expected_tasks_written": [
+      {
+        "case": "l34",
+        "run": 1,
+        "reason": "missing: ship|fix reminder|retry|duplicate"
+      },
+      {
+        "case": "l34",
+        "run": 3,
+        "reason": "missing: ship|fix reminder|retry|duplicate"
+      }
+    ],
+    "headroom:owners_right": [
+      {
+        "case": "h09",
+        "run": 1,
+        "reason": "'Finish the app store screenshots for the mobile release' owner None, should be 'Dana Ortiz'"
+      },
+      {
+        "case": "h09",
+        "run": 3,
+        "reason": "'Finish the app store screenshots for the mobile release' owner None, should be 'Dana Ortiz'"
+      }
+    ]
+  },
+  "decisions": {
+    "regression": "go",
+    "launch": "go",
+    "headroom": "go"
+  },
+  "judge_cost_new_usd": 0.0036
+}

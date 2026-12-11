@@ -38,3 +38,11 @@
 .scroll{overflow-x:auto}
 @media (max-width:1000px){.vrow{grid-template-columns:minmax(0,1fr) auto}.vrow .strip{max-width:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0}.ex-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.stats div{padding:14px 18px}.stats b{font-size:26px}}
+
+.cmp td, .cmp th { padding: 8px 12px; border-bottom: 1px solid var(--rule-soft); text-align: left; }
+.cmp td:first-child { color: var(--ink-2); }
+.h3s { font: 300 21px/1.25 var(--serif); margin: 28px 0 8px; }
+.flips { list-style: none; padding: 0; margin: 0; }
+.flips li { border: 1px solid var(--rule); border-radius: 14px; padding: 14px 18px; margin: 0 0 10px; background: #f7f7f5; }
+.flips p { margin: 6px 0 0; font-size: 15px; }
+.flip { margin-left: 8px; }
